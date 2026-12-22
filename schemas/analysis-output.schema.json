@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/analysis-output.schema.json",
+  "title": "ATA Analysis Output Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_metadata",
+    "architecture_inventory",
+    "baseline_configuration",
+    "alternative_configurations",
+    "resource_profiles",
+    "workload_scenarios",
+    "tradeoffs",
+    "findings",
+    "limitations",
+    "artifacts"
+  ],
+  "properties": {
+    "run_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "contract_version",
+        "maturity_level"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "completed_at": {
+          "type": "string"
+        },
+        "contract_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository_revision": {
+          "type": "string"
+        },
+        "maturity_level": {
+          "type": "string",
+          "enum": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        }
+      }
+    },
+    "architecture_inventory": {
+      "type": "object"
+    },
+    "baseline_configuration": {
+      "type": "object"
+    },
+    "alternative_configurations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "resource_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "workload_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tradeoffs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "path",
+          "format"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "json",
+              "csv"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "generated",
+              "validated"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

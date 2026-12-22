@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/analysis-input.schema.json",
+  "contract_version": "0.1.0",
+  "source_repository": {
+    "path": "./target-system",
+    "revision": "provided-by-user"
+  },
+  "analysis_scope": {
+    "question": "Identify the current architecture and the evidence required for resource-efficiency trade-off analysis.",
+    "requested_maturity": "L1",
+    "requested_alternatives": ["modular_monolith", "microservices", "serverless"]
+  },
+  "authorization": {
+    "read_only": true,
+    "authorized_operations": []
+  }
+}

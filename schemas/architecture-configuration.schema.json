@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/architecture-configuration.schema.json",
+  "title": "ATA Architecture Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "configuration_id",
+    "name",
+    "dimensions",
+    "evidence_refs",
+    "status"
+  ],
+  "properties": {
+    "configuration_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "array"
+        ]
+      },
+      "properties": {
+        "application_architecture": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "interaction_model": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "execution_model": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "deployment_model": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "infrastructure_management": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "deployment_topology": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "state_management": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "scaling_model": {
+          "type": [
+            "string",
+            "array"
+          ]
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "inferred",
+        "assumed",
+        "hypothesis",
+        "unknown"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

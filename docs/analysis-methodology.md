@@ -42,6 +42,13 @@ Apply deterministic formulas to supported scenarios. Preserve inputs, units, for
 
 Compare configurations across resource efficiency, performance, scalability, cost, operational and implementation complexity, migration cost, reliability, availability, maintainability, observability, security, vendor lock-in, and failure isolation. Present dimension-level trade-offs, decision conditions, and validation gaps. Do not generate a universal weighted ranking.
 
+The bounded Phase 2 generator may provide a fixed provider-neutral candidate
+catalog from normalized drivers. Its requirement claims are inferred from
+explicit answer status and deterministic markers; they are not measurements or
+proof that a target will be met. Unsupported requested candidates remain
+explicit exclusions, and every generated package stops at the Human decision
+gate.
+
 ## Human decision gate
 
 The recommendation output is a decision-support package. A Human reviewer must accept, modify, reject, or defer the target architecture before the Skill treats it as the input to code assessment or runtime validation. Preserve the selected configuration, rationale, reviewer state, assumptions, and unresolved questions as an architecture decision artifact.

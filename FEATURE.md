@@ -1,8 +1,8 @@
 # Expected Feature Adjustment: Requirements-Driven Architecture Optimization
 
-Status: Phase 1 file-based normalization implemented; later implementation phases pending
+Status: Phase 2 bounded option generation in progress; later implementation phases pending
 Owner: Architecture Trade-off Analysis maintainers
-Scope: Specification and Skill contract before engine implementation
+Scope: Specification and bounded deterministic helpers before the full analysis engine
 
 ## Objective
 
@@ -206,7 +206,7 @@ Machine-readable schemas may accompany these Markdown artifacts after the text c
 - Treating a conversational paraphrase as a new canonical requirement.
 - Inferring runtime measurements from configuration or source code alone.
 - Modifying the analyzed repository, deployment, or production environment without authorization.
-- Implementing the analysis engine, benchmark runner, or provider adapters as part of this specification-only adjustment.
+- Implementing the full analysis engine, benchmark runner, or provider adapters as part of this bounded implementation phase.
 
 ## Expected implementation sequence
 

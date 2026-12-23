@@ -16,9 +16,15 @@ Conversation capture, semantic answer interpretation, and full schema-instance
 validation remain before this phase can be closed. The generated artifact must
 not claim implementation or runtime facts.
 
-## Phase 2 — Requirements-driven recommendation
+## Phase 2 — Requirements-driven recommendation (in progress)
 
-Implement architecture option generation from normalized drivers, independent Architecture Configuration dimensions, applicability/exclusion logic, trade-off conditions, assumptions, and validation gaps. Add the Human decision state and accepted-target input. Do not create an automatic final architecture decision.
+The bounded deterministic option generator, independent Architecture
+Configuration dimensions, explicit exclusions, requirement claims, trade-off
+conditions, assumptions, validation gaps, and Human decision gate are available
+for the initial candidate catalog. Semantic option discovery, broader
+applicability rules, and a Human decision recorder remain before this phase can
+be closed. The generator must not create an automatic final architecture
+decision or universal ranking.
 
 ## Phase 3 — Read-only source discovery
 

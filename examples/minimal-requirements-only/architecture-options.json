@@ -1,0 +1,634 @@
+{
+  "recommendation_id": "ATA-REC-nfr-core-1.0.0",
+  "status": "incomplete_requirements",
+  "questionnaire_id": "nfr-core",
+  "questionnaire_version": "1.0.0",
+  "input_status": "incomplete",
+  "options": [
+    {
+      "configuration_id": "modular_monolith",
+      "name": "Modular monolith with a separately scalable deployment unit",
+      "dimensions": {
+        "application_architecture": "modular_monolith",
+        "interaction_model": [
+          "synchronous_api",
+          "asynchronous_internal_boundary"
+        ],
+        "execution_model": "long_running_process",
+        "deployment_model": "containerized_application",
+        "infrastructure_management": "managed_or_self_managed_runtime",
+        "deployment_topology": "single_application_unit",
+        "state_management": "externalized_or_managed_state",
+        "scaling_model": "horizontal_application_scaling"
+      },
+      "evidence_refs": [
+        "examples/minimal-requirements-only/answers.md:7",
+        "questionnaires/nfr-core-v1.md:10",
+        "examples/minimal-requirements-only/answers.md:14",
+        "questionnaires/nfr-core-v1.md:37",
+        "examples/minimal-requirements-only/answers.md:21",
+        "questionnaires/nfr-core-v1.md:66",
+        "examples/minimal-requirements-only/answers.md:28",
+        "questionnaires/nfr-core-v1.md:94",
+        "examples/minimal-requirements-only/answers.md:35",
+        "questionnaires/nfr-core-v1.md:123",
+        "examples/minimal-requirements-only/answers.md:42",
+        "questionnaires/nfr-core-v1.md:152",
+        "examples/minimal-requirements-only/answers.md:49",
+        "questionnaires/nfr-core-v1.md:180",
+        "examples/minimal-requirements-only/answers.md:56",
+        "questionnaires/nfr-core-v1.md:208"
+      ],
+      "status": "hypothesis",
+      "applicability": "conditional",
+      "requirements_satisfied": [],
+      "requirements_unsatisfied": [],
+      "conditional_requirements": [
+        {
+          "question_id": "NFR-PERF-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:7",
+            "questionnaires/nfr-core-v1.md:10"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-SCALE-001",
+          "reason": "The scaling model can be configured for this option, but workload boundaries and scale-out behavior require validation.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:14",
+            "questionnaires/nfr-core-v1.md:37"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-DATA-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:35",
+            "questionnaires/nfr-core-v1.md:123"
+          ],
+          "evidence_class": "inferred"
+        }
+      ],
+      "unknown_requirements": [
+        {
+          "question_id": "NFR-INTEGRATION-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:21",
+            "questionnaires/nfr-core-v1.md:66"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-AVAIL-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:28",
+            "questionnaires/nfr-core-v1.md:94"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-SEC-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:42",
+            "questionnaires/nfr-core-v1.md:152"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-OPS-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:49",
+            "questionnaires/nfr-core-v1.md:180"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-COST-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:56",
+            "questionnaires/nfr-core-v1.md:208"
+          ],
+          "evidence_class": "unknown"
+        }
+      ],
+      "benefits": [
+        "Keeps module boundaries in one deployable application and limits distributed-system overhead.",
+        "Allows a single operational boundary while the team validates domain boundaries."
+      ],
+      "costs": [
+        "Independent deployment and scaling of internal modules require additional extraction or deployment work.",
+        "A shared process can couple failure domains and release timing."
+      ],
+      "risks": [
+        "Module boundaries may erode if dependency rules are not enforced.",
+        "A single deployment unit may become a scaling bottleneck for uneven workloads."
+      ],
+      "operational_implications": [
+        "Operate one primary application unit, with explicit module ownership and observability boundaries."
+      ],
+      "migration_implications": [
+        "Prefer incremental module isolation before introducing network or event boundaries."
+      ],
+      "assumptions": [
+        "The workload can initially share one process and one deployment lifecycle."
+      ],
+      "validation_needs": [
+        "Measure peak and burst behavior for the shared deployment unit.",
+        "Verify failure isolation and deployment impact between modules."
+      ],
+      "decision_conditions": [
+        "Prefer when operational simplicity and a single release boundary outweigh independent scaling needs."
+      ],
+      "limitations": [
+        "This is a requirements-driven hypothesis, not an observation of the current code or environment.",
+        "No option is ranked; the Human reviewer must compare the conditions and trade-offs.",
+        "No performance, capacity, cost, or runtime claim is established by this output."
+      ]
+    },
+    {
+      "configuration_id": "containerized_services",
+      "name": "Containerized service units with explicit service boundaries",
+      "dimensions": {
+        "application_architecture": "service_oriented",
+        "interaction_model": [
+          "synchronous_api",
+          "asynchronous_messaging"
+        ],
+        "execution_model": "long_running_processes",
+        "deployment_model": "containers",
+        "infrastructure_management": "managed_container_platform",
+        "deployment_topology": "multiple_service_units",
+        "state_management": "externalized_state_per_boundary",
+        "scaling_model": "horizontal_service_scaling"
+      },
+      "evidence_refs": [
+        "examples/minimal-requirements-only/answers.md:7",
+        "questionnaires/nfr-core-v1.md:10",
+        "examples/minimal-requirements-only/answers.md:14",
+        "questionnaires/nfr-core-v1.md:37",
+        "examples/minimal-requirements-only/answers.md:21",
+        "questionnaires/nfr-core-v1.md:66",
+        "examples/minimal-requirements-only/answers.md:28",
+        "questionnaires/nfr-core-v1.md:94",
+        "examples/minimal-requirements-only/answers.md:35",
+        "questionnaires/nfr-core-v1.md:123",
+        "examples/minimal-requirements-only/answers.md:42",
+        "questionnaires/nfr-core-v1.md:152",
+        "examples/minimal-requirements-only/answers.md:49",
+        "questionnaires/nfr-core-v1.md:180",
+        "examples/minimal-requirements-only/answers.md:56",
+        "questionnaires/nfr-core-v1.md:208"
+      ],
+      "status": "hypothesis",
+      "applicability": "conditional",
+      "requirements_satisfied": [],
+      "requirements_unsatisfied": [],
+      "conditional_requirements": [
+        {
+          "question_id": "NFR-PERF-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:7",
+            "questionnaires/nfr-core-v1.md:10"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-SCALE-001",
+          "reason": "The scaling model can be configured for this option, but workload boundaries and scale-out behavior require validation.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:14",
+            "questionnaires/nfr-core-v1.md:37"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-DATA-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:35",
+            "questionnaires/nfr-core-v1.md:123"
+          ],
+          "evidence_class": "inferred"
+        }
+      ],
+      "unknown_requirements": [
+        {
+          "question_id": "NFR-INTEGRATION-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:21",
+            "questionnaires/nfr-core-v1.md:66"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-AVAIL-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:28",
+            "questionnaires/nfr-core-v1.md:94"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-SEC-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:42",
+            "questionnaires/nfr-core-v1.md:152"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-OPS-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:49",
+            "questionnaires/nfr-core-v1.md:180"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-COST-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:56",
+            "questionnaires/nfr-core-v1.md:208"
+          ],
+          "evidence_class": "unknown"
+        }
+      ],
+      "benefits": [
+        "Supports independent deployment and scaling of service units.",
+        "Makes service-level resource and failure boundaries explicit."
+      ],
+      "costs": [
+        "Adds service networking, deployment, observability, and ownership overhead.",
+        "Requires explicit contract, retry, timeout, and idempotency rules."
+      ],
+      "risks": [
+        "Distributed calls can increase tail latency and failure modes.",
+        "Service boundaries may be premature when domain ownership is not stable."
+      ],
+      "operational_implications": [
+        "Operate multiple deployable units with shared platform, tracing, and incident practices."
+      ],
+      "migration_implications": [
+        "Extract only boundaries supported by ownership, contracts, and an observable workload path."
+      ],
+      "assumptions": [
+        "The team can operate multiple service units and their contracts."
+      ],
+      "validation_needs": [
+        "Measure service-to-service latency, retry behavior, and dependency failure isolation.",
+        "Verify scale-out time and capacity per service unit."
+      ],
+      "decision_conditions": [
+        "Prefer when independent deployment, ownership, or scaling is a confirmed driver and the team can absorb distributed-system operations."
+      ],
+      "limitations": [
+        "This is a requirements-driven hypothesis, not an observation of the current code or environment.",
+        "No option is ranked; the Human reviewer must compare the conditions and trade-offs.",
+        "No performance, capacity, cost, or runtime claim is established by this output."
+      ]
+    },
+    {
+      "configuration_id": "event_driven_serverless",
+      "name": "Event-driven on-demand execution with managed service boundaries",
+      "dimensions": {
+        "application_architecture": "modular_services",
+        "interaction_model": [
+          "synchronous_api",
+          "asynchronous_events"
+        ],
+        "execution_model": "on_demand",
+        "deployment_model": "serverless_functions_or_managed_tasks",
+        "infrastructure_management": "provider_managed_runtime",
+        "deployment_topology": "event_driven_components",
+        "state_management": "externalized_state_and_event_log",
+        "scaling_model": "elastic_on_demand_scaling"
+      },
+      "evidence_refs": [
+        "examples/minimal-requirements-only/answers.md:7",
+        "questionnaires/nfr-core-v1.md:10",
+        "examples/minimal-requirements-only/answers.md:14",
+        "questionnaires/nfr-core-v1.md:37",
+        "examples/minimal-requirements-only/answers.md:21",
+        "questionnaires/nfr-core-v1.md:66",
+        "examples/minimal-requirements-only/answers.md:28",
+        "questionnaires/nfr-core-v1.md:94",
+        "examples/minimal-requirements-only/answers.md:35",
+        "questionnaires/nfr-core-v1.md:123",
+        "examples/minimal-requirements-only/answers.md:42",
+        "questionnaires/nfr-core-v1.md:152",
+        "examples/minimal-requirements-only/answers.md:49",
+        "questionnaires/nfr-core-v1.md:180",
+        "examples/minimal-requirements-only/answers.md:56",
+        "questionnaires/nfr-core-v1.md:208"
+      ],
+      "status": "hypothesis",
+      "applicability": "conditional",
+      "requirements_satisfied": [
+        {
+          "question_id": "NFR-SCALE-001",
+          "reason": "The on-demand scaling dimension is structurally aligned with the explicit elastic-scaling driver; scale-out time and capacity remain unmeasured.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:14",
+            "questionnaires/nfr-core-v1.md:37"
+          ],
+          "evidence_class": "inferred"
+        }
+      ],
+      "requirements_unsatisfied": [],
+      "conditional_requirements": [
+        {
+          "question_id": "NFR-PERF-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:7",
+            "questionnaires/nfr-core-v1.md:10"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-DATA-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:35",
+            "questionnaires/nfr-core-v1.md:123"
+          ],
+          "evidence_class": "inferred"
+        }
+      ],
+      "unknown_requirements": [
+        {
+          "question_id": "NFR-INTEGRATION-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:21",
+            "questionnaires/nfr-core-v1.md:66"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-AVAIL-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:28",
+            "questionnaires/nfr-core-v1.md:94"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-SEC-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:42",
+            "questionnaires/nfr-core-v1.md:152"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-OPS-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:49",
+            "questionnaires/nfr-core-v1.md:180"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-COST-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:56",
+            "questionnaires/nfr-core-v1.md:208"
+          ],
+          "evidence_class": "unknown"
+        }
+      ],
+      "benefits": [
+        "Aligns on-demand execution with bursty or elastic workload drivers.",
+        "Reduces direct management of idle execution capacity when the platform limits are acceptable."
+      ],
+      "costs": [
+        "Adds event, platform, observability, and provider-specific operational constraints.",
+        "Long-running or high-throughput paths may require separate execution models."
+      ],
+      "risks": [
+        "Cold starts, concurrency limits, event duplication, and downstream throttling may affect behavior.",
+        "Provider or platform coupling can increase migration effort."
+      ],
+      "operational_implications": [
+        "Operate event contracts, dead-letter handling, idempotency, tracing, and platform quotas."
+      ],
+      "migration_implications": [
+        "Separate event-safe and idempotent paths before moving work to on-demand execution."
+      ],
+      "assumptions": [
+        "The workload can be decomposed into bounded invocations or managed tasks."
+      ],
+      "validation_needs": [
+        "Measure cold-start latency, burst scale-out time, concurrency limits, and recovery behavior.",
+        "Verify event delivery, duplicate handling, and downstream dependency limits."
+      ],
+      "decision_conditions": [
+        "Prefer when elastic or burst handling is important and the workload fits bounded, observable, and idempotent execution paths."
+      ],
+      "limitations": [
+        "This is a requirements-driven hypothesis, not an observation of the current code or environment.",
+        "No option is ranked; the Human reviewer must compare the conditions and trade-offs.",
+        "No performance, capacity, cost, or runtime claim is established by this output."
+      ]
+    },
+    {
+      "configuration_id": "hybrid",
+      "name": "Hybrid architecture with workload-specific execution models",
+      "dimensions": {
+        "application_architecture": "modular_services",
+        "interaction_model": [
+          "synchronous_api",
+          "asynchronous_messaging",
+          "asynchronous_events"
+        ],
+        "execution_model": [
+          "long_running_processes",
+          "on_demand"
+        ],
+        "deployment_model": [
+          "containers",
+          "serverless_functions_or_managed_tasks"
+        ],
+        "infrastructure_management": [
+          "managed_container_platform",
+          "provider_managed_runtime"
+        ],
+        "deployment_topology": "workload_specific_topology",
+        "state_management": "externalized_state_with_explicit_ownership",
+        "scaling_model": [
+          "horizontal_service_scaling",
+          "elastic_on_demand_scaling"
+        ]
+      },
+      "evidence_refs": [
+        "examples/minimal-requirements-only/answers.md:7",
+        "questionnaires/nfr-core-v1.md:10",
+        "examples/minimal-requirements-only/answers.md:14",
+        "questionnaires/nfr-core-v1.md:37",
+        "examples/minimal-requirements-only/answers.md:21",
+        "questionnaires/nfr-core-v1.md:66",
+        "examples/minimal-requirements-only/answers.md:28",
+        "questionnaires/nfr-core-v1.md:94",
+        "examples/minimal-requirements-only/answers.md:35",
+        "questionnaires/nfr-core-v1.md:123",
+        "examples/minimal-requirements-only/answers.md:42",
+        "questionnaires/nfr-core-v1.md:152",
+        "examples/minimal-requirements-only/answers.md:49",
+        "questionnaires/nfr-core-v1.md:180",
+        "examples/minimal-requirements-only/answers.md:56",
+        "questionnaires/nfr-core-v1.md:208"
+      ],
+      "status": "hypothesis",
+      "applicability": "conditional",
+      "requirements_satisfied": [],
+      "requirements_unsatisfied": [],
+      "conditional_requirements": [
+        {
+          "question_id": "NFR-PERF-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:7",
+            "questionnaires/nfr-core-v1.md:10"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-SCALE-001",
+          "reason": "The scaling model can be configured for this option, but workload boundaries and scale-out behavior require validation.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:14",
+            "questionnaires/nfr-core-v1.md:37"
+          ],
+          "evidence_class": "inferred"
+        },
+        {
+          "question_id": "NFR-DATA-001",
+          "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:35",
+            "questionnaires/nfr-core-v1.md:123"
+          ],
+          "evidence_class": "inferred"
+        }
+      ],
+      "unknown_requirements": [
+        {
+          "question_id": "NFR-INTEGRATION-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:21",
+            "questionnaires/nfr-core-v1.md:66"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-AVAIL-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:28",
+            "questionnaires/nfr-core-v1.md:94"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-SEC-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:42",
+            "questionnaires/nfr-core-v1.md:152"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-OPS-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:49",
+            "questionnaires/nfr-core-v1.md:180"
+          ],
+          "evidence_class": "unknown"
+        },
+        {
+          "question_id": "NFR-COST-001",
+          "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+          "evidence_refs": [
+            "examples/minimal-requirements-only/answers.md:56",
+            "questionnaires/nfr-core-v1.md:208"
+          ],
+          "evidence_class": "unknown"
+        }
+      ],
+      "benefits": [
+        "Allows long-running, latency-sensitive, and bursty paths to use different execution models.",
+        "Can preserve a stable core while isolating workloads with distinct scaling or failure needs."
+      ],
+      "costs": [
+        "Combines the operational, observability, contract, and platform overhead of multiple models.",
+        "Requires clear placement rules to avoid arbitrary architecture fragmentation."
+      ],
+      "risks": [
+        "Cross-model integration and state ownership can become difficult to reason about.",
+        "The platform surface and team skills may become broader than the workload justifies."
+      ],
+      "operational_implications": [
+        "Operate a shared contract, tracing, security, and incident model across execution environments."
+      ],
+      "migration_implications": [
+        "Introduce the second execution model only for a validated workload boundary with an explicit owner."
+      ],
+      "assumptions": [
+        "At least two workload classes have materially different lifecycle or scaling needs."
+      ],
+      "validation_needs": [
+        "Compare cross-model latency, failure handling, observability, and operational effort.",
+        "Verify state ownership and consistency across execution models."
+      ],
+      "decision_conditions": [
+        "Prefer only when one execution model cannot satisfy all confirmed workload constraints without unacceptable trade-offs."
+      ],
+      "limitations": [
+        "This is a requirements-driven hypothesis, not an observation of the current code or environment.",
+        "No option is ranked; the Human reviewer must compare the conditions and trade-offs.",
+        "No performance, capacity, cost, or runtime claim is established by this output."
+      ]
+    }
+  ],
+  "exclusions": [],
+  "decision_gate": {
+    "status": "human_decision_required",
+    "accepted_configuration_id": null,
+    "allowed_statuses": [
+      "proposed",
+      "accepted",
+      "modified",
+      "rejected",
+      "deferred"
+    ],
+    "code_assessment_allowed": false,
+    "runtime_validation_allowed": false
+  },
+  "limitations": [
+    "The generator uses a fixed provider-neutral candidate catalog and deterministic answer markers.",
+    "Free-text semantic interpretation, source-code evidence, runtime evidence, prices, and service limits are not supplied.",
+    "The output is a decision-support package and requires an explicit Human architecture decision before later stages."
+  ]
+}

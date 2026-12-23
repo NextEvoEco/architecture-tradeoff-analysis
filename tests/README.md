@@ -55,3 +55,9 @@ The Phase 1 deterministic questionnaire normalizer is covered by
 choice extraction, source references, explicit unknown handling, rejection of
 unknown question IDs, and questionnaire-version mismatch handling. The broader
 acceptance matrix remains the plan for later implementation phases.
+
+The Phase 2 deterministic option generator is covered by
+`test_architecture_recommendation.py`. It verifies independent dimension
+composition, inferred-versus-unknown evidence classes, explicit exclusions,
+deterministic output, no ranking, and the Human decision gate that blocks code
+assessment and runtime validation.

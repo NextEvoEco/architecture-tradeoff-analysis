@@ -17,13 +17,15 @@ All notable changes to this project will be documented here.
 - Initial read-only `analyze-architecture-tradeoffs` Skill contract.
 - Deterministic file-based questionnaire and answer normalizer with stable source references.
 - Phase 1 normalization tests for canonical ordering, unknown handling, and contract mismatches.
+- Bounded deterministic requirements-driven architecture-option generator with an explicit Human decision gate.
+- Phase 2 recommendation schema, fixture, and no-ranking tests.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented
 
 - Analysis engine and repository adapters.
 - Conversation questionnaire capture and semantic answer interpretation.
-- Requirements-driven architecture recommendation engine.
+- Full semantic requirements-driven architecture recommendation engine.
 - Human decision workflow implementation.
 - Code architecture assessment engine.
 - Runtime validation executor and measurement capture.

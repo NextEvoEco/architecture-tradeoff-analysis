@@ -17,3 +17,15 @@ python skills/analyze-architecture-tradeoffs/scripts/normalize_architecture_driv
 
 The checked-in `architecture-drivers.json` is the expected deterministic output
 for this fixture.
+
+Generate the bounded architecture recommendation package:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/recommend_architecture_options.py `
+  --drivers examples/minimal-requirements-only/architecture-drivers.json `
+  --requested modular_monolith containerized_services event_driven_serverless hybrid `
+  --output examples/minimal-requirements-only/architecture-options.json
+```
+
+The checked-in `architecture-options.json` remains a conditional decision-
+support package. It does not rank options or record an accepted architecture.

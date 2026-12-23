@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/architecture-recommendation.schema.json",
+  "title": "ATA Requirements-Driven Architecture Recommendation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recommendation_id",
+    "status",
+    "questionnaire_id",
+    "questionnaire_version",
+    "options",
+    "exclusions",
+    "decision_gate",
+    "limitations"
+  ],
+  "properties": {
+    "recommendation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "recommendation_ready",
+        "incomplete_requirements"
+      ]
+    },
+    "questionnaire_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questionnaire_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_status": {
+      "type": "string",
+      "enum": [
+        "not_provided",
+        "supplied",
+        "normalized",
+        "incomplete"
+      ]
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "architecture-configuration.schema.json"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "reason"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "decision_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "allowed_statuses",
+        "code_assessment_allowed",
+        "runtime_validation_allowed"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "human_decision_required",
+            "human_decision_recorded"
+          ]
+        },
+        "accepted_configuration_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowed_statuses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "accepted",
+              "modified",
+              "rejected",
+              "deferred"
+            ]
+          }
+        },
+        "code_assessment_allowed": {
+          "type": "boolean"
+        },
+        "runtime_validation_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

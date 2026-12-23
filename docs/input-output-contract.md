@@ -57,11 +57,21 @@ Every run returns an analysis envelope containing:
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
+### Phase 2 recommendation artifact
+
+The bounded Phase 2 helper may emit a standalone
+`architecture-recommendation.schema.json` result before a full analysis
+envelope is available. It contains the normalized questionnaire identity,
+independent Architecture Configurations, requirement claims, exclusions,
+trade-offs, validation needs, limitations, and a `human_decision_required`
+gate. It must not contain an accepted configuration unless a Human decision is
+supplied separately.
+
 ## Artifact names
 
 When applicable, use these stable names:
 
-`architecture-drivers.md`, `questionnaire-session.md`, `architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `architecture-options.md`, `architecture-decision.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `code-architecture-assessment.md`, `evidence-register.md`, `runtime-validation-plan.md`, `runtime-validation-report.md`, `benchmark-plan.md`, and `analysis-summary.md`.
+`architecture-drivers.md`, `architecture-drivers.json`, `questionnaire-session.md`, `architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `architecture-options.md`, `architecture-options.json`, `architecture-decision.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `code-architecture-assessment.md`, `evidence-register.md`, `runtime-validation-plan.md`, `runtime-validation-report.md`, `benchmark-plan.md`, and `analysis-summary.md`.
 
 ## Partial results
 

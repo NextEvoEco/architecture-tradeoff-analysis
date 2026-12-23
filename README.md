@@ -80,16 +80,16 @@ Configuration, observation, calculation, simulation, measurement, and billing qu
 ## Current status
 
 This repository contains the Project Initialization and Specification Definition
-artifacts plus the first Phase 1 implementation helper. It includes the initial
-scope, requirements, architecture classification, resource model, evidence
-model, input/output contract, acceptance criteria, roadmap, schemas, examples,
-and the read-only `analyze-architecture-tradeoffs` Skill contract.
+artifacts plus bounded Phase 1 and Phase 2 implementation helpers. It includes
+the initial scope, requirements, architecture classification, resource model,
+evidence model, input/output contract, acceptance criteria, roadmap, schemas,
+examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
-This revision includes a deterministic file-based questionnaire normalizer for
-the Phase 1 architecture-driver foundation. The conversation adapter, semantic
-answer interpretation, analysis engine, deterministic calculator, simulation
-engine, benchmark runner, provider adapters, and automated report generator are
-not implemented yet.
+This revision includes a deterministic file-based questionnaire normalizer and
+a bounded requirements-driven architecture-option generator. The conversation
+adapter, semantic answer interpretation, full analysis engine, deterministic
+calculator, simulation engine, benchmark runner, provider adapters, and
+automated report generator are not implemented yet.
 
 Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.
 
@@ -126,8 +126,8 @@ ATA should therefore differentiate through the complete evidence chain rather th
 
 ## Installation
 
-The current revision is a specification and Skill contract with one executable
-Phase 1 helper; it is not a complete architecture analyzer.
+The current revision is a specification and Skill contract with two bounded
+helpers; it is not a complete architecture analyzer.
 
 ### Clone for review
 
@@ -150,7 +150,7 @@ The current contract is read-only and will stop at specification-level planning 
 
 ## Usage
 
-The intended usage after the Phase 1 helper is:
+The intended usage with the current helpers is:
 
 1. Start with the versioned architecture-driver questionnaire or a compatible requirements file.
 2. Provide an answer file and run the deterministic normalizer:
@@ -163,12 +163,21 @@ The intended usage after the Phase 1 helper is:
    ```
 
 3. Review unknowns and clarification items before using the normalized drivers.
-4. Ask the Skill to use the normalized answers to produce architecture options and trade-offs.
-5. Have a Human accept, revise, or reject the proposed target architecture.
-6. Provide the current repository and revision for code architecture assessment.
-7. Review implemented, partial, missing, conflicting, and unknown findings.
-8. Authorize a validation plan or selected tests in an appropriate environment.
-9. Review the final evidence-backed decision package.
+4. Generate bounded architecture options and trade-offs:
+
+   ```powershell
+   python skills/analyze-architecture-tradeoffs/scripts/recommend_architecture_options.py `
+     --drivers architecture-drivers.json `
+     --requested modular_monolith containerized_services event_driven_serverless hybrid `
+     --output architecture-options.json
+   ```
+
+5. Review conditions and unknowns; the helper does not rank options or accept a Human decision.
+6. Have a Human accept, revise, or reject the proposed target architecture.
+7. Provide the current repository and revision for code architecture assessment.
+8. Review implemented, partial, missing, conflicting, and unknown findings.
+9. Authorize a validation plan or selected tests in an appropriate environment.
+10. Review the final evidence-backed decision package.
 
 Example request:
 

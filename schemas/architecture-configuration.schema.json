@@ -101,6 +101,129 @@
       "items": {
         "type": "string"
       }
+    },
+    "applicability": {
+      "type": "string",
+      "enum": [
+        "applicable",
+        "conditional",
+        "excluded"
+      ]
+    },
+    "exclusion_reason": {
+      "type": "string"
+    },
+    "requirements_satisfied": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement_claim"
+      }
+    },
+    "requirements_unsatisfied": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement_claim"
+      }
+    },
+    "conditional_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement_claim"
+      }
+    },
+    "unknown_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirement_claim"
+      }
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "costs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "operational_implications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "migration_implications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "requirement_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "reason",
+        "evidence_refs"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_class": {
+          "type": "string",
+          "enum": [
+            "observed",
+            "inferred",
+            "assumed",
+            "calculated",
+            "simulated",
+            "measured",
+            "unknown"
+          ]
+        }
+      }
     }
   }
 }

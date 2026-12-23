@@ -1,9 +1,8 @@
 # Skill Scripts
 
-The Phase 1 script provides deterministic normalization for the versioned
-Markdown questionnaire and a Markdown answer file. It preserves canonical
-question order, source line references, original answers, explicit statuses,
-unknowns, and clarification items.
+The repository contains deterministic Phase 1 and bounded Phase 2 helpers.
+They preserve source references and do not modify an analyzed repository or
+claim runtime measurements.
 
 ## Normalize an answer file
 
@@ -21,6 +20,24 @@ represented as `unknown`; answers marked `needs_clarification` produce stable
 clarification IDs. The script does not interpret prose semantically and does
 not invent workload, cost, capacity, or runtime values.
 
-The script currently accepts file-based answers. Conversation capture,
-semantic answer interpretation, full JSON Schema instance validation, the
-recommendation engine, and runtime validation remain deferred.
+## Generate architecture options
+
+Use the normalized drivers as input to the Phase 2 deterministic option
+generator:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/recommend_architecture_options.py `
+  --drivers examples/minimal-requirements-only/architecture-drivers.json `
+  --requested modular_monolith containerized_services event_driven_serverless hybrid `
+  --output examples/minimal-requirements-only/architecture-options.json
+```
+
+Each option composes independent architecture dimensions and includes
+requirements claims, benefits, costs, risks, assumptions, decision conditions,
+and validation needs. The generator does not assign a score, rank options, or
+create an accepted Human decision. Unsupported requested candidates are
+explicitly excluded rather than invented.
+
+Conversation capture, semantic answer interpretation, full JSON Schema instance
+validation, source discovery, code assessment, resource calculation, simulation,
+benchmark execution, and runtime validation remain deferred.

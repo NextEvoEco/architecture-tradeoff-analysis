@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/architecture-drivers.schema.json",
+  "title": "ATA Normalized Architecture Drivers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "answers"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "supplied",
+              "normalized"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "questionnaire_id",
+          "questionnaire_version"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_provided",
+        "supplied",
+        "normalized",
+        "incomplete"
+      ]
+    },
+    "questionnaire_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questionnaire_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "original_answer",
+          "status",
+          "evidence_class"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_answer": {
+            "type": "string"
+          },
+          "normalized_value": {},
+          "unit": {
+            "type": "string"
+          },
+          "range": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "min": {},
+              "max": {},
+              "target": {}
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "unknown",
+              "needs_clarification",
+              "proposed_extension"
+            ]
+          },
+          "answer_source": {
+            "type": "string",
+            "enum": [
+              "conversation",
+              "file",
+              "document",
+              "inferred",
+              "human_review"
+            ]
+          },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "observed",
+              "inferred",
+              "assumed",
+              "calculated",
+              "simulated",
+              "measured",
+              "unknown"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clarification_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "source_references": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clarification_id",
+          "question_id",
+          "status"
+        ],
+        "properties": {
+          "clarification_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "deferred"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

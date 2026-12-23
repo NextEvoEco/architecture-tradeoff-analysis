@@ -5,11 +5,109 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "source_repository",
     "analysis_scope",
     "authorization"
   ],
+  "anyOf": [
+    {
+      "required": [
+        "architecture_drivers"
+      ]
+    },
+    {
+      "required": [
+        "source_repository"
+      ]
+    }
+  ],
   "properties": {
+    "analysis_mode": {
+      "type": "string",
+      "enum": [
+        "requirements_only",
+        "source_only",
+        "combined",
+        "code_assessment",
+        "runtime_validation"
+      ]
+    },
+    "architecture_drivers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "questionnaire_id",
+        "questionnaire_version"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "answers"
+          ]
+        }
+      ],
+      "properties": {
+        "questionnaire_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "questionnaire_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question_id",
+              "original_answer"
+            ],
+            "properties": {
+              "question_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "original_answer": {
+                "type": "string"
+              },
+              "normalized_value": {},
+              "unit": {
+                "type": "string"
+              },
+              "answer_source": {
+                "type": "string",
+                "enum": [
+                  "conversation",
+                  "file",
+                  "document",
+                  "inferred",
+                  "human_review"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "answered",
+                  "unknown",
+                  "needs_clarification",
+                  "proposed_extension"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "source_repository": {
       "type": "object",
       "additionalProperties": false,
@@ -69,6 +167,44 @@
         }
       }
     },
+    "accepted_architecture_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "status",
+        "configuration_id"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "accepted",
+            "modified",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "configuration_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "decided_at": {
+          "type": "string"
+        }
+      }
+    },
     "optional_evidence": {
       "type": "array",
       "items": {
@@ -118,6 +254,12 @@
       "type": "string"
     },
     "contract_version": {
+      "type": "string"
+    },
+    "questionnaire_version": {
+      "type": "string"
+    },
+    "skill_version": {
       "type": "string"
     }
   }

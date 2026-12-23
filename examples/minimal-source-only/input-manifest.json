@@ -1,6 +1,7 @@
 {
   "$schema": "../../schemas/analysis-input.schema.json",
-  "contract_version": "0.1.0",
+  "contract_version": "0.2.0",
+  "analysis_mode": "source_only",
   "source_repository": {
     "path": "./target-system",
     "revision": "provided-by-user"

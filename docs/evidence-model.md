@@ -41,6 +41,30 @@ Prefer references with:
 
 For supplied runtime records or external documentation, record the origin, timestamp/version, and retrieval context when available. Do not copy secrets or unnecessary sensitive content into evidence artifacts.
 
+## Architecture-driver answer provenance
+
+Each normalized answer must preserve:
+
+- canonical question ID and questionnaire version;
+- original answer text;
+- normalized value, unit, and range when available;
+- answer source: conversation, file, supplied document, inference, or Human review;
+- answer status, ambiguity, confidence, and clarification references;
+- source references and session/revision metadata when available.
+
+An answer supplied by a user is not automatically a measurement. If the answer reports a target or expectation, retain that provenance in the session narrative and use the applicable ATA evidence class for the normalized claim. If the answer lacks confirmation, preserve it as an assumption or unknown rather than adding precision.
+
+## Architecture recommendation and decision provenance
+
+Keep these states separate:
+
+1. `recommendation` — AI-generated candidate configurations and trade-offs;
+2. `decision` — Human acceptance, modification, rejection, or deferral;
+3. `code_assessment` — source-based comparison with the accepted target;
+4. `runtime_validation` — authorized checks and actual results.
+
+A recommendation may inform a decision, but it is not a decision. A code assessment may identify implementation gaps, but it is not runtime validation. Each state should link to the preceding artifact and retain the decision status and unresolved uncertainty.
+
 ## Traceability rules
 
 1. A conclusion must link to one or more findings, assumptions, calculations, simulations, or measurements.
@@ -49,6 +73,7 @@ For supplied runtime records or external documentation, record the origin, times
 4. A recommendation or decision condition must state the evidence and uncertainty that could change it.
 5. A validation claim must link to an executed check or supplied result.
 6. An unresolved unknown must remain visible in the summary and benchmark plan.
+7. A code-assessment or runtime-validation result must identify the accepted target decision it evaluates.
 
 ## Confidence and limitations
 

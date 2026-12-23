@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schemas/analysis-input.schema.json",
+  "contract_version": "0.2.0",
+  "analysis_mode": "requirements_only",
+  "architecture_drivers": {
+    "questionnaire_id": "nfr-core",
+    "questionnaire_version": "1.0.0",
+    "path": "./answers.md"
+  },
+  "analysis_scope": {
+    "question": "Recommend applicable architecture configurations from the supplied architecture drivers.",
+    "requested_maturity": "L1",
+    "requested_alternatives": [
+      "modular_monolith",
+      "containerized_services",
+      "event_driven_serverless",
+      "hybrid"
+    ]
+  },
+  "authorization": {
+    "read_only": true,
+    "authorized_operations": []
+  }
+}

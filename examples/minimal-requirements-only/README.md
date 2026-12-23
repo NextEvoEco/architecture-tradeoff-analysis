@@ -1,0 +1,7 @@
+# Minimal Requirements-only Example
+
+This fixture demonstrates the first stage of the requirements-driven workflow without a source repository.
+
+Use `input-manifest.json` with `answers.md` and the versioned [`nfr-core` questionnaire](../../questionnaires/nfr-core-v1.md). A valid result may normalize the architecture drivers and produce architecture options, but it must mark current-code conformity, runtime utilization, actual cost, latency measurements, and capacity as unknown.
+
+The example intentionally includes unanswered and ambiguous requirements. The Skill should preserve these as clarification items or `unknown` values rather than inventing targets.

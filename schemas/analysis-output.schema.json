@@ -6,12 +6,16 @@
   "additionalProperties": false,
   "required": [
     "run_metadata",
+    "architecture_drivers",
     "architecture_inventory",
     "baseline_configuration",
     "alternative_configurations",
+    "architecture_decision",
+    "code_assessment",
     "resource_profiles",
     "workload_scenarios",
     "tradeoffs",
+    "runtime_validation",
     "findings",
     "limitations",
     "artifacts"
@@ -23,6 +27,7 @@
       "required": [
         "run_id",
         "contract_version",
+        "analysis_mode",
         "maturity_level"
       ],
       "properties": {
@@ -40,7 +45,26 @@
           "type": "string",
           "minLength": 1
         },
+        "analysis_mode": {
+          "type": "string",
+          "enum": [
+            "requirements_only",
+            "source_only",
+            "combined",
+            "code_assessment",
+            "runtime_validation"
+          ]
+        },
         "repository_revision": {
+          "type": "string"
+        },
+        "questionnaire_id": {
+          "type": "string"
+        },
+        "questionnaire_version": {
+          "type": "string"
+        },
+        "skill_version": {
           "type": "string"
         },
         "maturity_level": {
@@ -54,6 +78,9 @@
         }
       }
     },
+    "architecture_drivers": {
+      "$ref": "architecture-drivers.schema.json"
+    },
     "architecture_inventory": {
       "type": "object"
     },
@@ -64,6 +91,76 @@
       "type": "array",
       "items": {
         "type": "object"
+      }
+    },
+    "architecture_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_required",
+            "proposed",
+            "accepted",
+            "modified",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "configuration_id": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "decided_at": {
+          "type": "string"
+        }
+      }
+    },
+    "code_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "not_available",
+            "blocked_by_decision",
+            "planned",
+            "generated",
+            "validated"
+          ]
+        },
+        "target_decision_id": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "resource_profiles": {
@@ -82,6 +179,44 @@
       "type": "array",
       "items": {
         "type": "object"
+      }
+    },
+    "runtime_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "not_authorized",
+            "blocked_by_decision",
+            "planned",
+            "executed",
+            "validated"
+          ]
+        },
+        "authorization": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "findings": {

@@ -6,16 +6,16 @@ ATA classifies architecture as a composition of independent dimensions. A system
 
 ## Dimensions
 
-| Dimension ID | Dimension | Example values | Typical evidence |
-|---|---|---|---|
-| `application_architecture` | Application structure and service decomposition | Monolithic, Modular Monolith, Microservices, SOA | Modules, packages, process boundaries, service manifests |
-| `interaction_model` | How components communicate | Synchronous, Asynchronous, Event-driven, Message-driven | Call sites, queues, brokers, event handlers, protocols |
-| `execution_model` | How work is scheduled and retained | Persistent, On-demand, Scheduled, Batch | Entrypoints, workers, schedulers, job definitions |
-| `deployment_model` | Compute packaging and placement | Bare Metal, VM, Container, FaaS | Dockerfiles, manifests, launch scripts, IaC |
-| `infrastructure_management` | Who operates the runtime substrate | Self-managed, Managed, Serverless | Platform configuration, provider resources, runbooks |
-| `deployment_topology` | Physical/logical distribution | Centralized, Distributed, Edge, Hybrid | Regions, zones, routing, edge configuration |
-| `state_management` | Where process and business state lives | Stateful, Stateless, Externalized State | Storage clients, volumes, caches, session handling |
-| `scaling_model` | How capacity changes | Fixed Capacity, Vertical Scaling, Horizontal Scaling, Elastic Scaling | Autoscaling policies, replicas, quotas, capacity config |
+| Dimension ID                | Dimension                                       | Example values                                                        | Typical evidence                                         |
+| --------------------------- | ----------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| `application_architecture`  | Application structure and service decomposition | Monolithic, Modular Monolith, Microservices, SOA                      | Modules, packages, process boundaries, service manifests |
+| `interaction_model`         | How components communicate                      | Synchronous, Asynchronous, Event-driven, Message-driven               | Call sites, queues, brokers, event handlers, protocols   |
+| `execution_model`           | How work is scheduled and retained              | Persistent, On-demand, Scheduled, Batch                               | Entrypoints, workers, schedulers, job definitions        |
+| `deployment_model`          | Compute packaging and placement                 | Bare Metal, VM, Container, FaaS                                       | Dockerfiles, manifests, launch scripts, IaC              |
+| `infrastructure_management` | Who operates the runtime substrate              | Self-managed, Managed, Serverless                                     | Platform configuration, provider resources, runbooks     |
+| `deployment_topology`       | Physical/logical distribution                   | Centralized, Distributed, Edge, Hybrid                                | Regions, zones, routing, edge configuration              |
+| `state_management`          | Where process and business state lives          | Stateful, Stateless, Externalized State                               | Storage clients, volumes, caches, session handling       |
+| `scaling_model`             | How capacity changes                            | Fixed Capacity, Vertical Scaling, Horizontal Scaling, Elastic Scaling | Autoscaling policies, replicas, quotas, capacity config  |
 
 ## Architecture Configuration
 

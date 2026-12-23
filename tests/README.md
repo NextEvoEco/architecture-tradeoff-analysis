@@ -1,23 +1,31 @@
 # Test Strategy
 
-The test suite will be fixture-driven and will not require mutation of a target repository. Each fixture should have a source/configuration bundle, an input manifest, expected classification assertions, and expected evidence/limitation assertions.
+The test suite will be fixture-driven and will not require mutation of a target repository. Each fixture should have its applicable questionnaire/answer file or source/configuration bundle, an input manifest, expected architecture-driver or classification assertions, and expected evidence/limitation assertions.
 
 ## Required positive fixtures
 
-1. Persistent monolithic application.
-2. Modular monolithic application.
-3. Microservices application.
-4. Containerized application.
-5. Event-driven serverless application.
-6. Hybrid application.
-7. Long-running worker.
-8. LLM-based application.
+1. Requirements-only architecture-driver answer file.
+2. Combined requirements and source repository.
+3. Persistent monolithic application.
+4. Modular monolithic application.
+5. Microservices application.
+6. Containerized application.
+7. Event-driven serverless application.
+8. Hybrid application.
+9. Long-running worker.
+10. LLM-based application.
+
+Requirements-only fixtures must verify that architecture options can be generated without a source repository and that code/runtime conclusions remain explicitly unknown. Combined fixtures must verify that code assessment is blocked until a Human target decision is supplied.
 
 Fixtures must verify that multiple architecture dimensions compose correctly. For example, a modular monolith can be containerized, and a microservice can be persistent or on-demand.
 
 ## Required assertions
 
 - classification correctness and ambiguity handling;
+- canonical question IDs, questionnaire versions, and predefined follow-up selection;
+- conversation/file answer normalization into the same architecture-driver representation;
+- requirements-only, source-only, and combined input-mode handling;
+- Human decision gating before code assessment and runtime validation;
 - source-reference traceability;
 - resource formula and unit-conversion correctness;
 - configured/observed/measured/billing separation;
@@ -31,6 +39,9 @@ Fixtures must verify that multiple architecture dimensions compose correctly. Fo
 ## Negative cases
 
 - Source code contains no runtime metric, but output claims measured utilization.
+- Requirements-only input contains no source repository, but output claims current-code conformity.
+- Architecture recommendation is used as an accepted target without a Human decision state.
+- A generated follow-up question is not present in the versioned question bank and is not marked as a proposed extension.
 - Configuration declares a capacity, but output calls it actual usage.
 - A benchmark is planned but output says it passed.
 - A requested alternative is inapplicable, but output gives it an unqualified score.

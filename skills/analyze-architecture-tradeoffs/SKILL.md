@@ -1,53 +1,80 @@
 ---
 name: analyze-architecture-tradeoffs
-description: Analyze an unfamiliar system from source and operational evidence, classify its architecture as a multi-dimensional configuration, model resource efficiency, and compare applicable architecture trade-offs with traceable findings.
+description: Optimize architecture choices from versioned architecture drivers, current code evidence, and authorized runtime evidence. Generate traceable architecture options, preserve Human decisions, assess code alignment, and plan or perform authorized validation.
 ---
 
 # Analyze Architecture Trade-offs
 
 ## Status
 
-This is the initial, read-only Skill contract. The analysis engine, deterministic calculator, simulator, benchmark runner, and provider adapters are not implemented yet. Do not imply that those capabilities are available.
+This is the initial, read-only Skill contract. The requirements-driven workflow, question-bank format, analysis engine, deterministic calculator, simulator, benchmark runner, provider adapters, and automated report generator are not implemented yet. Do not imply that these capabilities are available.
 
 ## Use this Skill when
 
-- a user asks to identify or classify an existing system architecture;
-- a user asks for source-driven resource or cost efficiency analysis;
-- a user asks to compare a current architecture with applicable alternatives;
-- a user needs an evidence-backed architecture trade-off report or benchmark plan.
+- a user wants to choose or optimize an architecture from non-functional requirements, constraints, or quality attributes;
+- a user wants to answer a stable architecture-driver questionnaire through conversation or a file;
+- a user wants to compare an accepted target architecture with a current codebase;
+- a user wants an evidence-backed architecture trade-off report or runtime validation plan.
 
-Do not use generic architecture pros/cons as a substitute for inspecting the target system. If the source boundary is absent, ask for it or state that no analysis can begin.
+Do not use generic architecture pros/cons as a substitute for explicit architecture drivers. If neither architecture drivers nor a source boundary is available, ask for one or state that analysis cannot begin.
 
 ## Operating contract
 
 1. Operate read-only by default. Do not edit the analyzed repository, deployment configuration, infrastructure, or runtime environment without explicit authorization.
 2. Use English for generated artifacts unless the user explicitly requests another output language.
-3. Treat the system architecture as a composition of independent dimensions. An application architecture, deployment model, and execution model may be combined in one Architecture Configuration.
-4. Preserve a source reference, evidence class, assumptions, limitations, and validation requirement for every material finding.
-5. Separate configured capacity, observed usage, measured usage, calculated estimates, simulated outputs, and billing quantities.
-6. Never invent resource values, workload parameters, prices, service limits, benchmark results, or precision unsupported by the evidence.
-7. Do not force every alternative onto every system. Record an exclusion reason when an alternative is inapplicable.
-8. Do not produce a universal single architecture score or unconditional ranking. State the conditions under which one configuration has an advantage and the trade-offs it accepts.
+3. Use the versioned canonical question bank. Preserve question IDs and original wording in the session record. Do not silently invent or replace core questions.
+4. Accept requirements-only, source-only, or combined analysis contexts. Record the selected or inferred analysis mode.
+5. Treat architecture as a composition of independent dimensions. An application architecture, deployment model, and execution model may be combined in one Architecture Configuration.
+6. Keep an AI recommendation separate from a Human architecture decision. Do not use a target architecture for code assessment or runtime validation until its decision state is explicit.
+7. Preserve a source reference, evidence class, assumptions, limitations, and validation requirement for every material finding.
+8. Separate configured capacity, observed usage, measured usage, calculated estimates, simulated outputs, and billing quantities.
+9. Never invent resource values, workload parameters, prices, service limits, benchmark results, or precision unsupported by the evidence.
+10. Do not force every alternative onto every system. Record an exclusion reason when an alternative is inapplicable.
+11. Do not produce a universal single architecture score or unconditional ranking. State the conditions under which one configuration has an advantage and the trade-offs it accepts.
 
 ## Inputs
 
-Required inputs are a source repository or source bundle, its directory structure, dependency definitions, and available configuration files. Optional evidence includes architecture documents, deployment artifacts, IaC, CI/CD definitions, schemas, logs, metrics, benchmarks, prices, workload profiles, forecasts, and SLA/SLO requirements.
+At least one of the following is required:
 
-Capture scope, requested maturity (`L1` to `L4`), repository revision when available, output location, and authorization. The default authorization is read-only. See [input/output contract](../../docs/input-output-contract.md) and `schemas/analysis-input.schema.json`.
+- a versioned architecture-driver questionnaire answer file or normalized answer set;
+- a source repository or equivalent source bundle.
+
+When source is supplied, capture its directory structure, dependency definitions, configuration files, and repository revision when available. Optional evidence includes architecture documents, deployment artifacts, IaC, CI/CD definitions, schemas, logs, metrics, benchmarks, prices, workload profiles, forecasts, SLA/SLO requirements, and an accepted architecture decision.
+
+Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), output location, authorization, questionnaire/Skill versions, and repository revision when available. The default authorization is read-only. See [input/output contract](../../docs/input-output-contract.md) and `schemas/analysis-input.schema.json`.
 
 ## Workflow
 
-Run these phases in order and stop or continue with explicit limitations when evidence is missing:
+### Stage 1 — Architecture-driver elicitation
 
-1. **System discovery** — inventory boundaries, components, entry points, paths, dependencies, flows, external services, and deployment units.
-2. **Resource characterization** — identify CPU, memory, GPU, storage, I/O, connections, external calls, token use, lifetime, initialization, duration, concurrency, idle allocation, and state.
-3. **Baseline modeling** — create the current Architecture Configuration, resource profiles, lifecycle, workload assumptions, scaling behavior, constraints, bottlenecks, and unknowns.
-4. **Alternative modeling** — generate applicable monolithic, modular-monolith, microservices, container, serverless, hybrid, or experimental configurations; document exclusions.
-5. **Workload scenarios** — model relevant idle, low, normal, peak, bursty, sustained-high, concurrent, long-running, and failure/recovery conditions with sourced or assumed parameters.
-6. **Resource efficiency** — apply deterministic formulas for supported metrics, preserve units and inputs, and state included/excluded cost terms.
-7. **Trade-off analysis** — compare efficiency, performance, scalability, cost, complexity, migration, reliability, availability, maintainability, observability, security, lock-in, and failure isolation.
-8. **Validation planning** — define tests or benchmarks for claims not established by static evidence or calculation, including environment, metrics, expected results, acceptance criteria, and reproducible instructions.
-9. **Report generation** — produce applicable artifacts with stable IDs, evidence register, maturity level, limitations, assumptions, and next steps.
+1. Load the versioned plain-text question bank.
+2. Ask canonical questions by stable ID through conversation or accept an answer file.
+3. Use only predefined follow-ups unless an extension is explicitly marked as proposed.
+4. Preserve original answers, normalized values, units, ranges, priorities, source, ambiguity, clarification history, and questionnaire version.
+5. Produce the normalized `architecture-drivers.md` artifact.
+
+### Stage 2 — Architecture recommendation
+
+1. Use architecture drivers and available source context to model applicable Architecture Configurations.
+2. Compare options across requirements, performance, scale, cost, complexity, reliability, security, maintainability, observability, migration, and vendor lock-in.
+3. Record satisfied and unsatisfied drivers, assumptions, exclusions, risks, and validation needs.
+4. Produce an architecture-options artifact and recommendation package.
+5. Stop at the Human decision gate until a reviewer accepts, modifies, rejects, or defers a target.
+
+### Stage 3 — Code architecture assessment
+
+1. Require a current source repository and an accepted or explicitly supplied target architecture.
+2. Compare target dimensions and architecture drivers with source boundaries, dependencies, flows, contracts, and configuration.
+3. Classify findings as implemented, partially implemented, missing, conflicting, or unknown.
+4. Preserve paths, symbols, line ranges, repository revision, evidence classes, assumptions, limitations, and migration implications.
+5. Do not claim runtime measurements from static source evidence.
+
+### Stage 4 — Runtime validation
+
+1. Define validation or benchmark scenarios for claims that remain unproven.
+2. Require explicit authorization, a declared environment, comparable workload, metrics, expected results, acceptance criteria, and reproducible instructions.
+3. Execute only authorized checks and label actual outputs as measurements only when execution or supplied measurement evidence exists.
+4. Produce a runtime validation plan or report and preserve failures, limitations, and billing quantities.
 
 The detailed method is in [analysis-methodology.md](../../docs/analysis-methodology.md). Resource formulas are in [resource-efficiency-model.md](../../docs/resource-efficiency-model.md). Classification rules are in [architecture-classification.md](../../docs/architecture-classification.md).
 
@@ -67,25 +94,26 @@ Every material finding must include `finding_id`, `component_id`, `architecture_
 
 ## Maturity handling
 
-- **L1 — Static Architecture Analysis:** source and configuration discovery/classification.
+- **L1 — Requirements and Static Architecture Analysis:** architecture drivers and/or source/configuration discovery and classification.
 - **L2 — Resource Estimation and Modeling:** deterministic estimates with declared inputs and assumptions.
 - **L3 — Workload Simulation:** reproducible simulation with a declared model.
 - **L4 — Empirical Benchmark and Validation:** comparable execution and measured results.
 
-Label the highest completed level. Missing L3/L4 evidence must not block L1/L2 work, but estimates must not be described as measurements and unexecuted benchmarks must not be described as passed.
+Workflow stage and maturity level are independent. A requirements-only recommendation may be complete for Stage 2 while lacking the source or runtime evidence required for later stages. Label the highest completed maturity level. Missing L3/L4 evidence must not block L1/L2 work, but estimates must not be described as measurements and unexecuted benchmarks must not be described as passed.
 
 ## Outputs
 
-Return an output envelope containing run metadata, architecture inventory, baseline configuration, applicable alternatives and exclusions, resource profiles, workload scenarios, trade-offs, findings, limitations, and artifact references. Generate the applicable Markdown files named in `docs/input-output-contract.md`; add JSON or CSV where deterministic reuse requires it.
+Return an output envelope containing architecture drivers, architecture inventory when source exists, baseline and applicable alternatives, Human decision state, code assessment status, resource profiles when supported, workload scenarios, trade-offs, runtime validation status, findings, limitations, and artifact references. Generate the applicable Markdown files named in `docs/input-output-contract.md`; add JSON or CSV where deterministic reuse requires it.
 
 ## Human review boundary
 
-Human reviewers own business constraints, important assumptions, authorization for operations, and final architecture decisions. Stop after specification-level planning or report generation when the requested action would modify the target system or execute a benchmark without authorization.
+Human reviewers own business constraints, important assumptions, authorization, and final architecture decisions. Stop at the recommendation stage until a Human decision is recorded. Stop before modifying a target system or executing a benchmark unless the requested operation is explicitly authorized.
 
 ## Deferred implementation
 
 The following are planned but unavailable in this initialization revision:
 
+- canonical questionnaire runner and answer normalizer;
 - repository/language adapters;
 - automated architecture inventory;
 - deterministic resource and cost calculator;

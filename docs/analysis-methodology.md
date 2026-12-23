@@ -1,54 +1,84 @@
 # Analysis Methodology
 
-## Workflow
+ATA has four workflow stages. Evidence maturity (`L1` to `L4`) is a separate axis from the workflow stage. A requirements-only recommendation can be complete for Stage 2 while still lacking the source evidence needed for Stage 3 or the runtime evidence needed for Stage 4.
 
-### Phase 1 — System Discovery
+## Stage 1 — Architecture-driver elicitation
 
-Inventory the repository and available artifacts. Identify the system boundary, components, service boundaries, entry points, execution paths, dependency graph, data flow, control flow, external services, and deployment units. Record source references and unknowns.
+### Phase 0 — Normalize architecture drivers
 
-### Phase 2 — Resource Characterization
+Load a versioned plain-text questionnaire or equivalent requirements file. Ask canonical questions by stable ID, use predefined follow-ups, preserve the original answer, and normalize the result into architecture-driver fields. Record units, ranges, priorities, source, ambiguity, clarification history, questionnaire version, Skill version, and unknowns.
 
-For each relevant component, describe CPU, memory, GPU, storage, disk I/O, network I/O, database connections, external API calls, LLM/token use, process lifetime, initialization, duration, concurrency, idle allocation, and state persistence. Keep allocation, usage, and billing quantities separate.
+Architecture drivers include non-functional requirements, functional boundaries, business constraints, regulatory constraints, and existing technology constraints. The LLM may explain and clarify a canonical question but must not silently replace it with an invented question. A proposed extension requires Human review before it becomes part of the core question bank.
 
-### Phase 3 — Baseline Architecture Modeling
+The conversation and file-based input paths must produce the same normalized representation.
 
-Create the observed or inferred Architecture Configuration for the current system. Add component profiles, resource allocation, lifecycle, workload assumptions, scaling behavior, performance constraints, infrastructure dependencies, known bottlenecks, and unknown information.
+## Stage 2 — Architecture recommendation
 
-### Phase 4 — Alternative Architecture Modeling
+### Phase 1 — System and source discovery when available
 
-Generate only alternatives that address a visible constraint or opportunity. Consider monolithic, modular monolith, microservices, container-based deployment, serverless, hybrid, and experimental configurations where applicable. Record excluded options and reasons. Mark experimental designs as hypotheses.
+Inventory supplied repositories and artifacts. Identify the system boundary, components, service boundaries, entry points, execution paths, dependency graph, data flow, control flow, external services, and deployment units. This phase is optional for a requirements-only run and mandatory before source-based code assessment.
 
-### Phase 5 — Workload Scenario Modeling
+### Phase 2 — Resource characterization
+
+For each relevant component, describe CPU, memory, GPU, storage, disk I/O, network I/O, database connections, external API calls, LLM/token use, process lifetime, initialization, duration, concurrency, idle allocation, and state persistence. Keep allocation, usage, and billing quantities separate. Requirements-only runs may record targets and assumptions without presenting them as observations.
+
+### Phase 3 — Baseline and target context modeling
+
+Create the supplied or observed Architecture Configuration when source evidence exists. Separately record the architecture drivers, desired quality attributes, target constraints, workload assumptions, performance targets, infrastructure dependencies, known bottlenecks, and unknown information. Do not treat a recommendation as an accepted target before the Human decision gate.
+
+### Phase 4 — Alternative architecture modeling
+
+Generate only alternatives that address an architecture driver or visible constraint. Consider monolithic, modular monolith, microservices, container-based deployment, serverless, hybrid, and experimental configurations where applicable. Record excluded options and reasons. Mark experimental designs as hypotheses.
+
+### Phase 5 — Workload scenario modeling
 
 Define relevant idle, low, normal, peak, bursty, sustained-high, concurrent, long-running, and failure/recovery scenarios. For every parameter, record a source or explicit assumption, unit, range, and whether it is configured, estimated, simulated, or measured.
 
-### Phase 6 — Resource Efficiency Analysis
+### Phase 6 — Resource efficiency analysis
 
 Apply deterministic formulas to supported scenarios. Preserve inputs, units, formulas, conversion factors, output precision, and uncertainty. Calculate utilization, idle ratio, throughput, latency, scaling overhead, cost per workload unit, and break-even points only when the inputs justify them.
 
-### Phase 7 — Architecture Trade-off Analysis
+### Phase 7 — Trade-off and recommendation analysis
 
-Compare configurations across resource efficiency, performance, scalability, cost, operational and implementation complexity, migration cost, reliability, availability, maintainability, observability, security, vendor lock-in, and failure isolation. Present dimension-level trade-offs and decision conditions; do not generate a universal weighted ranking.
+Compare configurations across resource efficiency, performance, scalability, cost, operational and implementation complexity, migration cost, reliability, availability, maintainability, observability, security, vendor lock-in, and failure isolation. Present dimension-level trade-offs, decision conditions, and validation gaps. Do not generate a universal weighted ranking.
 
-### Phase 8 — Validation and Benchmark Planning
+## Human decision gate
 
-For claims not established by static analysis or deterministic modeling, specify validation requirements, benchmark scenarios, metrics, environment, expected results, acceptance criteria, and reproducible execution instructions. Comparable functionality, workload, and service-quality constraints are mandatory.
+The recommendation output is a decision-support package. A Human reviewer must accept, modify, reject, or defer the target architecture before the Skill treats it as the input to code assessment or runtime validation. Preserve the selected configuration, rationale, reviewer state, assumptions, and unresolved questions as an architecture decision artifact.
 
-### Phase 9 — Report Generation
+## Stage 3 — Code architecture assessment
 
-Generate the applicable Markdown artifacts and optional JSON/CSV data. Include an analysis summary, maturity level, decision conditions, evidence register, assumptions, limitations, and next validation steps.
+### Phase 8 — Compare the accepted target with current code
+
+When a source repository and accepted target are available, compare the target Architecture Configuration and architecture drivers with the current code. Classify findings as implemented, partially implemented, missing, conflicting, or unknown from available source evidence. Preserve file paths, symbols, line ranges when available, repository revision, evidence class, assumptions, limitations, migration implications, and suggested validation.
+
+This phase is static or source-based unless separate runtime evidence is supplied. It must not claim measured latency, utilization, cost, capacity, or failure frequency from source structure alone.
+
+## Stage 4 — Runtime validation
+
+### Phase 9 — Validation and benchmark planning
+
+For claims not established by requirements, static analysis, or deterministic modeling, specify validation requirements, benchmark scenarios, metrics, environment, expected results, acceptance criteria, authorization, and reproducible execution instructions. Comparable functionality, workload, and service-quality constraints are mandatory.
+
+### Phase 10 — Authorized execution and report generation
+
+Execute checks only when explicitly authorized in an appropriate environment. Capture actual measurements, billing quantities, test revision, workload parameters, and failures. Generate the applicable Markdown artifacts and optional JSON/CSV data. Include the analysis stage, maturity level, decision conditions, evidence register, assumptions, limitations, validation status, and next steps.
 
 ## Responsibility boundaries
 
-| Responsibility                                 | AI-assisted analysis        | Deterministic tooling | Human reviewer               |
-| ---------------------------------------------- | --------------------------- | --------------------- | ---------------------------- |
-| Semantic discovery and architecture hypothesis | Primary                     | Support               | Confirm important boundaries |
-| Formula calculation and unit conversion        | Explain inputs/formulas     | Primary               | Review assumptions           |
-| Schema and consistency validation              | Interpret errors            | Primary               | Resolve policy questions     |
-| Workload/business constraints                  | Elicit and document         | Validate shape        | Supply or approve            |
-| Benchmark execution                            | Plan only unless authorized | Execute reproducibly  | Authorize and assess         |
-| Final architecture decision                    | Provide trade-offs          | Provide evidence      | Own the decision             |
+| Responsibility                                 | AI-assisted analysis                                 | Deterministic tooling                              | Human reviewer                                     |
+| ---------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| Canonical question explanation                 | Explain and clarify without changing the question ID | Validate question structure and branching          | Confirm important meanings and constraints         |
+| Requirement normalization                      | Map answers to structured fields and flag ambiguity  | Validate types, units, ranges, and required fields | Confirm priorities, targets, and acceptable ranges |
+| Semantic discovery and architecture hypothesis | Primary                                              | Support                                            | Confirm important boundaries                       |
+| Formula calculation and unit conversion        | Explain inputs and formulas                          | Primary                                            | Review assumptions                                 |
+| Schema and consistency validation              | Interpret errors                                     | Primary                                            | Resolve policy questions                           |
+| Architecture recommendation                    | Generate options and trade-offs                      | Check applicability and output consistency         | Accept, modify, reject, or defer the target        |
+| Code assessment                                | Trace source evidence and identify gaps              | Validate references and schema shape               | Confirm scope and approve migration priorities     |
+| Workload/business constraints                  | Elicit and document                                  | Validate shape                                     | Supply or approve                                  |
+| Runtime validation                             | Plan or execute only authorized checks               | Execute reproducibly and capture measurements      | Authorize environment access and assess results    |
+| Final architecture decision                    | Provide evidence and conditions                      | Provide evidence                                   | Own the decision                                   |
 
 ## Analysis limits
 
-Source-only analysis can identify structure and likely resource drivers but cannot establish runtime utilization, tail latency, actual cost, failure frequency, or service capacity without runtime evidence. The report must state these limits rather than fill them with generic defaults.
+Requirements-only analysis can propose and compare architecture options, but cannot establish implementation conformity or runtime behavior. Source-only analysis can identify structure and likely resource drivers, but cannot establish runtime utilization, tail latency, actual cost, failure frequency, or service capacity without runtime evidence. The report must state these limits rather than fill them with generic defaults.

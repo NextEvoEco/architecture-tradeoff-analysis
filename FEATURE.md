@@ -1,6 +1,6 @@
 # Expected Feature Adjustment: Requirements-Driven Architecture Optimization
 
-Status: Proposed
+Status: Applied to specification; implementation pending
 Owner: Architecture Trade-off Analysis maintainers
 Scope: Specification and Skill contract before engine implementation
 
@@ -160,14 +160,14 @@ The normalized result should be reusable by the recommendation, code-assessment,
 
 The workflow must preserve these boundaries:
 
-| Boundary | AI responsibility | Human responsibility |
-| --- | --- | --- |
-| Question interpretation | Explain and clarify the canonical question | Confirm important meanings and constraints |
-| Requirement normalization | Map answers to structured fields and flag ambiguity | Confirm priorities, targets, and acceptable ranges |
-| Architecture options | Generate applicable configurations and trade-offs | Decide which option is accepted, changed, or rejected |
-| Code assessment | Trace source evidence and identify gaps | Confirm scope and approve migration priorities |
-| Runtime validation | Prepare or execute only authorized checks | Authorize environment access and assess results |
-| Final decision | Provide evidence and conditions | Own the architecture decision |
+| Boundary                  | AI responsibility                                   | Human responsibility                                  |
+| ------------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Question interpretation   | Explain and clarify the canonical question          | Confirm important meanings and constraints            |
+| Requirement normalization | Map answers to structured fields and flag ambiguity | Confirm priorities, targets, and acceptable ranges    |
+| Architecture options      | Generate applicable configurations and trade-offs   | Decide which option is accepted, changed, or rejected |
+| Code assessment           | Trace source evidence and identify gaps             | Confirm scope and approve migration priorities        |
+| Runtime validation        | Prepare or execute only authorized checks           | Authorize environment access and assess results       |
+| Final decision            | Provide evidence and conditions                     | Own the architecture decision                         |
 
 ## Proposed artifacts
 

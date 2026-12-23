@@ -2,20 +2,33 @@
 
 ## Input
 
-### Required
+### Required analysis context
 
-- A source repository path or equivalent source bundle.
-- The project directory structure, either supplied or discoverable from the repository.
-- Dependency definitions discoverable from the repository or supplied separately.
-- Available configuration files discoverable from the repository or supplied separately.
+At least one of the following must be supplied:
 
-### Optional
+- architecture drivers from the versioned questionnaire or an equivalent requirements file;
+- a source repository path or equivalent source bundle.
 
-Architecture documents, Docker/Compose files, Kubernetes manifests, infrastructure-as-code, CI/CD definitions, database schemas, logs, monitoring metrics, benchmark results, pricing, workload profiles, business forecasts, and SLA/SLO requirements.
+When a source repository is supplied, the project directory structure, dependency definitions, and available configuration files must be discoverable from the repository or supplied separately. They are not required for a requirements-only run.
+
+The input mode must be one of `requirements_only`, `source_only`, `combined`, `code_assessment`, or `runtime_validation`. If omitted, the Skill infers the narrowest mode supported by the supplied context and records that inference.
+
+### Architecture drivers
+
+Architecture drivers may be supplied as a plain-text answer file or as normalized answer objects. The questionnaire ID and version are required. Each answer preserves the canonical question ID, original answer, normalized value when available, source, ambiguity, and clarification history.
+
+The canonical question bank is stored as a versioned, reviewable text artifact. The LLM may explain a question or select a predefined follow-up, but it must not silently replace a canonical question with an invented question.
+
+### Optional evidence
+
+Architecture documents, Docker/Compose files, Kubernetes manifests, infrastructure-as-code, CI/CD definitions, database schemas, logs, monitoring metrics, benchmark results, pricing, workload profiles, business forecasts, SLA/SLO requirements, and an accepted or proposed architecture decision may be supplied.
 
 ### Control fields
 
+- `analysis_mode`: requirements-only, source-only, combined, code assessment, or runtime validation.
 - `analysis_scope`: paths, components, questions, and requested alternatives.
+- `architecture_drivers`: questionnaire ID/version and answer file or normalized answers.
+- `accepted_architecture_decision`: optional target configuration and Human decision state for code assessment or runtime validation.
 - `requested_maturity`: `L1`, `L2`, `L3`, or `L4`.
 - `authorization.read_only`: defaults to `true`.
 - `repository_revision`: branch, tag, commit, or content hash when available.
@@ -27,16 +40,20 @@ The initial JSON shape is in `schemas/analysis-input.schema.json`.
 
 Every run returns an analysis envelope containing:
 
-1. `run_metadata`: run ID, timestamp, tool/contract version, repository reference, and highest completed maturity level.
-2. `architecture_inventory`: discovered boundaries, components, entry points, flows, dependencies, and deployment units.
-3. `baseline_configuration`: current Architecture Configuration and source references.
-4. `alternative_configurations`: applicable alternatives, hypotheses, and exclusions.
-5. `resource_profiles`: component resources and layer classification.
-6. `workload_scenarios`: supported scenarios, parameters, and evidence.
-7. `tradeoffs`: dimension-level comparisons with costs, benefits, risks, and conditions.
-8. `findings`: stable, traceable material findings.
-9. `limitations`: missing evidence, unsupported claims, and maturity boundary.
-10. `artifacts`: paths and IDs for generated Markdown/JSON/CSV deliverables.
+1. `run_metadata`: run ID, timestamp, tool/contract version, analysis mode, repository reference, and highest completed maturity level.
+2. `architecture_drivers`: questionnaire metadata, normalized answers, unknowns, and clarification items.
+3. `architecture_inventory`: discovered boundaries, components, entry points, flows, dependencies, and deployment units when source evidence exists.
+4. `baseline_configuration`: current or supplied Architecture Configuration and source references when available.
+5. `alternative_configurations`: applicable alternatives, hypotheses, and exclusions.
+6. `architecture_decision`: proposed, accepted, modified, rejected, or deferred Human decision state.
+7. `code_assessment`: comparison of the accepted target with the current code, or an explicit unavailable/not-requested status.
+8. `resource_profiles`: component resources and layer classification when inputs support them.
+9. `workload_scenarios`: supported scenarios, parameters, and evidence.
+10. `tradeoffs`: dimension-level comparisons with costs, benefits, risks, and conditions.
+11. `runtime_validation`: validation plan or executed checks with authorization and measurement status.
+12. `findings`: stable, traceable material findings.
+13. `limitations`: missing evidence, unsupported claims, and maturity boundary.
+14. `artifacts`: paths and IDs for generated Markdown/JSON/CSV deliverables.
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
@@ -44,12 +61,12 @@ The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
 When applicable, use these stable names:
 
-`architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `evidence-register.md`, `benchmark-plan.md`, and `analysis-summary.md`.
+`architecture-drivers.md`, `questionnaire-session.md`, `architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `architecture-options.md`, `architecture-decision.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `code-architecture-assessment.md`, `evidence-register.md`, `runtime-validation-plan.md`, `runtime-validation-report.md`, `benchmark-plan.md`, and `analysis-summary.md`.
 
 ## Partial results
 
-If only source evidence is available, return the highest supportable L1 result and any clearly labeled L2 assumptions. Do not block the run merely because L3/L4 evidence is absent. Add the missing evidence and validation steps to `limitations` and `benchmark-plan.md`.
+If only architecture drivers are available, return normalized drivers and the highest supportable architecture recommendation result. If only source evidence is available, return the highest supportable L1 result and any clearly labeled L2 assumptions. If both are available, continue to code assessment after a Human target decision is supplied. Do not block the run merely because source, L3, or L4 evidence is absent. Add missing evidence and validation steps to `limitations`, `runtime-validation-plan.md`, or `benchmark-plan.md`.
 
 ## Failure behavior
 
-The Skill should fail clearly when the source boundary is absent, unreadable, or contradictory enough to prevent a meaningful inventory. It should return partial results with explicit unknowns when a specific optional artifact is missing. It must not silently continue with fabricated values.
+The Skill should fail clearly when neither architecture drivers nor a source boundary is supplied, or when the supplied context is unreadable or contradictory enough to prevent a meaningful result. It should return partial results with explicit unknowns when a specific optional artifact is missing. It must not silently continue with fabricated values.

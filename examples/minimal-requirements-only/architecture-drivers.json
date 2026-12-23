@@ -1,0 +1,154 @@
+{
+  "status": "incomplete",
+  "questionnaire_id": "nfr-core",
+  "questionnaire_version": "1.0.0",
+  "source_path": "examples/minimal-requirements-only/answers.md",
+  "answers": [
+    {
+      "question_id": "NFR-PERF-001",
+      "original_answer": "The API should return normal requests within 500 ms at p95 for 50 concurrent users. The exact peak throughput is unknown.",
+      "normalized_value": "The API should return normal requests within 500 ms at p95 for 50 concurrent users. The exact peak throughput is unknown.",
+      "status": "answered",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:7",
+        "questionnaires/nfr-core-v1.md:10"
+      ]
+    },
+    {
+      "question_id": "NFR-SCALE-001",
+      "original_answer": "Yes. The expected peak is 500 concurrent requests, and scale-out should complete within 60 seconds. Burst duration is unknown.",
+      "normalized_value": "yes",
+      "status": "answered",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:14",
+        "questionnaires/nfr-core-v1.md:37"
+      ]
+    },
+    {
+      "question_id": "NFR-INTEGRATION-001",
+      "original_answer": "Yes. The system integrates with an external order system through an API. Retry and idempotency rules still need confirmation.",
+      "normalized_value": "yes",
+      "status": "needs_clarification",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:21",
+        "questionnaires/nfr-core-v1.md:66"
+      ],
+      "clarification_refs": [
+        "CLAR-NFR-INTEGRATION-001"
+      ]
+    },
+    {
+      "question_id": "NFR-AVAIL-001",
+      "original_answer": "The service should recover after a dependency failure, but no availability, RTO, or RPO target has been approved.",
+      "normalized_value": "unknown",
+      "status": "unknown",
+      "answer_source": "file",
+      "evidence_class": "unknown",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:28",
+        "questionnaires/nfr-core-v1.md:94"
+      ],
+      "clarification_refs": [
+        "CLAR-NFR-AVAIL-001"
+      ]
+    },
+    {
+      "question_id": "NFR-DATA-001",
+      "original_answer": "Order state is owned by the order system. Local read models may be eventually consistent.",
+      "normalized_value": "Order state is owned by the order system. Local read models may be eventually consistent.",
+      "status": "answered",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:35",
+        "questionnaires/nfr-core-v1.md:123"
+      ]
+    },
+    {
+      "question_id": "NFR-SEC-001",
+      "original_answer": "Authentication is required. Data residency and audit retention are not yet confirmed.",
+      "normalized_value": "Authentication is required. Data residency and audit retention are not yet confirmed.",
+      "status": "needs_clarification",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:42",
+        "questionnaires/nfr-core-v1.md:152"
+      ],
+      "clarification_refs": [
+        "CLAR-NFR-SEC-001"
+      ]
+    },
+    {
+      "question_id": "NFR-OPS-001",
+      "original_answer": "The team wants independent deployment for the API and asynchronous order processing. Observability requirements are not yet specified.",
+      "normalized_value": "The team wants independent deployment for the API and asynchronous order processing. Observability requirements are not yet specified.",
+      "status": "needs_clarification",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:49",
+        "questionnaires/nfr-core-v1.md:180"
+      ],
+      "clarification_refs": [
+        "CLAR-NFR-OPS-001"
+      ]
+    },
+    {
+      "question_id": "NFR-COST-001",
+      "original_answer": "Compare architecture cost per 10,000 requests. Provider, egress, and operations cost terms have not been selected.",
+      "normalized_value": "Compare architecture cost per 10,000 requests. Provider, egress, and operations cost terms have not been selected.",
+      "status": "needs_clarification",
+      "answer_source": "file",
+      "evidence_class": "observed",
+      "source_references": [
+        "examples/minimal-requirements-only/answers.md:56",
+        "questionnaires/nfr-core-v1.md:208"
+      ],
+      "clarification_refs": [
+        "CLAR-NFR-COST-001"
+      ]
+    }
+  ],
+  "unknowns": [
+    "NFR-AVAIL-001: answer status is unknown"
+  ],
+  "clarifications": [
+    {
+      "clarification_id": "CLAR-NFR-INTEGRATION-001",
+      "question_id": "NFR-INTEGRATION-001",
+      "status": "open",
+      "text": "Clarify NFR-INTEGRATION-001: Must the system integrate with other systems or external services? Required follow-up: Which systems are involved and who owns each data set?; Are interactions synchronous, asynchronous, event-driven, or mixed?; What authentication, retry, timeout, idempotency, and compatibility rules apply?"
+    },
+    {
+      "clarification_id": "CLAR-NFR-AVAIL-001",
+      "question_id": "NFR-AVAIL-001",
+      "status": "open",
+      "text": "Clarify NFR-AVAIL-001: What availability and recovery outcomes are required when a component or dependency fails? Required follow-up: Required availability or service-level objective.; Recovery time objective (RTO).; Recovery point objective (RPO).; Which failures must be isolated, retried, degraded, or manually recovered?"
+    },
+    {
+      "clarification_id": "CLAR-NFR-SEC-001",
+      "question_id": "NFR-SEC-001",
+      "status": "open",
+      "text": "Clarify NFR-SEC-001: What security, privacy, compliance, audit, or data-residency constraints affect the architecture? Required follow-up: Which data is sensitive or regulated?; What identity, authorization, audit, encryption, and key-management controls are required?; Are there data-residency, provider, or network-boundary restrictions?"
+    },
+    {
+      "clarification_id": "CLAR-NFR-OPS-001",
+      "question_id": "NFR-OPS-001",
+      "status": "open",
+      "text": "Clarify NFR-OPS-001: What operational, deployment, observability, and team constraints must the architecture support? Required follow-up: How often must components be released or independently scaled?; What monitoring, tracing, logging, and audit visibility is required?; Which teams own the components and what skills or platform constraints exist?"
+    },
+    {
+      "clarification_id": "CLAR-NFR-COST-001",
+      "question_id": "NFR-COST-001",
+      "status": "open",
+      "text": "Clarify NFR-COST-001: What cost, budget, unit-economics, or sustainability boundaries must the architecture respect? Required follow-up: Is there a fixed budget, variable cost limit, or cost-per-transaction target?; Which workload unit should be used for comparison?; Are migration, operations, failure, egress, provider, or labor costs material?"
+    }
+  ]
+}

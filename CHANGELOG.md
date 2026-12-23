@@ -15,12 +15,14 @@ All notable changes to this project will be documented here.
 - Multi-dimensional architecture classification model.
 - Resource efficiency, evidence, input/output, acceptance, and roadmap specifications.
 - Initial read-only `analyze-architecture-tradeoffs` Skill contract.
+- Deterministic file-based questionnaire and answer normalizer with stable source references.
+- Phase 1 normalization tests for canonical ordering, unknown handling, and contract mismatches.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented
 
 - Analysis engine and repository adapters.
-- Questionnaire runner and answer normalizer.
+- Conversation questionnaire capture and semantic answer interpretation.
 - Requirements-driven architecture recommendation engine.
 - Human decision workflow implementation.
 - Code architecture assessment engine.

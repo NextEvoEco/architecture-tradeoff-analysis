@@ -50,4 +50,8 @@ Fixtures must verify that multiple architecture dimensions compose correctly. Fo
 - Calculator receives incompatible units or missing required inputs.
 - Output includes secrets or unnecessary sensitive source content.
 
-Automated test implementation is deferred to the implementation phase. This file defines the initial acceptance matrix.
+The Phase 1 deterministic questionnaire normalizer is covered by
+`test_questionnaire_normalization.py`. It verifies stable canonical ordering,
+choice extraction, source references, explicit unknown handling, rejection of
+unknown question IDs, and questionnaire-version mismatch handling. The broader
+acceptance matrix remains the plan for later implementation phases.

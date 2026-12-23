@@ -1,6 +1,6 @@
 # Expected Feature Adjustment: Requirements-Driven Architecture Optimization
 
-Status: Applied to specification; implementation pending
+Status: Phase 1 file-based normalization implemented; later implementation phases pending
 Owner: Architecture Trade-off Analysis maintainers
 Scope: Specification and Skill contract before engine implementation
 
@@ -217,4 +217,4 @@ Machine-readable schemas may accompany these Markdown artifacts after the text c
 5. Add Human decision states and accepted-target input.
 6. Update recommendation, code-assessment, and runtime-validation artifact contracts.
 7. Add positive and negative test fixtures for question stability, evidence boundaries, and decision gating.
-8. Implement the engine only after the revised specification passes review.
+8. Implement the recommendation and assessment engines only after the revised specification passes review and the relevant implementation scope is approved.

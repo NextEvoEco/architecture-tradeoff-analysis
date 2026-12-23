@@ -79,9 +79,17 @@ Configuration, observation, calculation, simulation, measurement, and billing qu
 
 ## Current status
 
-This repository is at the Project Initialization and Specification Definition stage. It contains the initial scope, requirements, architecture classification, resource model, evidence model, input/output contract, acceptance criteria, roadmap, schemas, examples, and a read-only `analyze-architecture-tradeoffs` Skill contract.
+This repository contains the Project Initialization and Specification Definition
+artifacts plus the first Phase 1 implementation helper. It includes the initial
+scope, requirements, architecture classification, resource model, evidence
+model, input/output contract, acceptance criteria, roadmap, schemas, examples,
+and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
-This revision applies the four-stage workflow and versioned architecture-driver questionnaire to the specification layer. The analysis engine, questionnaire runner, deterministic calculator, simulation engine, benchmark runner, provider adapters, and automated report generator are not implemented yet.
+This revision includes a deterministic file-based questionnaire normalizer for
+the Phase 1 architecture-driver foundation. The conversation adapter, semantic
+answer interpretation, analysis engine, deterministic calculator, simulation
+engine, benchmark runner, provider adapters, and automated report generator are
+not implemented yet.
 
 Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.
 
@@ -118,7 +126,8 @@ ATA should therefore differentiate through the complete evidence chain rather th
 
 ## Installation
 
-The current revision is a specification and Skill contract, not an executable analyzer.
+The current revision is a specification and Skill contract with one executable
+Phase 1 helper; it is not a complete architecture analyzer.
 
 ### Clone for review
 
@@ -141,16 +150,25 @@ The current contract is read-only and will stop at specification-level planning 
 
 ## Usage
 
-The intended usage after implementation is:
+The intended usage after the Phase 1 helper is:
 
 1. Start with the versioned architecture-driver questionnaire or a compatible requirements file.
-2. Answer interactively or provide an answer file.
-3. Ask the Skill to normalize the answers and produce architecture options and trade-offs.
-4. Have a Human accept, revise, or reject the proposed target architecture.
-5. Provide the current repository and revision for code architecture assessment.
-6. Review implemented, partial, missing, conflicting, and unknown findings.
-7. Authorize a validation plan or selected tests in an appropriate environment.
-8. Review the final evidence-backed decision package.
+2. Provide an answer file and run the deterministic normalizer:
+
+   ```powershell
+   python skills/analyze-architecture-tradeoffs/scripts/normalize_architecture_drivers.py `
+     --questionnaire questionnaires/nfr-core-v1.md `
+     --answers examples/minimal-requirements-only/answers.md `
+     --output architecture-drivers.json
+   ```
+
+3. Review unknowns and clarification items before using the normalized drivers.
+4. Ask the Skill to use the normalized answers to produce architecture options and trade-offs.
+5. Have a Human accept, revise, or reject the proposed target architecture.
+6. Provide the current repository and revision for code architecture assessment.
+7. Review implemented, partial, missing, conflicting, and unknown findings.
+8. Authorize a validation plan or selected tests in an appropriate environment.
+9. Review the final evidence-backed decision package.
 
 Example request:
 
@@ -218,6 +236,9 @@ The existing artifact names in [input/output contract](docs/input-output-contrac
 
 ## Review gate
 
-The current deliverable stops before implementation. Reviewers should approve or correct the purpose, questionnaire contract, evidence model, Human decision boundary, risks, and roadmap before the project adds an analysis engine or executes benchmarks.
+The current deliverable stops before the analysis engine, code assessment
+engine, and runtime execution. Reviewers should approve or correct the purpose,
+questionnaire contract, evidence model, Human decision boundary, risks, and
+roadmap before those broader capabilities are added or benchmarks are executed.
 
 The pre-existing `LICENSE` file is preserved. This initialization does not select, change, or extend an OSS license.

@@ -6,9 +6,15 @@ This roadmap is proposed, not an implementation commitment. Each phase requires 
 
 Finalize the requirements-driven purpose, versioned question-bank contract, input/output schemas, Human decision boundary, evidence rules, examples, and test plan. Resolve open questions about scope, sensitive evidence, first adapters, and output formats.
 
-## Phase 1 — Architecture-driver foundation
+## Phase 1 — Architecture-driver foundation (in progress)
 
-Add the plain-text questionnaire format, stable question IDs, predefined follow-up rules, conversation/file answer normalization, provenance capture, unknown handling, and requirements-only input validation. Generate an architecture-driver artifact without claiming implementation or runtime facts.
+The versioned plain-text questionnaire, stable question IDs, predefined
+follow-up rules, and requirements-only fixture are available. A deterministic
+file-based normalizer now captures provenance, preserves canonical order, and
+represents missing or unclear answers as `unknown` or `needs_clarification`.
+Conversation capture, semantic answer interpretation, and full schema-instance
+validation remain before this phase can be closed. The generated artifact must
+not claim implementation or runtime facts.
 
 ## Phase 2 — Requirements-driven recommendation
 

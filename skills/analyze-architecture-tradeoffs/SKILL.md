@@ -7,7 +7,12 @@ description: Optimize architecture choices from versioned architecture drivers, 
 
 ## Status
 
-This is the initial, read-only Skill contract. The requirements-driven workflow, question-bank format, analysis engine, deterministic calculator, simulator, benchmark runner, provider adapters, and automated report generator are not implemented yet. Do not imply that these capabilities are available.
+This is a read-only Skill contract. A deterministic file-based questionnaire
+normalizer is available for the Phase 1 architecture-driver foundation. The
+conversation adapter, semantic answer interpretation, analysis engine,
+deterministic calculator, simulator, benchmark runner, provider adapters, and
+automated report generator are not implemented. Do not imply that these
+capabilities are available.
 
 ## Use this Skill when
 
@@ -51,7 +56,10 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 2. Ask canonical questions by stable ID through conversation or accept an answer file.
 3. Use only predefined follow-ups unless an extension is explicitly marked as proposed.
 4. Preserve original answers, normalized values, units, ranges, priorities, source, ambiguity, clarification history, and questionnaire version.
-5. Produce the normalized `architecture-drivers.md` artifact.
+5. For file-based answers, run the deterministic normalizer described in
+   [`scripts/README.md`](scripts/README.md) and produce a normalized
+   architecture-driver JSON artifact. Preserve the Markdown source artifact
+   as the human-reviewable input.
 
 ### Stage 2 — Architecture recommendation
 
@@ -111,9 +119,10 @@ Human reviewers own business constraints, important assumptions, authorization, 
 
 ## Deferred implementation
 
-The following are planned but unavailable in this initialization revision:
+The following are planned but unavailable in this revision:
 
-- canonical questionnaire runner and answer normalizer;
+- conversation questionnaire capture and semantic answer interpretation;
+- full JSON Schema instance validation and contract diagnostics;
 - repository/language adapters;
 - automated architecture inventory;
 - deterministic resource and cost calculator;

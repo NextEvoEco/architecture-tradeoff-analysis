@@ -1,74 +1,221 @@
 # AI-Assisted Architecture Trade-off Analysis (ATA)
 
-`architecture-tradeoff-analysis` is an open-source AI Agent Skill specification for analyzing an unfamiliar system from engineering evidence and comparing architecture configurations. The project is language-, framework-, cloud-provider-, and model-agnostic.
+`architecture-tradeoff-analysis` is an open-source AI Agent Skill specification for optimizing architecture choices from explicit architecture drivers. It helps a team move from non-functional requirements and constraints to comparable architecture proposals, human decisions, code-level assessment, and runtime validation.
+
+ATA is language-, framework-, cloud-provider-, and AI-model-agnostic.
+
+## Purpose
+
+ATA is intended to improve architecture solution analysis, not to provide a standalone inventory of the current production environment.
+
+The primary question is:
+
+> Given the required qualities, constraints, and current code context, which architecture options are applicable, what trade-offs do they make, and what evidence is needed before accepting one?
+
+Runtime and deployment evidence can strengthen the analysis, but it is a later validation layer rather than the only starting point.
+
+## Four-stage workflow
+
+```mermaid
+flowchart LR
+    A["1. Architecture drivers\nNFR questionnaire or requirements file"]
+    B["2. Architecture recommendation\nOptions and trade-offs"]
+    C["Human decision\nAccept, change, or reject"]
+    D["3. Code architecture assessment\nCompare accepted target with current code"]
+    E["4. Runtime validation\nTest the authorized target environment"]
+    F["Evidence-backed decision package"]
+
+    A --> B --> C --> D --> E --> F
+```
+
+### 1. Capture architecture drivers
+
+The Skill asks a versioned, reusable set of questions about qualities and constraints such as:
+
+- elasticity and burst handling;
+- latency, throughput, and concurrency;
+- availability, recovery, and data loss tolerance;
+- integration protocols, contracts, and failure handling;
+- data consistency, state ownership, and retention;
+- security, privacy, compliance, and data residency;
+- maintainability, deployability, observability, and team constraints;
+- cost boundaries and sustainability goals.
+
+Questions are stored as plain-text artifacts, preferably Markdown, with stable IDs, answer formats, follow-up rules, output fields, and versions. Users may answer interactively with an AI assistant or fill in an answer file. Both paths produce the same normalized requirements record.
+
+The term `architecture drivers` includes non-functional requirements, functional boundaries, business constraints, regulatory constraints, and existing technology constraints. Not every architecture driver is strictly non-functional.
+
+### 2. Generate architecture recommendations
+
+The AI uses the normalized drivers to produce multiple applicable architecture configurations. A recommendation includes:
+
+- the conditions it satisfies;
+- the conditions it does not satisfy;
+- benefits, costs, risks, and migration implications;
+- assumptions and unresolved questions;
+- evidence required to validate important claims.
+
+ATA compares independent dimensions. For example, a modular monolith may run in containers, use asynchronous messaging, and externalize state. `Serverless` is not treated as a mutually exclusive replacement for every other architecture dimension.
+
+The AI presents decision conditions and trade-offs. It does not claim a universal best architecture or make the final decision for the Human reviewer.
+
+### 3. Assess the current code against the accepted decision
+
+After a Human accepts or changes a recommendation, the Skill compares the accepted target architecture with the current codebase. The result classifies findings as:
+
+- implemented;
+- partially implemented;
+- missing;
+- conflicting;
+- not determinable from available source evidence.
+
+This is a static code architecture assessment. It may identify boundaries, dependencies, missing contracts, and migration work, but it must not claim measured latency, utilization, cost, or capacity without runtime evidence.
+
+### 4. Validate the authorized runtime environment
+
+The final layer tests selected claims in an authorized environment. Possible checks include load, burst, scale-out time, latency, throughput, failure recovery, resource usage, and cost-model validation.
+
+Configuration, observation, calculation, simulation, measurement, and billing quantities remain separate. Production changes, deployment actions, and benchmark execution require explicit authorization.
 
 ## Current status
 
-This repository is at the Project Initialization and Specification Definition stage. It contains the scope, requirements, classification model, resource model, evidence model, output contract, acceptance criteria, roadmap, schemas, examples, and an initial read-only `analyze-architecture-tradeoffs` Skill contract.
+This repository is at the Project Initialization and Specification Definition stage. It contains the initial scope, requirements, architecture classification, resource model, evidence model, input/output contract, acceptance criteria, roadmap, schemas, examples, and a read-only `analyze-architecture-tradeoffs` Skill contract.
 
-The analysis engine, benchmark runner, provider adapters, and automated report generator are intentionally not implemented yet. Implementation starts only after human review and approval of this specification.
+The four-stage workflow and versioned architecture-driver questionnaire are the next expected specification adjustment. The analysis engine, questionnaire runner, deterministic calculator, simulation engine, benchmark runner, provider adapters, and automated report generator are not implemented yet.
 
-## What the Skill is for
+Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.
 
-ATA discovers a system's architecture, execution characteristics, and resource-use patterns from source code, project structure, dependencies, configuration, deployment artifacts, and optional runtime evidence. It then models a baseline, proposes applicable alternatives, compares their engineering trade-offs, and states what must be validated empirically.
+## Related products and projects
 
-It does not produce architecture advice from generic best-practice claims alone. Every material conclusion must be traceable to observed evidence, an explicit inference, a documented assumption, a deterministic calculation, a simulation, a measurement, or an unresolved unknown.
+The following initial landscape review uses public product and repository descriptions. It is a positioning reference, not a claim of feature equivalence or hands-on validation.
 
-## Similar Skills and Positioning
+| Product or project | Main capability | Overlap with ATA | Current distinction |
+| --- | --- | --- | --- |
+| [Catio](https://docs.catio.tech/docs/getting-started) | Architecture IDE with architecture visibility, AI optimization recommendations, ROI analysis, and business-context support | Architecture questions, recommendations, and optimization | Product-oriented and connected to live architecture context; ATA defines a provider-neutral, evidence-classified specification and staged validation contract |
+| [Architecto](https://architecto.dev/en/docs/features) | Natural-language multi-cloud architecture options, cost modeling, code/IaC analysis, topology comparison, and optimization features | Architecture generation, cost/scalability analysis, and code context | Broader design workspace; ATA focuses on traceable architecture-driver answers, decision gates, evidence classes, and validation boundaries |
+| [Architecture Advisor](https://github.com/programmerShinobi/architecture-advisor) | Quality-attribute-driven architecture selection using project factors, constraints, NFR priorities, scores, and explanations | Requirements-first architecture recommendation | Uses a fixed scoring model and ranking; ATA is designed to expose conditions and trade-offs without an unsupported universal score |
+| [RADAR](https://ucl-badass.github.io/radar/) | Multi-objective decision analysis under uncertainty for requirements engineering and software architecture | Requirements, uncertainty, and architecture decision analysis | Research-oriented decision modelling tool; does not define ATA's complete questionnaire-to-code-to-runtime workflow |
+| [Voyager](https://github.com/jasonmash/voyager) | Visual exploration of architectural configurations and quality-attribute trade-offs, including Pareto analysis | Multi-dimensional architecture trade-off exploration | Requires architecture configurations and quality data from an external source; it is not an evidence-driven discovery and validation Skill |
+| [AWS Well-Architected Tool](https://aws.amazon.com/well-architected-tool/) | Cloud workload reviews, best-practice guidance, custom lenses, milestones, and improvement tracking | Quality attributes, architecture review, and improvement planning | AWS-oriented framework and tooling rather than a cloud-neutral architecture-option analysis workflow |
+| [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/guide/) | Architecture styles, patterns, workload guidance, and Well-Architected trade-offs | Architecture design guidance and quality-attribute reasoning | Guidance and reference architectures rather than an independent, evidence-classified alternative generator |
+| [Google Cloud Well-Architected Framework](https://docs.cloud.google.com/architecture/framework) | Pillars, cross-pillar perspectives, assessment questions, validation checklists, and agent skills | Requirements questions, quality attributes, and validation guidance | Google Cloud framework and agent skills rather than a provider-neutral architecture decision contract |
+| [SAP LeanIX Application Portfolio Assessment](https://www.leanix.net/en/use-cases/application-portfolio-assessment) | Application inventory, dependency visibility, lifecycle and fit assessments, and modernization portfolio decisions | Optimization and transformation decision support | Enterprise portfolio and application-landscape focus rather than component-level architecture solution optimization |
 
-The following landscape comparison was prepared from public repository descriptions and the local Skill catalog on 2026-12-22. It is an orientation for users, not a claim that the listed projects are interchangeable or fully equivalent.
+### Positioning
 
-| Project                                                                                                                  | Main capability                                                                                                              | Overlap with ATA                                                                                  | Current distinction from ATA                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`architecture-skills`](https://github.com/ythalorossy/architecture-skills)                                              | C4 diagrams and repository architecture review with deterministic evidence collection and citation checks                    | Source-driven architecture inventory, diagrams, review findings, and traceable file/line evidence | Does not define ATA's multi-dimensional Architecture Configuration, resource/cost model, workload scenarios, or L1-L4 maturity model          |
-| [`software-architecture-skills`](https://github.com/anilamar/software-architecture-skills)                               | A broad collection of architecture skills covering ADRs, decomposition, migrations, events, service mesh, and other patterns | Architecture patterns, migration reasoning, and decision support                                  | A collection of focused skills rather than one evidence-driven resource-efficiency and trade-off workflow                                     |
-| [`GABBE arch-review`](https://github.com/andreibesleaga/GABBE/blob/main/agents/skills/architecture/arch-review.skill.md) | ATAM-oriented review using quality-attribute scenarios, sensitivity points, trade-off points, and risks                      | Explicit architecture trade-off analysis and quality-attribute reasoning                          | Does not define ATA's deterministic CPU/memory/GPU/cost calculations or evidence-classified output contract                                   |
-| [`architect-review`](https://github.com/kimsanbaev-karim/architect-review)                                               | Parallel multi-agent codebase review across 22 criteria with scored summaries                                                | Architecture, complexity, scalability, memory, and execution-efficiency review                    | Uses general review scores; it is not a source-to-calculation-to-validation resource model and does not use ATA's evidence classes            |
-| [`zuvo:architecture`](https://github.com/greglas75/zuvo/blob/main/skills/architecture/SKILL.md)                          | Codebase architecture review, ADR creation, system design, dependency mapping, and structural metrics                        | Repository discovery, architecture review, and decision documentation                             | Uses a CodeSift-oriented tool ecosystem and combines several architecture modes rather than specializing in cloud-neutral resource trade-offs |
-| [`ADR Development Skill`](https://github.com/7architect/adr-development-skill)                                           | Approval-gated ADR workflow connecting decisions, implementation, and verification evidence                                  | Decision governance, approval boundaries, acceptance criteria, and evidence history               | Governs architecture decisions but does not itself model system resources, workload scenarios, or alternative architecture efficiency         |
-| [`architecture-decisions`](https://github.com/pavi2410/agent-skills/blob/main/skills/architecture-decisions/SKILL.md)    | Create, evolve, discover, and supersede Architecture Decision Records                                                        | Decision traceability and lifecycle management                                                    | Focuses on ADR records rather than architecture discovery, resource estimation, cost modeling, or benchmark planning                          |
+The market has related capabilities, but the public descriptions reviewed for this initialization do not show one single solution that combines all of the following:
 
-### Positioning summary
+- a stable, versioned architecture-driver questionnaire;
+- interactive or file-based requirements capture;
+- multiple provider-neutral architecture configurations;
+- explicit Human acceptance before code assessment;
+- comparison of an accepted target architecture with current code;
+- deterministic resource and cost modelling;
+- evidence classes, source references, assumptions, and limitations;
+- authorized runtime validation with reproducible test plans.
 
-No exact one-to-one equivalent was identified in this initial survey. ATA combines several concerns that are usually separated across different tools:
+ATA should therefore differentiate through the complete evidence chain rather than through generic AI architecture diagrams or a single recommendation score.
 
-- source-driven system discovery and architecture inventory;
-- multi-dimensional Architecture Configuration rather than one architecture label;
-- deterministic resource, utilization, cost, and break-even modeling;
-- explicit `observed`, `inferred`, `assumed`, `calculated`, `simulated`, `measured`, and `unknown` evidence classes;
-- L1 static analysis through L4 empirical validation maturity levels;
-- applicable alternative architectures, exclusion reasons, and reproducible validation planning.
+## Installation
 
-These projects are potential references or complementary tools, not dependencies of ATA. Their descriptions do not by themselves establish feature equivalence; users should inspect the current repository and run its checks before adopting any external Skill.
+The current revision is a specification and Skill contract, not an executable analyzer.
+
+### Clone for review
+
+```powershell
+git clone https://github.com/NextEvoEco/architecture-tradeoff-analysis.git
+cd architecture-tradeoff-analysis
+```
+
+Review the Skill contract at `skills/analyze-architecture-tradeoffs/SKILL.md` and the expected adjustment plan at `FEATURE.md`.
+
+### Register with a compatible Skill host
+
+For an agent host that supports repository-based Skills, register or copy the following directory according to that host's installation mechanism:
+
+```text
+skills/analyze-architecture-tradeoffs/
+```
+
+The current contract is read-only and will stop at specification-level planning when implementation or benchmark execution is not authorized. An installation does not provide the deferred analysis engine.
+
+## Usage
+
+The intended usage after implementation is:
+
+1. Start with the versioned architecture-driver questionnaire or a compatible requirements file.
+2. Answer interactively or provide an answer file.
+3. Ask the Skill to normalize the answers and produce architecture options and trade-offs.
+4. Have a Human accept, revise, or reject the proposed target architecture.
+5. Provide the current repository and revision for code architecture assessment.
+6. Review implemented, partial, missing, conflicting, and unknown findings.
+7. Authorize a validation plan or selected tests in an appropriate environment.
+8. Review the final evidence-backed decision package.
+
+Example request:
+
+```text
+Use the Architecture Trade-off Analysis Skill.
+
+Input:
+- architecture-driver answers: requirements/architecture-drivers.md
+- current repository: .
+- repository revision: main@<commit>
+- requested analysis: compare modular monolith, containerized services,
+  and event-driven serverless configurations
+- authorization: read-only; do not deploy or modify the target system
+
+Produce:
+1. normalized architecture drivers;
+2. applicable architecture options and trade-offs;
+3. assumptions and unknowns;
+4. a Human decision record template;
+5. after a target is accepted, a code-conformance assessment;
+6. a separate validation and benchmark plan.
+```
 
 ## Repository guide
 
-- [Project scope](docs/project-scope.md) — objective, boundaries, users, and non-goals.
-- [Requirements](docs/requirements.md) — functional and non-functional requirements.
+- [Project scope](docs/project-scope.md) — current scope, boundaries, users, and non-goals.
+- [Requirements](docs/requirements.md) — current functional and non-functional requirements.
 - [Architecture classification](docs/architecture-classification.md) — independent dimensions and configuration rules.
-- [Analysis methodology](docs/analysis-methodology.md) — nine-phase workflow and responsibility boundaries.
+- [Analysis methodology](docs/analysis-methodology.md) — current analysis phases and responsibility boundaries.
 - [Resource efficiency model](docs/resource-efficiency-model.md) — units, formulas, scenarios, and cost rules.
 - [Evidence model](docs/evidence-model.md) — evidence classes, findings, traceability, and confidence.
-- [Input/output contract](docs/input-output-contract.md) — supported input and output shapes.
+- [Input/output contract](docs/input-output-contract.md) — current supported input and output shapes.
 - [Acceptance criteria](docs/acceptance-criteria.md) — definition of ready for implementation and release.
 - [Development roadmap](docs/development-roadmap.md) — proposed implementation phases.
-- [Initial Skill contract](skills/analyze-architecture-tradeoffs/SKILL.md) — runtime instructions and progressive-disclosure references.
+- [Expected feature adjustment](FEATURE.md) — proposed questionnaire-first workflow and staged assessment capabilities.
+- [Initial Skill contract](skills/analyze-architecture-tradeoffs/SKILL.md) — current runtime instructions and progressive-disclosure references.
 
 ## Design principles
 
-- Read-only by default; do not modify the analyzed system or its environment without explicit authorization.
+- Start from explicit architecture drivers, not generic architecture fashion.
+- Keep the question bank, normalized answers, recommendations, Human decisions, code findings, and runtime results as separate artifacts.
 - Compare architecture configurations, not isolated labels such as “microservices” or “serverless”.
-- Keep configured, observed, measured, calculated, simulated, and unknown values distinct.
-- Prefer deterministic scripts for formulas, transformation, schema validation, and reproducibility.
+- Keep configured, observed, measured, calculated, simulated, billing, and unknown values distinct.
+- Prefer deterministic scripts for question selection, formulas, transformation, schema validation, and reproducibility.
 - Never force an inapplicable alternative or rank architectures with an unsupported single score.
 - Preserve source references, assumptions, limitations, and validation requirements for every material finding.
+- Keep the analyzed repository and environment read-only unless the user explicitly authorizes a change.
 
 ## Expected analysis artifacts
 
-Depending on scope and maturity, a run may produce `architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `evidence-register.md`, `benchmark-plan.md`, and `analysis-summary.md`. Machine-readable JSON or CSV may accompany artifacts when later reuse or deterministic calculation requires it.
+The proposed workflow may produce:
+
+- `architecture-drivers.md` — normalized requirements and constraints;
+- `questionnaire-session.md` — question IDs, answers, clarifications, and provenance;
+- `architecture-options.md` — candidate configurations and applicability;
+- `architecture-decision.md` — Human decision and rationale;
+- `code-architecture-assessment.md` — current-code conformity and gaps;
+- `runtime-validation-plan.md` — test scenarios, metrics, and acceptance criteria;
+- `runtime-validation-report.md` — actual authorized measurements;
+- `evidence-register.md` — claims, evidence classes, references, and limitations.
+
+The existing artifact names in [input/output contract](docs/input-output-contract.md) remain available during the transition. Machine-readable JSON or CSV may accompany Markdown artifacts when deterministic reuse requires it.
 
 ## Review gate
 
-The current deliverable stops before implementation. Reviewers should approve or correct the scope, contracts, assumptions, risks, and roadmap before the project adds an analysis engine or executes benchmarks.
+The current deliverable stops before implementation. Reviewers should approve or correct the purpose, questionnaire contract, evidence model, Human decision boundary, risks, and roadmap before the project adds an analysis engine or executes benchmarks.
 
 The pre-existing `LICENSE` file is preserved. This initialization does not select, change, or extend an OSS license.

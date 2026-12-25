@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/architecture-decision.schema.json",
+  "title": "ATA Human Architecture Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "recommendation_id",
+    "questionnaire_id",
+    "questionnaire_version",
+    "status",
+    "selected_configuration_id",
+    "configuration_id",
+    "decision_source",
+    "rationale",
+    "reviewer",
+    "decided_at",
+    "evidence_refs",
+    "decision_gate",
+    "limitations"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommendation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questionnaire_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questionnaire_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "accepted",
+        "modified",
+        "rejected",
+        "deferred"
+      ]
+    },
+    "selected_configuration_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "configuration_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "target_configuration": {
+      "anyOf": [
+        {
+          "$ref": "architecture-configuration.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision_source": {
+      "type": "string",
+      "enum": [
+        "human_review"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decided_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decision_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "allowed_statuses",
+        "accepted_configuration_id",
+        "code_assessment_allowed",
+        "runtime_validation_allowed"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "human_decision_recorded"
+          ]
+        },
+        "accepted_configuration_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "allowed_statuses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "accepted",
+              "modified",
+              "rejected",
+              "deferred"
+            ]
+          }
+        },
+        "code_assessment_allowed": {
+          "type": "boolean"
+        },
+        "runtime_validation_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "accepted",
+              "modified"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_configuration"
+        ],
+        "properties": {
+          "configuration_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_configuration": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

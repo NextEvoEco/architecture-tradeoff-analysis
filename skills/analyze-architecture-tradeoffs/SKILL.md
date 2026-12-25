@@ -9,10 +9,11 @@ description: Optimize architecture choices from versioned architecture drivers, 
 
 This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization and a bounded requirements-driven architecture-option generator
-are available for Phases 1 and 2. The conversation adapter, semantic answer
-interpretation, full analysis engine, deterministic calculator, simulator,
-benchmark runner, provider adapters, and automated report generator are not
-implemented. Do not imply that these capabilities are available.
+plus a deterministic Human decision recorder are available for Phases 1 and 2.
+The conversation adapter, semantic answer interpretation, full analysis engine,
+deterministic calculator, simulator, benchmark runner, provider adapters, and
+automated report generator are not implemented. Do not imply that these
+capabilities are available.
 
 ## Use this Skill when
 
@@ -67,7 +68,7 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 2. Compare options across requirements, performance, scale, cost, complexity, reliability, security, maintainability, observability, migration, and vendor lock-in.
 3. Record satisfied and unsatisfied drivers, assumptions, exclusions, risks, and validation needs.
 4. For normalized file-based drivers, run the deterministic option generator described in [`scripts/README.md`](scripts/README.md). It provides a bounded provider-neutral catalog and does not rank options.
-5. Stop at the Human decision gate until a reviewer accepts, modifies, rejects, or defers a target.
+5. Record a reviewer decision with the deterministic decision helper described in [`scripts/README.md`](scripts/README.md). An accepted or modified target may be passed to later assessment stages; proposed, rejected, and deferred decisions remain blocked.
 
 ### Stage 3 — Code architecture assessment
 
@@ -123,7 +124,7 @@ The following are planned but unavailable in this revision:
 
 - conversation questionnaire capture and semantic answer interpretation;
 - full JSON Schema instance validation and contract diagnostics;
-- full semantic recommendation engine and Human decision recorder;
+- full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
 - automated architecture inventory;
 - deterministic resource and cost calculator;

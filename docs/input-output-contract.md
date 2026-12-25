@@ -67,6 +67,15 @@ trade-offs, validation needs, limitations, and a `human_decision_required`
 gate. It must not contain an accepted configuration unless a Human decision is
 supplied separately.
 
+The deterministic `record_architecture_decision.py` helper consumes that
+recommendation and a separate Human decision object. It emits an
+`architecture-decision.schema.json` artifact. The selected configuration must
+exist in the recommendation. An `accepted` decision preserves the selected
+configuration; a `modified` decision must provide an explicit target
+configuration. Only accepted or modified targets open the code-assessment and
+runtime-validation decision gate. Runtime execution remains separately
+authorized and must not be inferred from this gate.
+
 ## Artifact names
 
 When applicable, use these stable names:

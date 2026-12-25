@@ -61,3 +61,8 @@ The Phase 2 deterministic option generator is covered by
 composition, inferred-versus-unknown evidence classes, explicit exclusions,
 deterministic output, no ranking, and the Human decision gate that blocks code
 assessment and runtime validation.
+
+The Phase 2 Human decision recorder is covered by
+`test_architecture_decision.py`. It verifies candidate traceability, accepted
+and modified target preservation, blocked proposed/rejected/deferred states,
+and rejection of unknown or incomplete targets.

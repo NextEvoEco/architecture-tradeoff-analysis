@@ -1,0 +1,183 @@
+{
+  "decision_id": "ATA-DEC-nfr-core-1.0.0",
+  "recommendation_id": "ATA-REC-nfr-core-1.0.0",
+  "questionnaire_id": "nfr-core",
+  "questionnaire_version": "1.0.0",
+  "status": "accepted",
+  "selected_configuration_id": "event_driven_serverless",
+  "configuration_id": "event_driven_serverless",
+  "target_configuration": {
+    "configuration_id": "event_driven_serverless",
+    "name": "Event-driven on-demand execution with managed service boundaries",
+    "dimensions": {
+      "application_architecture": "modular_services",
+      "interaction_model": [
+        "synchronous_api",
+        "asynchronous_events"
+      ],
+      "execution_model": "on_demand",
+      "deployment_model": "serverless_functions_or_managed_tasks",
+      "infrastructure_management": "provider_managed_runtime",
+      "deployment_topology": "event_driven_components",
+      "state_management": "externalized_state_and_event_log",
+      "scaling_model": "elastic_on_demand_scaling"
+    },
+    "evidence_refs": [
+      "examples/minimal-requirements-only/answers.md:7",
+      "questionnaires/nfr-core-v1.md:10",
+      "examples/minimal-requirements-only/answers.md:14",
+      "questionnaires/nfr-core-v1.md:37",
+      "examples/minimal-requirements-only/answers.md:21",
+      "questionnaires/nfr-core-v1.md:66",
+      "examples/minimal-requirements-only/answers.md:28",
+      "questionnaires/nfr-core-v1.md:94",
+      "examples/minimal-requirements-only/answers.md:35",
+      "questionnaires/nfr-core-v1.md:123",
+      "examples/minimal-requirements-only/answers.md:42",
+      "questionnaires/nfr-core-v1.md:152",
+      "examples/minimal-requirements-only/answers.md:49",
+      "questionnaires/nfr-core-v1.md:180",
+      "examples/minimal-requirements-only/answers.md:56",
+      "questionnaires/nfr-core-v1.md:208"
+    ],
+    "status": "hypothesis",
+    "applicability": "conditional",
+    "requirements_satisfied": [
+      {
+        "question_id": "NFR-SCALE-001",
+        "reason": "The on-demand scaling dimension is structurally aligned with the explicit elastic-scaling driver; scale-out time and capacity remain unmeasured.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:14",
+          "questionnaires/nfr-core-v1.md:37"
+        ],
+        "evidence_class": "inferred"
+      }
+    ],
+    "requirements_unsatisfied": [],
+    "conditional_requirements": [
+      {
+        "question_id": "NFR-PERF-001",
+        "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:7",
+          "questionnaires/nfr-core-v1.md:10"
+        ],
+        "evidence_class": "inferred"
+      },
+      {
+        "question_id": "NFR-DATA-001",
+        "reason": "The configuration can express this driver, but the supplied answer does not establish that the target is met.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:35",
+          "questionnaires/nfr-core-v1.md:123"
+        ],
+        "evidence_class": "inferred"
+      }
+    ],
+    "unknown_requirements": [
+      {
+        "question_id": "NFR-INTEGRATION-001",
+        "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:21",
+          "questionnaires/nfr-core-v1.md:66"
+        ],
+        "evidence_class": "unknown"
+      },
+      {
+        "question_id": "NFR-AVAIL-001",
+        "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:28",
+          "questionnaires/nfr-core-v1.md:94"
+        ],
+        "evidence_class": "unknown"
+      },
+      {
+        "question_id": "NFR-SEC-001",
+        "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:42",
+          "questionnaires/nfr-core-v1.md:152"
+        ],
+        "evidence_class": "unknown"
+      },
+      {
+        "question_id": "NFR-OPS-001",
+        "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:49",
+          "questionnaires/nfr-core-v1.md:180"
+        ],
+        "evidence_class": "unknown"
+      },
+      {
+        "question_id": "NFR-COST-001",
+        "reason": "The answer is incomplete or explicitly uncertain; this option cannot claim a requirement outcome.",
+        "evidence_refs": [
+          "examples/minimal-requirements-only/answers.md:56",
+          "questionnaires/nfr-core-v1.md:208"
+        ],
+        "evidence_class": "unknown"
+      }
+    ],
+    "benefits": [
+      "Aligns on-demand execution with bursty or elastic workload drivers.",
+      "Reduces direct management of idle execution capacity when the platform limits are acceptable."
+    ],
+    "costs": [
+      "Adds event, platform, observability, and provider-specific operational constraints.",
+      "Long-running or high-throughput paths may require separate execution models."
+    ],
+    "risks": [
+      "Cold starts, concurrency limits, event duplication, and downstream throttling may affect behavior.",
+      "Provider or platform coupling can increase migration effort."
+    ],
+    "operational_implications": [
+      "Operate event contracts, dead-letter handling, idempotency, tracing, and platform quotas."
+    ],
+    "migration_implications": [
+      "Separate event-safe and idempotent paths before moving work to on-demand execution."
+    ],
+    "assumptions": [
+      "The workload can be decomposed into bounded invocations or managed tasks."
+    ],
+    "validation_needs": [
+      "Measure cold-start latency, burst scale-out time, concurrency limits, and recovery behavior.",
+      "Verify event delivery, duplicate handling, and downstream dependency limits."
+    ],
+    "decision_conditions": [
+      "Prefer when elastic or burst handling is important and the workload fits bounded, observable, and idempotent execution paths."
+    ],
+    "limitations": [
+      "This is a requirements-driven hypothesis, not an observation of the current code or environment.",
+      "No option is ranked; the Human reviewer must compare the conditions and trade-offs.",
+      "No performance, capacity, cost, or runtime claim is established by this output."
+    ]
+  },
+  "decision_source": "human_review",
+  "rationale": "The reviewer accepts the candidate for the next assessment stage, subject to the stated validation needs and limitations.",
+  "reviewer": "architecture-reviewer",
+  "decided_at": "2026-12-25T00:00:00+08:00",
+  "evidence_refs": [
+    "examples/minimal-requirements-only/architecture-options.json",
+    "examples/minimal-requirements-only/architecture-decision-input.json"
+  ],
+  "decision_gate": {
+    "status": "human_decision_recorded",
+    "accepted_configuration_id": "event_driven_serverless",
+    "allowed_statuses": [
+      "proposed",
+      "accepted",
+      "modified",
+      "rejected",
+      "deferred"
+    ],
+    "code_assessment_allowed": true,
+    "runtime_validation_allowed": true
+  },
+  "limitations": [
+    "This artifact records a Human decision and does not establish source-code conformity or runtime results.",
+    "Runtime validation still requires separate explicit authorization, environment, workload, metrics, and acceptance criteria."
+  ]
+}

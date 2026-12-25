@@ -19,6 +19,8 @@ All notable changes to this project will be documented here.
 - Phase 1 normalization tests for canonical ordering, unknown handling, and contract mismatches.
 - Bounded deterministic requirements-driven architecture-option generator with an explicit Human decision gate.
 - Phase 2 recommendation schema, fixture, and no-ranking tests.
+- Deterministic Human decision recorder with accepted/modified target handling and blocked non-accepting states.
+- Architecture decision schema, requirements-only decision fixture, and decision-gate tests.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

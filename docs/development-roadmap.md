@@ -21,10 +21,12 @@ not claim implementation or runtime facts.
 The bounded deterministic option generator, independent Architecture
 Configuration dimensions, explicit exclusions, requirement claims, trade-off
 conditions, assumptions, validation gaps, and Human decision gate are available
-for the initial candidate catalog. Semantic option discovery, broader
-applicability rules, and a Human decision recorder remain before this phase can
-be closed. The generator must not create an automatic final architecture
-decision or universal ranking.
+for the initial candidate catalog. A deterministic Human decision recorder now
+preserves accepted and modified targets while keeping proposed, rejected, and
+deferred decisions blocked. Semantic option discovery, broader applicability
+rules, and full decision lifecycle integration remain before this phase can be
+closed. The generator must not create an automatic final architecture decision
+or universal ranking.
 
 ## Phase 3 — Read-only source discovery
 

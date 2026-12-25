@@ -28,9 +28,16 @@ rules, and full decision lifecycle integration remain before this phase can be
 closed. The generator must not create an automatic final architecture decision
 or universal ranking.
 
-## Phase 3 — Read-only source discovery
+## Phase 3 — Read-only source discovery (in progress)
 
-Implement repository inventory, dependency/configuration discovery, source references, stable IDs, and basic artifact generation. Start with fixture-driven behavior and no target-system mutation. This phase is optional for requirements-only recommendation runs and required for source-based code assessment.
+A deterministic read-only inventory helper now records repository files,
+stable IDs, content hashes, supported declared dependencies,
+configuration/deployment artifacts, source references, explicit exclusions, and
+limitations. It starts with fixture-driven behavior and no target-system
+mutation. Broader language/package adapters, semantic architecture
+classification, and code assessment remain for later phases. This phase is
+optional for requirements-only recommendation runs and required for
+source-based code assessment.
 
 ## Phase 4 — L1 classification and code assessment
 

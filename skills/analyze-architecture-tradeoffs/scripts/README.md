@@ -58,6 +58,25 @@ runtime-validation planning. Runtime execution still requires separate
 authorization and evidence. `proposed`, `rejected`, and `deferred` decisions
 remain blocked.
 
+## Discover a source inventory
+
+Create a deterministic, read-only inventory for a supplied repository:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/discover_source_inventory.py `
+  --repository tests/fixtures/source-discovery `
+  --revision fixture-rev-001 `
+  --output tests/fixtures/source-discovery-inventory.json
+```
+
+The output records stable file IDs, relative paths, file metadata and hashes,
+supported declared dependencies, configuration artifacts, source references,
+and explicit exclusions. Sensitive filenames and common generated/VCS
+directories are excluded without reading their contents. The helper does not
+execute source code, infer a complete architecture classification, or modify
+the supplied repository. Omit `--revision` when the revision is unavailable;
+the output then marks it as `unknown` rather than inventing one.
+
 Conversation capture, semantic answer interpretation, full JSON Schema instance
-validation, source discovery, code assessment, resource calculation, simulation,
+validation, code assessment, resource calculation, simulation,
 benchmark execution, and runtime validation remain deferred.

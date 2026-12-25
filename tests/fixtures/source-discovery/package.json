@@ -1,0 +1,9 @@
+{
+  "name": "ata-source-fixture",
+  "dependencies": {
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "pytest-runner": "^2.0.0"
+  }
+}

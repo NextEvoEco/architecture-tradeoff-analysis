@@ -21,6 +21,8 @@ All notable changes to this project will be documented here.
 - Phase 2 recommendation schema, fixture, and no-ranking tests.
 - Deterministic Human decision recorder with accepted/modified target handling and blocked non-accepting states.
 - Architecture decision schema, requirements-only decision fixture, and decision-gate tests.
+- Deterministic read-only source inventory helper with stable file IDs, dependency/configuration discovery, exclusions, and source-reference tests.
+- Source inventory schema and source-only discovery documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

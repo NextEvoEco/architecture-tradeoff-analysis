@@ -8,12 +8,12 @@ description: Optimize architecture choices from versioned architecture drivers, 
 ## Status
 
 This is a read-only Skill contract. Deterministic file-based questionnaire
-normalization and a bounded requirements-driven architecture-option generator
-plus a deterministic Human decision recorder are available for Phases 1 and 2.
-The conversation adapter, semantic answer interpretation, full analysis engine,
-deterministic calculator, simulator, benchmark runner, provider adapters, and
-automated report generator are not implemented. Do not imply that these
-capabilities are available.
+normalization, a bounded requirements-driven architecture-option generator, a
+deterministic Human decision recorder, and a read-only source inventory helper
+are available for Phases 1 through 3. The conversation adapter, semantic answer
+interpretation, code-assessment engine, deterministic calculator, simulator,
+benchmark runner, provider adapters, and automated report generator are not
+implemented. Do not imply that these capabilities are available.
 
 ## Use this Skill when
 
@@ -70,7 +70,20 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 4. For normalized file-based drivers, run the deterministic option generator described in [`scripts/README.md`](scripts/README.md). It provides a bounded provider-neutral catalog and does not rank options.
 5. Record a reviewer decision with the deterministic decision helper described in [`scripts/README.md`](scripts/README.md). An accepted or modified target may be passed to later assessment stages; proposed, rejected, and deferred decisions remain blocked.
 
-### Stage 3 — Code architecture assessment
+### Stage 3 — Read-only source discovery
+
+1. Require a supplied source repository and read-only authorization.
+2. Run the deterministic source inventory helper described in
+   [`scripts/README.md`](scripts/README.md).
+3. Preserve relative file paths, stable IDs, dependency manifests, declared
+   dependency names and versions when supported, configuration artifacts,
+   excluded sensitive/generated paths, and source references.
+4. Treat an unknown repository revision, unreadable file, or unsupported
+   manifest parser as explicit unknown/limitation output.
+5. Do not execute source code, infer a complete architecture classification, or
+   modify the supplied repository.
+
+### Stage 4 — Code architecture assessment
 
 1. Require a current source repository and an accepted or explicitly supplied target architecture.
 2. Compare target dimensions and architecture drivers with source boundaries, dependencies, flows, contracts, and configuration.
@@ -78,7 +91,7 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 4. Preserve paths, symbols, line ranges, repository revision, evidence classes, assumptions, limitations, and migration implications.
 5. Do not claim runtime measurements from static source evidence.
 
-### Stage 4 — Runtime validation
+### Stage 5 — Runtime validation
 
 1. Define validation or benchmark scenarios for claims that remain unproven.
 2. Require explicit authorization, a declared environment, comparable workload, metrics, expected results, acceptance criteria, and reproducible instructions.
@@ -126,7 +139,7 @@ The following are planned but unavailable in this revision:
 - full JSON Schema instance validation and contract diagnostics;
 - full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
-- automated architecture inventory;
+- code-level architecture assessment and automated classification;
 - deterministic resource and cost calculator;
 - simulation engine;
 - benchmark executor and measurement capture;

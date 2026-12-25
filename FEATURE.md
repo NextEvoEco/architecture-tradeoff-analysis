@@ -1,6 +1,6 @@
 # Expected Feature Adjustment: Requirements-Driven Architecture Optimization
 
-Status: Phase 2 bounded recommendation and Human decision gate in progress; later implementation phases pending
+Status: Phase 3 read-only source discovery in progress; code assessment and later implementation phases pending
 Owner: Architecture Trade-off Analysis maintainers
 Scope: Specification and bounded deterministic helpers before the full analysis engine
 

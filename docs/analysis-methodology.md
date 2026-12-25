@@ -16,7 +16,14 @@ The conversation and file-based input paths must produce the same normalized rep
 
 ### Phase 1 — System and source discovery when available
 
-Inventory supplied repositories and artifacts. Identify the system boundary, components, service boundaries, entry points, execution paths, dependency graph, data flow, control flow, external services, and deployment units. This phase is optional for a requirements-only run and mandatory before source-based code assessment.
+Inventory supplied repositories and artifacts. The deterministic Phase 3 helper
+records relative files, stable IDs, supported dependency manifests,
+configuration/deployment artifacts, exclusions, and source references without
+executing code or modifying the supplied repository. Semantic system-boundary,
+component, service-boundary, entry-point, execution-path, dependency-graph,
+data-flow, control-flow, external-service, and deployment-unit interpretation
+remains a later code-assessment concern. This phase is optional for a
+requirements-only run and mandatory before source-based code assessment.
 
 ### Phase 2 — Resource characterization
 

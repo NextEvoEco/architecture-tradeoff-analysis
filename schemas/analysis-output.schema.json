@@ -82,7 +82,33 @@
       "$ref": "architecture-drivers.schema.json"
     },
     "architecture_inventory": {
-      "type": "object"
+      "oneOf": [
+        {
+          "$ref": "source-inventory.schema.json"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "not_requested",
+                "not_available"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
     },
     "baseline_configuration": {
       "type": "object"

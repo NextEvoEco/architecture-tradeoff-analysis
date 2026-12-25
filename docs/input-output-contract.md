@@ -57,6 +57,17 @@ Every run returns an analysis envelope containing:
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
+### Phase 3 source inventory artifact
+
+The deterministic source discovery helper may emit a standalone
+`source-inventory.schema.json` artifact. It records the supplied repository
+path and revision state, relative file inventory, stable file IDs, calculated
+content hashes, supported declared dependency entries, configuration artifacts,
+source references, explicit exclusions, and limitations. It is read-only
+metadata discovery, not architecture classification or code conformity
+assessment. Sensitive filenames and common generated/VCS directories are
+excluded without reading their contents.
+
 ### Phase 2 recommendation artifact
 
 The bounded Phase 2 helper may emit a standalone
@@ -80,7 +91,7 @@ authorized and must not be inferred from this gate.
 
 When applicable, use these stable names:
 
-`architecture-drivers.md`, `architecture-drivers.json`, `questionnaire-session.md`, `architecture-inventory.md`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `architecture-options.md`, `architecture-options.json`, `architecture-decision.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `code-architecture-assessment.md`, `evidence-register.md`, `runtime-validation-plan.md`, `runtime-validation-report.md`, `benchmark-plan.md`, and `analysis-summary.md`.
+`architecture-drivers.md`, `architecture-drivers.json`, `questionnaire-session.md`, `architecture-inventory.md`, `architecture-inventory.json`, `architecture-classification.md`, `resource-profile.md`, `baseline-architecture.md`, `architecture-options.md`, `architecture-options.json`, `architecture-decision.md`, `alternative-architectures.md`, `workload-scenarios.md`, `resource-efficiency-analysis.md`, `architecture-tradeoff-report.md`, `code-architecture-assessment.md`, `evidence-register.md`, `runtime-validation-plan.md`, `runtime-validation-report.md`, `benchmark-plan.md`, and `analysis-summary.md`.
 
 ## Partial results
 

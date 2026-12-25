@@ -14,18 +14,19 @@ The primary question is:
 
 Runtime and deployment evidence can strengthen the analysis, but it is a later validation layer rather than the only starting point.
 
-## Four-stage workflow
+## Five-stage workflow
 
 ```mermaid
 flowchart LR
     A["1. Architecture drivers\nNFR questionnaire or requirements file"]
     B["2. Architecture recommendation\nOptions and trade-offs"]
     C["Human decision\nAccept, change, or reject"]
-    D["3. Code architecture assessment\nCompare accepted target with current code"]
-    E["4. Runtime validation\nTest the authorized target environment"]
+    D["3. Read-only source discovery\nInventory files, dependencies, and configuration"]
+    E["4. Code architecture assessment\nCompare accepted target with current code"]
+    G["5. Runtime validation\nTest the authorized target environment"]
     F["Evidence-backed decision package"]
 
-    A --> B --> C --> D --> E --> F
+    A --> B --> C --> D --> E --> G --> F
 ```
 
 ### 1. Capture architecture drivers
@@ -59,7 +60,15 @@ ATA compares independent dimensions. For example, a modular monolith may run in 
 
 The AI presents decision conditions and trade-offs. It does not claim a universal best architecture or make the final decision for the Human reviewer.
 
-### 3. Assess the current code against the accepted decision
+### 3. Discover source evidence read-only
+
+When a source repository is supplied, the Skill can create a deterministic
+inventory of repository files, supported dependency manifests, configuration
+artifacts, excluded sensitive paths, and source references. This step records
+what is present without executing code, inferring architecture classification,
+or changing the analyzed repository.
+
+### 4. Assess the current code against the accepted decision
 
 After a Human accepts or changes a recommendation, the Skill compares the accepted target architecture with the current codebase. The result classifies findings as:
 
@@ -71,7 +80,7 @@ After a Human accepts or changes a recommendation, the Skill compares the accept
 
 This is a static code architecture assessment. It may identify boundaries, dependencies, missing contracts, and migration work, but it must not claim measured latency, utilization, cost, or capacity without runtime evidence.
 
-### 4. Validate the authorized runtime environment
+### 5. Validate the authorized runtime environment
 
 The final layer tests selected claims in an authorized environment. Possible checks include load, burst, scale-out time, latency, throughput, failure recovery, resource usage, and cost-model validation.
 
@@ -80,14 +89,15 @@ Configuration, observation, calculation, simulation, measurement, and billing qu
 ## Current status
 
 This repository contains the Project Initialization and Specification Definition
-artifacts plus bounded Phase 1 and Phase 2 implementation helpers. It includes
+artifacts plus bounded Phase 1, Phase 2, and Phase 3 implementation helpers. It includes
 the initial scope, requirements, architecture classification, resource model,
 evidence model, input/output contract, acceptance criteria, roadmap, schemas,
 examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
-This revision includes a deterministic file-based questionnaire normalizer and
-a bounded requirements-driven architecture-option generator. The conversation
-adapter, semantic answer interpretation, full analysis engine, deterministic
+This revision includes a deterministic file-based questionnaire normalizer, a
+bounded requirements-driven architecture-option generator, a Human decision
+recorder, and a read-only source inventory helper. The conversation adapter,
+semantic answer interpretation, code-assessment engine, deterministic
 calculator, simulation engine, benchmark runner, provider adapters, and
 automated report generator are not implemented yet.
 

@@ -66,3 +66,9 @@ The Phase 2 Human decision recorder is covered by
 `test_architecture_decision.py`. It verifies candidate traceability, accepted
 and modified target preservation, blocked proposed/rejected/deferred states,
 and rejection of unknown or incomplete targets.
+
+The Phase 3 read-only source discovery helper is covered by
+`test_source_discovery.py`. It verifies deterministic inventory output, stable
+file IDs, declared dependency and configuration discovery, explicit sensitive
+path exclusion, scope exclusion, and unknown revision handling without
+modifying the fixture repository.

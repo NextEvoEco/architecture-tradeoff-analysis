@@ -82,8 +82,9 @@ modified Human target, an explicit environment/revision, comparable
 functionality/workload/service-quality controls, metrics, acceptance criteria,
 and reproducible instructions. It produces planned checks with unknown
 evidence status and preserves explicit authorization as `authorized_not_executed`;
-it does not execute a target or claim a benchmark passed. A separately
-authorized executor and measurement capture remain future work.
+it does not execute a target or claim a benchmark passed. Phase 8 plan
+generation is complete; a separately authorized executor and measurement
+capture remain future work.
 
 ## Phase 9 — Research extensions
 
@@ -92,8 +93,8 @@ unknown or conflicting findings into deferred proposals containing a research
 question, hypothesis, candidate explanations, experiment variables, controls,
 metrics, and source references. It does not infer root causes, execute
 prototypes, collect empirical evidence, make autonomous architecture
-decisions, or generalize results. Those remain separately scoped research
-capabilities.
+decisions, or generalize results. Phase 9 contract generation is complete;
+those remain separately scoped research capabilities.
 
 ## Exit conditions for the first implementation release
 
@@ -102,4 +103,6 @@ capabilities.
 - L1 output is traceable and reproducible.
 - L2 calculations are deterministic and unit-tested if included.
 - Read-only, Human decision, and authorization boundaries are enforced.
-- Unverified L3/L4 capabilities are clearly marked as unavailable.
+- Bounded L3 simulation and L4 validation-plan capabilities are clearly
+  marked as simulated/planned; runtime execution and measured L4 results
+  remain unavailable.

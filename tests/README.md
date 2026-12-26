@@ -85,3 +85,9 @@ The Phase 5 deterministic resource model is covered by
 separation, compatible unit conversion, explicit formulas, utilization and
 cost composition, sensitivity ranges, missing-input limitations, and invalid
 unit rejection without inventing values.
+
+The Phase 6 deterministic trade-off comparer is covered by
+`test_tradeoff_comparison.py`. It verifies reproducibility, independent
+dimension comparison, explicit exclusions, unknown baseline handling,
+traceable references, Human decision separation, and the absence of ranking or
+scoring fields.

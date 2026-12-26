@@ -109,6 +109,15 @@ units, formulas, input references, supplied cost terms, and sensitivity
 ranges. Calculated values are labeled `calculated`; missing inputs and
 unresolved cost terms remain visible in `limitations`.
 
+### Phase 6 trade-off report artifact
+
+The deterministic `compare_architecture_tradeoffs.py` helper consumes the
+recommendation catalog and an explicit baseline configuration. It emits a
+`tradeoff-report.schema.json` artifact containing applicable alternatives,
+explicit exclusions, dimension-level trade-offs, migration and operational
+implications, validation needs, and a separate Human decision state. It does
+not emit a rank, score, universal winner, or automatic acceptance.
+
 ## Artifact names
 
 When applicable, use these stable names:

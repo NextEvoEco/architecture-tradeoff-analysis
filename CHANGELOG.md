@@ -27,6 +27,8 @@ All notable changes to this project will be documented here.
 - Code assessment schema, fixture-driven tests, and Phase 4 documentation.
 - Deterministic L2 resource model with explicit allocation, usage, and billing layers, compatible unit conversion, formulas, workload scenarios, sensitivity ranges, and supplied cost-term composition.
 - Resource model schema, fixture-driven tests, and Phase 5 documentation.
+- Deterministic Phase 6 trade-off comparer with applicability/exclusion handling, independent dimension comparison, migration and operational implications, and separate Human decision state.
+- Trade-off report schema, fixture-driven tests, and Phase 6 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

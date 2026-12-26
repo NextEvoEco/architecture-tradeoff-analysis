@@ -62,6 +62,12 @@ proof that a target will be met. Unsupported requested candidates remain
 explicit exclusions, and every generated package stops at the Human decision
 gate.
 
+The first deterministic Phase 6 comparer consumes that catalog and an explicit
+baseline. It emits dimension-level differences and carries forward the option's
+conditions, benefits, costs, risks, migration implications, operational
+implications, and validation needs. It deliberately emits no rank, score, or
+automatic acceptance.
+
 ## Human decision gate
 
 The recommendation output is a decision-support package. A Human reviewer must accept, modify, reject, or defer the target architecture before the Skill treats it as the input to code assessment or runtime validation. Preserve the selected configuration, rationale, reviewer state, assumptions, and unresolved questions as an architecture decision artifact.

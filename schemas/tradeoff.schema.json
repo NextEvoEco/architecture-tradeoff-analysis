@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/tradeoff.schema.json",
+  "title": "ATA Dimension-level Architecture Trade-off",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tradeoff_id",
+    "alternative_configuration_id",
+    "dimension",
+    "baseline_value",
+    "alternative_value",
+    "change",
+    "evidence_class",
+    "conditions",
+    "benefits",
+    "costs",
+    "risks",
+    "migration_implications",
+    "operational_implications",
+    "validation_needs",
+    "source_references",
+    "limitations"
+  ],
+  "properties": {
+    "tradeoff_id": {"type": "string", "minLength": 1},
+    "alternative_configuration_id": {"type": "string", "minLength": 1},
+    "dimension": {"type": "string", "minLength": 1},
+    "baseline_value": {"type": ["string", "array", "null"]},
+    "alternative_value": {"type": ["string", "array", "null"]},
+    "change": {"type": "string", "enum": ["unchanged", "changed", "unknown"]},
+    "evidence_class": {"type": "string", "enum": ["inferred", "unknown"]},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "benefits": {"type": "array", "items": {"type": "string"}},
+    "costs": {"type": "array", "items": {"type": "string"}},
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "migration_implications": {"type": "array", "items": {"type": "string"}},
+    "operational_implications": {"type": "array", "items": {"type": "string"}},
+    "validation_needs": {"type": "array", "items": {"type": "string"}},
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

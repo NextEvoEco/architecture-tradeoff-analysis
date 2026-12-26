@@ -119,3 +119,20 @@ and `billing` layers, records formulas and input references, composes supplied
 cost terms, and normalizes sensitivity ranges. Missing duration, workload, or
 cost inputs remain explicit limitations. It does not invent prices, workload
 values, capacity, provider billing rules, or measured results.
+
+## Compare alternative architectures and trade-offs
+
+Compare the bounded recommendation catalog against a selected baseline:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/compare_architecture_tradeoffs.py `
+  --recommendation examples/minimal-requirements-only/architecture-options.json `
+  --baseline-id modular_monolith `
+  --output architecture-tradeoff-report.json
+```
+
+The report compares independent dimensions and preserves benefits, costs,
+risks, migration implications, operational implications, validation needs, and
+explicit exclusions. It never creates a rank, score, universal winner, or
+accepted architecture decision. A Human decision remains a separate required
+state in the report.

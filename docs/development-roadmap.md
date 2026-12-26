@@ -50,7 +50,7 @@ limitations, migration implications, and the five finding states. Broader
 language adapters, semantic parsing, full schema-instance validation, and
 runtime evidence remain future work.
 
-## Phase 5 — L2 resource modeling (in progress)
+## Phase 5 — L2 resource modeling (completed)
 
 The deterministic resource model now accepts explicit allocation, usage, and
 billing observations, supported unit conversions, workload scenarios,
@@ -59,9 +59,13 @@ references and marks calculated outputs separately from observations. Provider
 pricing, source-derived resource inference, and runtime measurement remain
 outside this bounded phase.
 
-## Phase 6 — Alternative modeling and trade-offs
+## Phase 6 — Alternative modeling and trade-offs (in progress)
 
-Implement applicability rules, exclusions, architecture-configuration comparisons, migration/operational cost fields, and dimension-level report generation. Preserve the Human decision as a separate artifact from AI recommendations.
+The deterministic trade-off comparer now compares recommendation configurations
+against an explicit baseline by independent dimension. It preserves
+applicability and exclusions, benefits, costs, risks, migration and operational
+implications, validation needs, and a separate Human decision state without
+ranking or accepting an option automatically.
 
 ## Phase 7 — L3 simulation
 

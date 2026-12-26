@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/tradeoff-report.schema.json",
+  "title": "ATA Alternative Architecture Trade-off Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "report_id",
+    "baseline_configuration",
+    "alternative_configurations",
+    "tradeoffs",
+    "exclusions",
+    "human_decision",
+    "limitations"
+  ],
+  "properties": {
+    "status": {"type": "string", "enum": ["generated", "partial"]},
+    "report_id": {"type": "string", "minLength": 1},
+    "baseline_configuration": {"$ref": "architecture-configuration.schema.json"},
+    "alternative_configurations": {"type": "array", "items": {"$ref": "architecture-configuration.schema.json"}},
+    "tradeoffs": {"type": "array", "items": {"$ref": "tradeoff.schema.json"}},
+    "exclusions": {"type": "array", "items": {"type": "object"}},
+    "human_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "required", "accepted_configuration_id"],
+      "properties": {
+        "status": {"type": "string", "enum": ["not_recorded", "proposed", "accepted", "modified", "rejected", "deferred"]},
+        "required": {"type": "boolean"},
+        "accepted_configuration_id": {"type": ["string", "null"]},
+        "decision_id": {"type": "string"}
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

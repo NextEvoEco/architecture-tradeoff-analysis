@@ -11,8 +11,9 @@ This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization, a bounded requirements-driven architecture-option generator, a
 deterministic Human decision recorder, a read-only source inventory helper, and
 a bounded L1 code-assessment helper and a deterministic L2 resource-modeling
-helper are available for Phases 1 through 5. The conversation adapter,
-semantic answer interpretation, simulator, benchmark runner, provider adapters, and automated
+helper and a deterministic dimension-level trade-off comparer are available
+for Phases 1 through 6. The conversation adapter, semantic answer
+interpretation, simulator, benchmark runner, provider adapters, and automated
 report generator are not implemented. Do not imply that these capabilities are
 available.
 
@@ -69,7 +70,8 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 2. Compare options across requirements, performance, scale, cost, complexity, reliability, security, maintainability, observability, migration, and vendor lock-in.
 3. Record satisfied and unsatisfied drivers, assumptions, exclusions, risks, and validation needs.
 4. For normalized file-based drivers, run the deterministic option generator described in [`scripts/README.md`](scripts/README.md). It provides a bounded provider-neutral catalog and does not rank options.
-5. Record a reviewer decision with the deterministic decision helper described in [`scripts/README.md`](scripts/README.md). An accepted or modified target may be passed to later assessment stages; proposed, rejected, and deferred decisions remain blocked.
+5. When comparing candidates, run `compare_architecture_tradeoffs.py` against an explicit baseline. It emits dimension-level conditions and exclusions without ranking or accepting an option.
+6. Record a reviewer decision with the deterministic decision helper described in [`scripts/README.md`](scripts/README.md). An accepted or modified target may be passed to later assessment stages; proposed, rejected, and deferred decisions remain blocked.
 
 ### Stage 3 — Read-only source discovery
 

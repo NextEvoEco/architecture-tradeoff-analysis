@@ -31,6 +31,8 @@ All notable changes to this project will be documented here.
 - Trade-off report schema, fixture-driven tests, and Phase 6 documentation.
 - Declared deterministic L3 single-queue workload simulation with published assumptions, normalized parameters, trace, and simulated metrics.
 - Simulation schema, fixture-driven tests, and Phase 7 documentation.
+- Deterministic L4 runtime-validation plan helper with Human decision gating, isolated environment/revision requirements, comparable workload controls, explicit metrics and acceptance criteria, and no-execution boundary.
+- Runtime-validation plan schema, fixture-driven tests, and Phase 8 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

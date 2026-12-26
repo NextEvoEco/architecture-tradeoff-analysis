@@ -1,0 +1,125 @@
+{
+  "plan_id": "ATA-L4-fixture-plan",
+  "decision": {
+    "decision_id": "ATA-DEC-nfr-core-1.0.0",
+    "status": "accepted",
+    "configuration_id": "event_driven_serverless",
+    "decision_gate": {
+      "runtime_validation_allowed": true,
+      "accepted_configuration_id": "event_driven_serverless"
+    }
+  },
+  "environment": {
+    "environment_id": "fixture-isolated-env",
+    "description": "Dedicated non-production environment declared by the fixture.",
+    "revision": "fixture-rev-001",
+    "isolation": "No production traffic; dedicated test data and service boundaries.",
+    "data_policy": "Synthetic data only; no secrets or customer records.",
+    "source_references": [
+      "tests/fixtures/runtime-validation/input.json:environment"
+    ]
+  },
+  "scenarios": [
+    {
+      "scenario_id": "burst-api",
+      "purpose": "Evaluate the declared burst workload against the target service-quality criteria.",
+      "workload": {
+        "profile_id": "burst-profile-1",
+        "description": "A supplied burst profile with explicit request counts and duration.",
+        "parameters": {
+          "arrival_rate_per_second": 20,
+          "duration_seconds": 60,
+          "concurrency": 10
+        },
+        "evidence_class": "assumed",
+        "source_references": [
+          "tests/fixtures/runtime-validation/input.json:scenarios[0].workload"
+        ]
+      },
+      "comparability_controls": [
+        {
+          "control_id": "functionality",
+          "description": "Use the same API operation and response correctness assertions for every candidate run.",
+          "source_references": ["tests/fixtures/runtime-validation/input.json:controls:functionality"]
+        },
+        {
+          "control_id": "workload",
+          "description": "Use the same request mix, arrival profile, duration, and concurrency limits.",
+          "source_references": ["tests/fixtures/runtime-validation/input.json:controls:workload"]
+        },
+        {
+          "control_id": "service_quality",
+          "description": "Use the same timeout, retry, warm-up, and error-classification rules.",
+          "source_references": ["tests/fixtures/runtime-validation/input.json:controls:service_quality"]
+        }
+      ],
+      "metric_ids": ["throughput", "p95_latency", "error_rate"],
+      "acceptance_criteria_ids": ["throughput-min", "latency-max", "error-rate-max"],
+      "reproducible_instructions": [
+        "Build and deploy only the target revision fixture-rev-001 into fixture-isolated-env.",
+        "Apply the declared burst-profile-1 request mix after the documented warm-up.",
+        "Capture the declared metrics without changing workload or acceptance criteria between runs."
+      ],
+      "source_references": [
+        "tests/fixtures/runtime-validation/input.json:scenarios[0]"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "throughput",
+      "name": "completed workload throughput",
+      "unit": "workload_units_per_second",
+      "collection_method": "Count completed valid responses divided by the measured scenario duration.",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:metrics:throughput"]
+    },
+    {
+      "metric_id": "p95_latency",
+      "name": "95th percentile response latency",
+      "unit": "milliseconds",
+      "collection_method": "Compute p95 from timestamped valid responses after the declared warm-up.",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:metrics:p95_latency"]
+    },
+    {
+      "metric_id": "error_rate",
+      "name": "response error ratio",
+      "unit": "ratio",
+      "collection_method": "Count classified failed responses divided by total valid requests.",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:metrics:error_rate"]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "throughput-min",
+      "metric_id": "throughput",
+      "operator": ">=",
+      "threshold": {"value": 18, "unit": "workload_units_per_second"},
+      "evidence_class": "assumed",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:criteria:throughput-min"]
+    },
+    {
+      "criterion_id": "latency-max",
+      "metric_id": "p95_latency",
+      "operator": "<=",
+      "threshold": {"value": 300, "unit": "milliseconds"},
+      "evidence_class": "assumed",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:criteria:latency-max"]
+    },
+    {
+      "criterion_id": "error-rate-max",
+      "metric_id": "error_rate",
+      "operator": "<=",
+      "threshold": {"value": 0.01, "unit": "ratio"},
+      "evidence_class": "assumed",
+      "source_references": ["tests/fixtures/runtime-validation/input.json:criteria:error-rate-max"]
+    }
+  ],
+  "authorization": {
+    "execution_authorized": false,
+    "authorization_references": []
+  },
+  "source_references": [
+    "examples/minimal-requirements-only/architecture-decision.json",
+    "tests/fixtures/runtime-validation/input.json"
+  ]
+}

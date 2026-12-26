@@ -73,6 +73,14 @@ conditions, benefits, costs, risks, migration implications, operational
 implications, and validation needs. It deliberately emits no rank, score, or
 automatic acceptance.
 
+The first L4 implementation is a deterministic validation-plan generator. It
+requires an accepted or modified Human target, a declared environment and
+revision, comparable functionality/workload/service-quality controls, explicit
+metrics, acceptance criteria, and reproducible instructions. It creates
+planned checks with `unknown` evidence status. Authorization is recorded but
+does not execute a target; no metric becomes `measured` and no benchmark is
+reported as passed until a separately authorized executor captures evidence.
+
 ## Human decision gate
 
 The recommendation output is a decision-support package. A Human reviewer must accept, modify, reject, or defer the target architecture before the Skill treats it as the input to code assessment or runtime validation. Preserve the selected configuration, rationale, reviewer state, assumptions, and unresolved questions as an architecture decision artifact.
@@ -101,7 +109,12 @@ For claims not established by requirements, static analysis, or deterministic mo
 
 ### Phase 10 — Authorized execution and report generation
 
-Execute checks only when explicitly authorized in an appropriate environment. Capture actual measurements, billing quantities, test revision, workload parameters, and failures. Generate the applicable Markdown artifacts and optional JSON/CSV data. Include the analysis stage, maturity level, decision conditions, evidence register, assumptions, limitations, validation status, and next steps.
+Execute checks only when explicitly authorized in an appropriate environment
+through a future executor. Capture actual measurements, billing quantities,
+test revision, workload parameters, and failures. Generate the applicable
+Markdown artifacts and optional JSON/CSV data. Include the analysis stage,
+maturity level, decision conditions, evidence register, assumptions,
+limitations, validation status, and next steps.
 
 ## Responsibility boundaries
 

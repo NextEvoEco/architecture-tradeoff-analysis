@@ -126,6 +126,19 @@ model version, assumptions, source references, normalized parameters, trace,
 and metrics labeled `simulated`. It is not an executed benchmark and does not
 establish production capacity or runtime quality.
 
+### Phase 8 runtime-validation plan artifact
+
+The deterministic `plan_runtime_validation.py` helper emits a
+`runtime-validation-plan.schema.json` artifact at L4. It requires an accepted
+or modified Human decision with `runtime_validation_allowed=true`, a declared
+environment and revision, comparable functionality/workload/service-quality
+controls, explicit metrics, acceptance criteria, source references, and
+reproducible instructions. Planned metrics and checks have evidence class
+`unknown`; explicit execution authorization is recorded as
+`authorized_not_executed` and never causes this helper to execute a target.
+The artifact cannot claim measured results or a passed benchmark. A future
+executor must preserve the plan and separately capture actual measurements.
+
 ## Artifact names
 
 When applicable, use these stable names:

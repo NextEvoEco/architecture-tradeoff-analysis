@@ -206,42 +206,7 @@
       "$ref": "simulation.schema.json"
     },
     "runtime_validation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "status"
-      ],
-      "properties": {
-        "status": {
-          "type": "string",
-          "enum": [
-            "not_requested",
-            "not_authorized",
-            "blocked_by_decision",
-            "planned",
-            "executed",
-            "validated"
-          ]
-        },
-        "authorization": {
-          "type": "string"
-        },
-        "environment": {
-          "type": "string"
-        },
-        "checks": {
-          "type": "array",
-          "items": {
-            "type": "object"
-          }
-        },
-        "limitations": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
+      "$ref": "runtime-validation-plan.schema.json"
     },
     "findings": {
       "type": "array",

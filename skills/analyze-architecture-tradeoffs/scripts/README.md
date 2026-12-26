@@ -1,6 +1,6 @@
 # Skill Scripts
 
-The repository contains deterministic Phase 1 through Phase 4 helpers.
+The repository contains deterministic Phase 1 through Phase 8 helpers.
 They preserve source references and do not modify an analyzed repository or
 claim runtime measurements.
 
@@ -78,8 +78,7 @@ the supplied repository. Omit `--revision` when the revision is unavailable;
 the output then marks it as `unknown` rather than inventing one.
 
 Conversation capture, semantic answer interpretation, full JSON Schema instance
-validation, simulation,
-benchmark execution, and runtime validation remain deferred.
+validation, benchmark execution, and measurement capture remain deferred.
 
 ## Assess code architecture against an accepted target
 
@@ -152,3 +151,23 @@ The output publishes model ID/version, assumptions, normalized parameters,
 trace, and metrics labeled `simulated`. It is reproducible for the same input
 and never claims a measurement, benchmark pass, production capacity, or
 availability result.
+
+## Build an L4 runtime-validation plan
+
+Create a validation plan only after a Human decision artifact has opened the
+runtime-validation gate:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/plan_runtime_validation.py `
+  --input tests/fixtures/runtime-validation/input.json `
+  --output runtime-validation-plan.json
+```
+
+The helper requires an accepted or modified target, a declared isolated
+environment and revision, comparable functionality/workload/service-quality
+controls, explicit metrics, acceptance criteria, source references, and
+reproducible instructions. It emits planned checks with unknown evidence
+status. It does not start a target, collect measurements, modify an
+environment, or report a benchmark as passed. Explicit execution authorization
+is preserved as `authorized_not_executed` until a separate executor is
+implemented and approved.

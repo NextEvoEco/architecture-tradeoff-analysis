@@ -69,14 +69,21 @@ ranking or accepting an option automatically.
 
 ## Phase 7 — L3 simulation (in progress)
 
-The deterministic queue simulation helper now supports piecewise-constant
-arrival phases, explicit service capacity, reproducible traces, model
-assumptions, and simulated metrics. It does not execute a target system or
-claim measured behavior. Additional simulation models remain future work.
+The deterministic queue simulation helper supports piecewise-constant arrival
+phases, explicit service capacity, reproducible traces, model assumptions, and
+simulated metrics. It does not execute a target system or claim measured
+behavior. Additional simulation models remain future work. Phase 7
+implementation is complete.
 
 ## Phase 8 — L4 validation planning and execution boundary
 
-Implement runtime-validation and benchmark-plan generation first. Add execution only behind explicit authorization, isolated environments, comparable workload controls, measurement capture, and acceptance checks.
+The deterministic runtime-validation plan helper now requires an accepted or
+modified Human target, an explicit environment/revision, comparable
+functionality/workload/service-quality controls, metrics, acceptance criteria,
+and reproducible instructions. It produces planned checks with unknown
+evidence status and preserves explicit authorization as `authorized_not_executed`;
+it does not execute a target or claim a benchmark passed. A separately
+authorized executor and measurement capture remain future work.
 
 ## Phase 9 — Research extensions
 

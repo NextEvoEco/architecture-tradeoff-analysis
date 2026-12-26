@@ -96,3 +96,9 @@ The Phase 7 declared simulation helper is covered by `test_simulation.py`. It
 verifies reproducibility, model and assumption publication, burst backlog
 behavior, simulated-only evidence labels, phase coverage validation, and
 partial status for unknown inputs.
+
+The Phase 8 runtime-validation plan helper is covered by
+`test_runtime_validation_plan.py`. It verifies deterministic planned checks,
+the accepted/modified Human decision gate, all three comparability controls,
+explicit authorization without execution, unknown evidence status, and
+rejection of undeclared metric references.

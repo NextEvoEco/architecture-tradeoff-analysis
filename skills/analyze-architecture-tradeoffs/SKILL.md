@@ -11,10 +11,11 @@ This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization, a bounded requirements-driven architecture-option generator, a
 deterministic Human decision recorder, a read-only source inventory helper, and
 a bounded L1 code-assessment helper and a deterministic L2 resource-modeling
-helper, a deterministic dimension-level trade-off comparer, and a declared L3
-simulation helper are available for Phases 1 through 7. The conversation
-adapter, semantic answer interpretation, benchmark runner, provider adapters, and automated
-report generator are not implemented. Do not imply that these capabilities are
+helper, a deterministic dimension-level trade-off comparer, a declared L3
+simulation helper, and an L4 runtime-validation plan helper are available for
+Phases 1 through 8. The conversation adapter, semantic answer interpretation,
+benchmark runner, provider adapters, measurement capture, and automated report
+generator are not implemented. Do not imply that these capabilities are
 available.
 
 ## Use this Skill when
@@ -97,9 +98,10 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 ### Stage 5 — Runtime validation
 
 1. Define validation or benchmark scenarios for claims that remain unproven.
-2. Require explicit authorization, a declared environment, comparable workload, metrics, expected results, acceptance criteria, and reproducible instructions.
-3. Execute only authorized checks and label actual outputs as measurements only when execution or supplied measurement evidence exists.
-4. Produce a runtime validation plan or report and preserve failures, limitations, and billing quantities.
+2. Run the deterministic `plan_runtime_validation.py` helper to require an accepted or modified Human target, a declared environment, comparable functionality/workload/service-quality controls, metrics, acceptance criteria, and reproducible instructions.
+3. Treat the generated checks as planned and keep their evidence class `unknown`; explicit execution authorization is preserved but does not execute a target.
+4. Execute only through a separately authorized executor and label actual outputs as measurements only when execution or supplied measurement evidence exists.
+5. Produce a runtime validation plan or report and preserve failures, limitations, and billing quantities.
 
 The detailed method is in [analysis-methodology.md](../../docs/analysis-methodology.md). Resource formulas are in [resource-efficiency-model.md](../../docs/resource-efficiency-model.md). Classification rules are in [architecture-classification.md](../../docs/architecture-classification.md).
 

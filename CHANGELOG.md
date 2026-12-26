@@ -29,6 +29,8 @@ All notable changes to this project will be documented here.
 - Resource model schema, fixture-driven tests, and Phase 5 documentation.
 - Deterministic Phase 6 trade-off comparer with applicability/exclusion handling, independent dimension comparison, migration and operational implications, and separate Human decision state.
 - Trade-off report schema, fixture-driven tests, and Phase 6 documentation.
+- Declared deterministic L3 single-queue workload simulation with published assumptions, normalized parameters, trace, and simulated metrics.
+- Simulation schema, fixture-driven tests, and Phase 7 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

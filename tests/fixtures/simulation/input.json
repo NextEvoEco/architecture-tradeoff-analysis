@@ -1,0 +1,76 @@
+{
+  "simulation_id": "SIM-FIXTURE-001",
+  "model": {
+    "model_id": "deterministic_single_queue",
+    "version": "1.0.0",
+    "description": "Piecewise-constant arrivals served by homogeneous parallel workers."
+  },
+  "parameters": {
+    "duration_seconds": {
+      "value": 60,
+      "unit": "seconds",
+      "evidence_class": "assumed",
+      "source_references": ["fixture:simulation:duration"]
+    },
+    "time_step_seconds": {
+      "value": 5,
+      "unit": "seconds",
+      "evidence_class": "assumed",
+      "source_references": ["fixture:simulation:step"]
+    },
+    "service_rate_per_second": {
+      "value": 10,
+      "unit": "workload_units_per_second",
+      "evidence_class": "assumed",
+      "source_references": ["fixture:simulation:service-rate"]
+    },
+    "servers": {
+      "value": 1,
+      "unit": "servers",
+      "evidence_class": "assumed",
+      "source_references": ["fixture:simulation:servers"]
+    },
+    "initial_queue_depth": {
+      "value": 0,
+      "unit": "workload_units",
+      "evidence_class": "assumed",
+      "source_references": ["fixture:simulation:initial-queue"]
+    },
+    "phases": [
+      {
+        "start_seconds": 0,
+        "end_seconds": 20,
+        "arrival_rate_per_second": {
+          "value": 5,
+          "unit": "workload_units_per_second",
+          "evidence_class": "assumed",
+          "source_references": ["fixture:simulation:phase-low"]
+        }
+      },
+      {
+        "start_seconds": 20,
+        "end_seconds": 40,
+        "arrival_rate_per_second": {
+          "value": 20,
+          "unit": "workload_units_per_second",
+          "evidence_class": "assumed",
+          "source_references": ["fixture:simulation:phase-burst"]
+        }
+      },
+      {
+        "start_seconds": 40,
+        "end_seconds": 60,
+        "arrival_rate_per_second": {
+          "value": 5,
+          "unit": "workload_units_per_second",
+          "evidence_class": "assumed",
+          "source_references": ["fixture:simulation:phase-recovery"]
+        }
+      }
+    ]
+  },
+  "assumptions": [
+    "Arrival and service rates are piecewise constant within each simulation step.",
+    "Workers are homogeneous and failures, retries, and downstream limits are not modeled."
+  ]
+}

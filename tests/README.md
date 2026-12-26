@@ -91,3 +91,8 @@ The Phase 6 deterministic trade-off comparer is covered by
 dimension comparison, explicit exclusions, unknown baseline handling,
 traceable references, Human decision separation, and the absence of ranking or
 scoring fields.
+
+The Phase 7 declared simulation helper is covered by `test_simulation.py`. It
+verifies reproducibility, model and assumption publication, burst backlog
+behavior, simulated-only evidence labels, phase coverage validation, and
+partial status for unknown inputs.

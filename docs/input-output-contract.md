@@ -118,6 +118,14 @@ explicit exclusions, dimension-level trade-offs, migration and operational
 implications, validation needs, and a separate Human decision state. It does
 not emit a rank, score, universal winner, or automatic acceptance.
 
+### Phase 7 simulation artifact
+
+The deterministic `simulate_workload.py` helper emits a `simulation.schema.json`
+artifact at L3 for the declared single-queue model. The artifact preserves
+model version, assumptions, source references, normalized parameters, trace,
+and metrics labeled `simulated`. It is not an executed benchmark and does not
+establish production capacity or runtime quality.
+
 ## Artifact names
 
 When applicable, use these stable names:

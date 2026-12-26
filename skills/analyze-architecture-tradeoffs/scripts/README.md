@@ -136,3 +136,19 @@ risks, migration implications, operational implications, validation needs, and
 explicit exclusions. It never creates a rank, score, universal winner, or
 accepted architecture decision. A Human decision remains a separate required
 state in the report.
+
+## Run a declared L3 simulation
+
+Run the supported deterministic queue model only with explicit parameters and
+assumptions:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/simulate_workload.py `
+  --input tests/fixtures/simulation/input.json `
+  --output simulation.json
+```
+
+The output publishes model ID/version, assumptions, normalized parameters,
+trace, and metrics labeled `simulated`. It is reproducible for the same input
+and never claims a measurement, benchmark pass, production capacity, or
+availability result.

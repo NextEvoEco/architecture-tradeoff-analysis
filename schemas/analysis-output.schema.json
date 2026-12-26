@@ -202,6 +202,9 @@
         "$ref": "tradeoff.schema.json"
       }
     },
+    "simulation": {
+      "$ref": "simulation.schema.json"
+    },
     "runtime_validation": {
       "type": "object",
       "additionalProperties": false,

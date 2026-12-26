@@ -1,6 +1,6 @@
 # Expected Feature Adjustment: Requirements-Driven Architecture Optimization
 
-Status: Phase 6 alternative modeling and trade-offs in progress; simulation and validation phases pending
+Status: Phase 7 L3 simulation in progress; L4 validation planning and research extensions pending
 Owner: Architecture Trade-off Analysis maintainers
 Scope: Specification and bounded deterministic helpers before the full analysis engine
 

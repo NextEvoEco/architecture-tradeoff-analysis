@@ -11,9 +11,9 @@ This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization, a bounded requirements-driven architecture-option generator, a
 deterministic Human decision recorder, a read-only source inventory helper, and
 a bounded L1 code-assessment helper and a deterministic L2 resource-modeling
-helper and a deterministic dimension-level trade-off comparer are available
-for Phases 1 through 6. The conversation adapter, semantic answer
-interpretation, simulator, benchmark runner, provider adapters, and automated
+helper, a deterministic dimension-level trade-off comparer, and a declared L3
+simulation helper are available for Phases 1 through 7. The conversation
+adapter, semantic answer interpretation, benchmark runner, provider adapters, and automated
 report generator are not implemented. Do not imply that these capabilities are
 available.
 
@@ -142,7 +142,6 @@ The following are planned but unavailable in this revision:
 - full JSON Schema instance validation and contract diagnostics;
 - full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
-- simulation engine;
 - benchmark executor and measurement capture;
 - automated report generator;
 - provider pricing adapters.

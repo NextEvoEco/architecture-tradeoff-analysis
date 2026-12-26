@@ -47,6 +47,11 @@ Generate only alternatives that address an architecture driver or visible constr
 
 Define relevant idle, low, normal, peak, bursty, sustained-high, concurrent, long-running, and failure/recovery scenarios. For every parameter, record a source or explicit assumption, unit, range, and whether it is configured, estimated, simulated, or measured.
 
+The first L3 implementation is a declared deterministic single-queue model
+with piecewise-constant arrivals. It publishes model version, assumptions,
+normalized parameters, a trace, and metrics labeled `simulated`. It is not a
+benchmark and cannot establish runtime capacity, latency, cost, or availability.
+
 ### Phase 6 — Resource efficiency analysis
 
 Apply deterministic formulas to supported scenarios. Preserve inputs, units, formulas, conversion factors, output precision, and uncertainty. Calculate utilization, idle ratio, throughput, latency, scaling overhead, cost per workload unit, and break-even points only when the inputs justify them.

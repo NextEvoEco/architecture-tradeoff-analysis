@@ -59,7 +59,7 @@ references and marks calculated outputs separately from observations. Provider
 pricing, source-derived resource inference, and runtime measurement remain
 outside this bounded phase.
 
-## Phase 6 — Alternative modeling and trade-offs (in progress)
+## Phase 6 — Alternative modeling and trade-offs (completed)
 
 The deterministic trade-off comparer now compares recommendation configurations
 against an explicit baseline by independent dimension. It preserves
@@ -67,9 +67,12 @@ applicability and exclusions, benefits, costs, risks, migration and operational
 implications, validation needs, and a separate Human decision state without
 ranking or accepting an option automatically.
 
-## Phase 7 — L3 simulation
+## Phase 7 — L3 simulation (in progress)
 
-Add declared simulation models for selected workload patterns. Treat simulated outputs as simulations, publish model assumptions, and test reproducibility.
+The deterministic queue simulation helper now supports piecewise-constant
+arrival phases, explicit service capacity, reproducible traces, model
+assumptions, and simulated metrics. It does not execute a target system or
+claim measured behavior. Additional simulation models remain future work.
 
 ## Phase 8 — L4 validation planning and execution boundary
 

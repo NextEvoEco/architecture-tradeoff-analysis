@@ -23,6 +23,8 @@ All notable changes to this project will be documented here.
 - Architecture decision schema, requirements-only decision fixture, and decision-gate tests.
 - Deterministic read-only source inventory helper with stable file IDs, dependency/configuration discovery, exclusions, and source-reference tests.
 - Source inventory schema and source-only discovery documentation.
+- Deterministic read-only L1 code assessment helper with accepted-target gating, bounded eight-dimension classification, component inventory, traceable finding states, and revision-aware source references.
+- Code assessment schema, fixture-driven tests, and Phase 4 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

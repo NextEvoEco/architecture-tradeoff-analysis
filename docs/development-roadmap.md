@@ -28,7 +28,7 @@ rules, and full decision lifecycle integration remain before this phase can be
 closed. The generator must not create an automatic final architecture decision
 or universal ranking.
 
-## Phase 3 — Read-only source discovery (in progress)
+## Phase 3 — Read-only source discovery (completed)
 
 A deterministic read-only inventory helper now records repository files,
 stable IDs, content hashes, supported declared dependencies,
@@ -37,11 +37,18 @@ limitations. It starts with fixture-driven behavior and no target-system
 mutation. Broader language/package adapters, semantic architecture
 classification, and code assessment remain for later phases. This phase is
 optional for requirements-only recommendation runs and required for
-source-based code assessment.
+source-based code assessment. Fixture-driven validation passed and the helper
+is available for the next phase.
 
-## Phase 4 — L1 classification and code assessment
+## Phase 4 — L1 classification and code assessment (in progress)
 
-Implement multi-dimensional architecture classification, component/deployment inventory, finding creation, evidence classes, limitations, schema validation, and comparison of an accepted target with current code. Preserve implemented, partial, missing, conflicting, and unknown states.
+The bounded read-only assessment helper now compares an accepted or modified
+Human target with marker-derived classifications for the eight independent
+architecture dimensions. It preserves source references, line ranges,
+repository revision, component/deployment groups, evidence classes,
+limitations, migration implications, and the five finding states. Broader
+language adapters, semantic parsing, full schema-instance validation, and
+runtime evidence remain future work.
 
 ## Phase 5 — L2 resource modeling
 

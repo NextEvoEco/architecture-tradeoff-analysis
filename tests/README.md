@@ -72,3 +72,10 @@ The Phase 3 read-only source discovery helper is covered by
 file IDs, declared dependency and configuration discovery, explicit sensitive
 path exclusion, scope exclusion, and unknown revision handling without
 modifying the fixture repository.
+
+The Phase 4 read-only code assessment helper is covered by
+`test_code_assessment.py`. It verifies Human decision gating, deterministic
+eight-dimension classification, implemented/partial/missing/conflicting
+finding states, source-reference and line-range traceability, revision
+preservation, unknown revision handling, and the absence of measured or
+simulated claims.

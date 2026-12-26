@@ -1,6 +1,6 @@
 # Skill Scripts
 
-The repository contains deterministic Phase 1 and bounded Phase 2 helpers.
+The repository contains deterministic Phase 1 through Phase 4 helpers.
 They preserve source references and do not modify an analyzed repository or
 claim runtime measurements.
 
@@ -78,5 +78,27 @@ the supplied repository. Omit `--revision` when the revision is unavailable;
 the output then marks it as `unknown` rather than inventing one.
 
 Conversation capture, semantic answer interpretation, full JSON Schema instance
-validation, code assessment, resource calculation, simulation,
+validation, resource calculation, simulation,
 benchmark execution, and runtime validation remain deferred.
+
+## Assess code architecture against an accepted target
+
+Run the bounded, read-only L1 assessment only after a Human decision recorder
+has produced an `accepted` or `modified` target:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/assess_code_architecture.py `
+  --repository tests/fixtures/source-discovery `
+  --decision examples/minimal-requirements-only/architecture-decision.json `
+  --revision fixture-rev-001 `
+  --output code-assessment.json
+```
+
+The helper creates deterministic marker-based classifications for the eight
+architecture dimensions, a component/deployment inventory, and findings with
+`implemented`, `partially_implemented`, `missing`, `conflicting`, or `unknown`
+states. Every finding links to source references and the accepted target's
+evidence references. The marker rules are intentionally bounded and do not
+claim complete semantic parsing, runtime behavior, measurements, capacity,
+cost, or benchmark results. A proposed, rejected, or deferred decision is
+blocked before the repository is read.

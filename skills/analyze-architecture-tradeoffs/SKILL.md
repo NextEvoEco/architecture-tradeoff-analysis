@@ -9,11 +9,12 @@ description: Optimize architecture choices from versioned architecture drivers, 
 
 This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization, a bounded requirements-driven architecture-option generator, a
-deterministic Human decision recorder, and a read-only source inventory helper
-are available for Phases 1 through 3. The conversation adapter, semantic answer
-interpretation, code-assessment engine, deterministic calculator, simulator,
-benchmark runner, provider adapters, and automated report generator are not
-implemented. Do not imply that these capabilities are available.
+deterministic Human decision recorder, a read-only source inventory helper, and
+a bounded L1 code-assessment helper are available for Phases 1 through 4. The
+conversation adapter, semantic answer interpretation, deterministic resource
+calculator, simulator, benchmark runner, provider adapters, and automated
+report generator are not implemented. Do not imply that these capabilities are
+available.
 
 ## Use this Skill when
 
@@ -86,10 +87,10 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 ### Stage 4 — Code architecture assessment
 
 1. Require a current source repository and an accepted or explicitly supplied target architecture.
-2. Compare target dimensions and architecture drivers with source boundaries, dependencies, flows, contracts, and configuration.
-3. Classify findings as implemented, partially implemented, missing, conflicting, or unknown.
-4. Preserve paths, symbols, line ranges, repository revision, evidence classes, assumptions, limitations, and migration implications.
-5. Do not claim runtime measurements from static source evidence.
+2. Run the deterministic `assess_code_architecture.py` helper described in [`scripts/README.md`](scripts/README.md).
+3. Compare target dimensions with bounded source markers and classify findings as implemented, partially implemented, missing, conflicting, or unknown.
+4. Preserve paths, symbols or marker lines when available, repository revision, evidence classes, assumptions, limitations, and migration implications.
+5. Treat marker-derived classifications as static inference and do not claim runtime measurements from them.
 
 ### Stage 5 — Runtime validation
 
@@ -139,7 +140,6 @@ The following are planned but unavailable in this revision:
 - full JSON Schema instance validation and contract diagnostics;
 - full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
-- code-level architecture assessment and automated classification;
 - deterministic resource and cost calculator;
 - simulation engine;
 - benchmark executor and measurement capture;

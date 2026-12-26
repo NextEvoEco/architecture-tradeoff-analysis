@@ -87,6 +87,18 @@ configuration. Only accepted or modified targets open the code-assessment and
 runtime-validation decision gate. Runtime execution remains separately
 authorized and must not be inferred from this gate.
 
+### Phase 4 code assessment artifact
+
+The deterministic `assess_code_architecture.py` helper consumes a source
+repository and an accepted or modified Human decision. It emits a
+`code-assessment.schema.json` artifact at L1 containing the target decision,
+current static configuration, components, marker-derived classifications,
+source references with optional line ranges and revision, and findings. Each
+finding compares one target dimension and is classified as `implemented`,
+`partially_implemented`, `missing`, `conflicting`, or `unknown`. This artifact
+is static evidence only; it does not contain measured resource, capacity,
+latency, cost, or runtime results.
+
 ## Artifact names
 
 When applicable, use these stable names:

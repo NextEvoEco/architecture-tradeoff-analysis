@@ -68,6 +68,14 @@ When a source repository and accepted target are available, compare the target A
 
 This phase is static or source-based unless separate runtime evidence is supplied. It must not claim measured latency, utilization, cost, capacity, or failure frequency from source structure alone.
 
+The first deterministic implementation uses bounded path and content markers
+over source, configuration, deployment, CI, and dependency-manifest files. A
+marker-derived value is an `inferred` classification with an `observed` source
+reference. A missing marker is a gap in static evidence, not proof that a
+runtime capability is absent. Unsupported or unreadable evidence remains
+`unknown`. The assessment is unlocked only by an accepted or modified Human
+decision and does not change the inspected repository.
+
 ## Stage 4 — Runtime validation
 
 ### Phase 9 — Validation and benchmark planning

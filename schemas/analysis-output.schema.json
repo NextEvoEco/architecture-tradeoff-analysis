@@ -182,39 +182,7 @@
       }
     },
     "code_assessment": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "status"
-      ],
-      "properties": {
-        "status": {
-          "type": "string",
-          "enum": [
-            "not_requested",
-            "not_available",
-            "blocked_by_decision",
-            "planned",
-            "generated",
-            "validated"
-          ]
-        },
-        "target_decision_id": {
-          "type": "string"
-        },
-        "findings": {
-          "type": "array",
-          "items": {
-            "type": "object"
-          }
-        },
-        "limitations": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
+      "$ref": "code-assessment.schema.json"
     },
     "resource_profiles": {
       "type": "array",

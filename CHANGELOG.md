@@ -33,6 +33,8 @@ All notable changes to this project will be documented here.
 - Simulation schema, fixture-driven tests, and Phase 7 documentation.
 - Deterministic L4 runtime-validation plan helper with Human decision gating, isolated environment/revision requirements, comparable workload controls, explicit metrics and acceptance criteria, and no-execution boundary.
 - Runtime-validation plan schema, fixture-driven tests, and Phase 8 documentation.
+- Deterministic deferred research-extension helper that turns unknown or conflicting findings into traceable hypotheses and experiment contracts without root-cause, execution, empirical, autonomous-decision, or generalization claims.
+- Research-extension schema, fixture-driven tests, and Phase 9 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

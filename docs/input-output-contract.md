@@ -139,6 +139,17 @@ reproducible instructions. Planned metrics and checks have evidence class
 The artifact cannot claim measured results or a passed benchmark. A future
 executor must preserve the plan and separately capture actual measurements.
 
+### Phase 9 research-extension artifact
+
+The deterministic `propose_research_extensions.py` helper emits a
+`research-extension.schema.json` artifact at research maturity. It accepts
+only explicitly supplied `unknown` or `conflicting` findings and preserves
+their research questions, hypotheses, candidate explanations, variables,
+controls, metrics, and source references. Every proposal remains `deferred`
+with evidence class `unknown`; prototype execution, empirical results,
+autonomous architecture decisions, and generalization are explicitly
+disallowed. The helper does not infer a root cause or select an architecture.
+
 ## Artifact names
 
 When applicable, use these stable names:

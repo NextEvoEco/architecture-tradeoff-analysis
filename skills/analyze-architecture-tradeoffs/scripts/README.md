@@ -171,3 +171,21 @@ status. It does not start a target, collect measurements, modify an
 environment, or report a benchmark as passed. Explicit execution authorization
 is preserved as `authorized_not_executed` until a separate executor is
 implemented and approved.
+
+## Propose deferred research extensions
+
+Transform explicitly unresolved `unknown` or `conflicting` findings into a
+reviewable research backlog:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/propose_research_extensions.py `
+  --input tests/fixtures/research-extensions/input.json `
+  --output research-extension.json
+```
+
+The helper preserves supplied phenomena, research questions, hypotheses,
+candidate explanations, variables, controls, metrics, and source references.
+Every proposal is `deferred` with `unknown` evidence, requires separate
+authorization for any experiment, and explicitly disallows prototype
+execution, autonomous architecture decisions, empirical claims, and
+generalization. It does not infer a root cause or select an architecture.

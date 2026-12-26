@@ -102,3 +102,9 @@ The Phase 8 runtime-validation plan helper is covered by
 the accepted/modified Human decision gate, all three comparability controls,
 explicit authorization without execution, unknown evidence status, and
 rejection of undeclared metric references.
+
+The Phase 9 research-extension helper is covered by
+`test_research_extensions.py`. It verifies deterministic deferred proposals,
+preservation of unknown/conflicting findings, explicit non-execution and
+non-generalization boundaries, rejection of resolved findings, and required
+hypothesis inputs.

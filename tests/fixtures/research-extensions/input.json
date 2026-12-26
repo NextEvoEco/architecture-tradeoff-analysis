@@ -1,0 +1,51 @@
+{
+  "extension_id": "ATA-RESEARCH-fixture",
+  "findings": [
+    {
+      "finding_id": "finding-scale-out-unknown",
+      "status": "unknown",
+      "evidence_class": "unknown",
+      "phenomenon": "Burst scale-out behavior is not established from the available source evidence.",
+      "problem_statement": "The accepted target has a burst-handling requirement, but the available evidence does not determine scale-out time or capacity boundary.",
+      "research_question": "Under the declared burst workload, which factors explain the observed scale-out response and where is the capacity boundary?",
+      "hypothesis": "Scale-out response may vary with the declared concurrency and downstream dependency controls; this hypothesis is unverified.",
+      "candidate_explanations": [
+        "Execution warm-up behavior",
+        "Downstream dependency throttling",
+        "Declared concurrency boundary"
+      ],
+      "variables": ["arrival_rate_per_second", "concurrency", "warm_up_state"],
+      "controls": ["same revision", "same request mix", "same isolated environment"],
+      "metrics": ["scale_out_time", "throughput", "error_rate"],
+      "source_references": [
+        "examples/minimal-requirements-only/architecture-decision.json:target_configuration",
+        "tests/fixtures/runtime-validation/input.json:scenarios[0]"
+      ]
+    },
+    {
+      "finding_id": "finding-state-conflict",
+      "status": "conflicting",
+      "evidence_class": "inferred",
+      "phenomenon": "Static state-management markers conflict with the accepted externalized-state target.",
+      "problem_statement": "The source assessment contains contradictory signals and cannot establish whether state ownership is safely externalized.",
+      "research_question": "Which state paths cause the conflicting classification, and what evidence would distinguish an intentional local cache from authoritative state?",
+      "hypothesis": "The conflict may be limited to a non-authoritative cache path, but this is not established.",
+      "candidate_explanations": [
+        "Non-authoritative local cache",
+        "Authoritative process-local state",
+        "Incomplete static marker coverage"
+      ],
+      "variables": ["state_path", "write_frequency", "restart_behavior"],
+      "controls": ["same repository revision", "same state transition sequence", "same data policy"],
+      "metrics": ["state_recovery_success", "duplicate_write_rate", "restart_data_loss"],
+      "source_references": [
+        "tests/fixtures/source-discovery/app.py:1",
+        "schemas/code-assessment.schema.json:findings"
+      ]
+    }
+  ],
+  "source_references": [
+    "tests/fixtures/research-extensions/input.json",
+    "docs/development-roadmap.md:Phase 9"
+  ]
+}

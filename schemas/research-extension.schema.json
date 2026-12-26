@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/research-extension.schema.json",
+  "title": "ATA Deferred Research Extension",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "extension_id",
+    "maturity_level",
+    "decision_boundary",
+    "proposals",
+    "source_references",
+    "limitations"
+  ],
+  "properties": {
+    "status": {"type": "string", "enum": ["deferred", "partial"]},
+    "extension_id": {"type": "string", "minLength": 1},
+    "maturity_level": {"type": "string", "const": "research"},
+    "decision_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "autonomous_architecture_decision_allowed",
+        "prototype_execution_allowed",
+        "empirical_result_status",
+        "generalization_status"
+      ],
+      "properties": {
+        "autonomous_architecture_decision_allowed": {"type": "boolean", "const": false},
+        "prototype_execution_allowed": {"type": "boolean", "const": false},
+        "empirical_result_status": {"type": "string", "const": "not_collected"},
+        "generalization_status": {"type": "string", "const": "not_attempted"}
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "proposal_id",
+          "source_finding_id",
+          "phenomenon",
+          "problem_statement",
+          "research_question",
+          "hypothesis",
+          "candidate_explanations",
+          "experiment",
+          "prototype_boundary",
+          "generalization_boundary",
+          "status",
+          "evidence_class",
+          "source_references",
+          "limitations"
+        ],
+        "properties": {
+          "proposal_id": {"type": "string", "minLength": 1},
+          "source_finding_id": {"type": "string", "minLength": 1},
+          "phenomenon": {"type": "string", "minLength": 1},
+          "problem_statement": {"type": "string", "minLength": 1},
+          "research_question": {"type": "string", "minLength": 1},
+          "hypothesis": {"type": "string", "minLength": 1},
+          "candidate_explanations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "experiment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "variables",
+              "controls",
+              "metrics",
+              "authorization_required",
+              "execution_status",
+              "evidence_class"
+            ],
+            "properties": {
+              "method": {"type": "string", "minLength": 1},
+              "variables": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "controls": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "metrics": {"type": "array", "items": {"type": "string", "minLength": 1}},
+              "authorization_required": {"type": "boolean", "const": true},
+              "execution_status": {"type": "string", "const": "deferred"},
+              "evidence_class": {"type": "string", "const": "unknown"}
+            }
+          },
+          "prototype_boundary": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["allowed", "reason"],
+            "properties": {
+              "allowed": {"type": "boolean", "const": false},
+              "reason": {"type": "string", "minLength": 1}
+            }
+          },
+          "generalization_boundary": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "status": {"type": "string", "const": "deferred"},
+          "evidence_class": {"type": "string", "const": "unknown"},
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -134,3 +134,14 @@ limitations, validation status, and next steps.
 ## Analysis limits
 
 Requirements-only analysis can propose and compare architecture options, but cannot establish implementation conformity or runtime behavior. Source-only analysis can identify structure and likely resource drivers, but cannot establish runtime utilization, tail latency, actual cost, failure frequency, or service capacity without runtime evidence. The report must state these limits rather than fill them with generic defaults.
+
+## Research extensions
+
+Research extensions begin only from explicit unresolved `unknown` or
+`conflicting` findings. The bounded helper records supplied research questions,
+hypotheses, candidate explanations, experiment variables, controls, metrics,
+and source references as deferred proposals. It does not infer root causes,
+execute prototypes, collect empirical results, accept an architecture, or
+generalize beyond the declared component, revision, environment, and
+workload. Each future experiment requires separate Human scope, authorization,
+and evidence capture.

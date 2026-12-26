@@ -205,6 +205,9 @@
     "simulation": {
       "$ref": "simulation.schema.json"
     },
+    "research_extension": {
+      "$ref": "research-extension.schema.json"
+    },
     "runtime_validation": {
       "$ref": "runtime-validation-plan.schema.json"
     },

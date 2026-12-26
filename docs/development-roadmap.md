@@ -87,7 +87,13 @@ authorized executor and measurement capture remain future work.
 
 ## Phase 9 — Research extensions
 
-Explore cross-system phenomenon discovery, unknown-problem identification, root-cause abstraction, architecture hypotheses, experimental prototypes, empirical validation, and generalization. These remain research capabilities and must not be presented as proven autonomous architecture creation.
+The deterministic research-extension helper now turns explicitly supplied
+unknown or conflicting findings into deferred proposals containing a research
+question, hypothesis, candidate explanations, experiment variables, controls,
+metrics, and source references. It does not infer root causes, execute
+prototypes, collect empirical evidence, make autonomous architecture
+decisions, or generalize results. Those remain separately scoped research
+capabilities.
 
 ## Exit conditions for the first implementation release
 

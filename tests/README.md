@@ -79,3 +79,9 @@ eight-dimension classification, implemented/partial/missing/conflicting
 finding states, source-reference and line-range traceability, revision
 preservation, unknown revision handling, and the absence of measured or
 simulated claims.
+
+The Phase 5 deterministic resource model is covered by
+`test_resource_model.py`. It verifies reproducibility, allocation/usage/billing
+separation, compatible unit conversion, explicit formulas, utilization and
+cost composition, sensitivity ranges, missing-input limitations, and invalid
+unit rejection without inventing values.

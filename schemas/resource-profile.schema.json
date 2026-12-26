@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/resource-profile.schema.json",
+  "title": "ATA L2 Resource Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "component_id", "resources", "source_references", "limitations"],
+  "properties": {
+    "profile_id": {"type": "string", "minLength": 1},
+    "component_id": {"type": "string", "minLength": 1},
+    "resources": {"type": "object"},
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

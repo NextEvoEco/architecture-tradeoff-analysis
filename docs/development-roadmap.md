@@ -40,7 +40,7 @@ optional for requirements-only recommendation runs and required for
 source-based code assessment. Fixture-driven validation passed and the helper
 is available for the next phase.
 
-## Phase 4 — L1 classification and code assessment (in progress)
+## Phase 4 — L1 classification and code assessment (completed)
 
 The bounded read-only assessment helper now compares an accepted or modified
 Human target with marker-derived classifications for the eight independent
@@ -50,9 +50,14 @@ limitations, migration implications, and the five finding states. Broader
 language adapters, semantic parsing, full schema-instance validation, and
 runtime evidence remain future work.
 
-## Phase 5 — L2 resource modeling
+## Phase 5 — L2 resource modeling (in progress)
 
-Implement normalized resource observations, unit conversions, deterministic formulas, workload parameters, sensitivity ranges, and cost-term composition. Keep provider pricing adapters optional. Requirements-only targets remain assumptions until source or runtime evidence is supplied.
+The deterministic resource model now accepts explicit allocation, usage, and
+billing observations, supported unit conversions, workload scenarios,
+sensitivity ranges, and supplied cost terms. It preserves formulas and source
+references and marks calculated outputs separately from observations. Provider
+pricing, source-derived resource inference, and runtime measurement remain
+outside this bounded phase.
 
 ## Phase 6 — Alternative modeling and trade-offs
 

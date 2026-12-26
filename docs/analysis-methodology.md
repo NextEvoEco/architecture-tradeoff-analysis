@@ -29,6 +29,12 @@ requirements-only run and mandatory before source-based code assessment.
 
 For each relevant component, describe CPU, memory, GPU, storage, disk I/O, network I/O, database connections, external API calls, LLM/token use, process lifetime, initialization, duration, concurrency, idle allocation, and state persistence. Keep allocation, usage, and billing quantities separate. Requirements-only runs may record targets and assumptions without presenting them as observations.
 
+The first deterministic L2 implementation accepts explicit JSON observations
+and scenarios. It converts only declared compatible units, keeps allocation,
+usage, and billing layers separate, and emits calculations with formulas and
+input references. Missing duration, workload, or cost inputs remain unknown
+or unresolved; no provider price or runtime usage is inferred.
+
 ### Phase 3 — Baseline and target context modeling
 
 Create the supplied or observed Architecture Configuration when source evidence exists. Separately record the architecture drivers, desired quality attributes, target constraints, workload assumptions, performance targets, infrastructure dependencies, known bottlenecks, and unknown information. Do not treat a recommendation as an accepted target before the Human decision gate.

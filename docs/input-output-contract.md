@@ -99,6 +99,16 @@ finding compares one target dimension and is classified as `implemented`,
 is static evidence only; it does not contain measured resource, capacity,
 latency, cost, or runtime results.
 
+### Phase 5 resource model artifact
+
+The deterministic `model_resource_efficiency.py` helper consumes explicit JSON
+resource observations and workload scenarios and emits a
+`resource-model.schema.json` artifact at L2. Resource profiles preserve
+allocation, usage, and billing layers. Scenarios preserve duration, workload
+units, formulas, input references, supplied cost terms, and sensitivity
+ranges. Calculated values are labeled `calculated`; missing inputs and
+unresolved cost terms remain visible in `limitations`.
+
 ## Artifact names
 
 When applicable, use these stable names:

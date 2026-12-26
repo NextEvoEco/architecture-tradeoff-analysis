@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/workload-scenario.schema.json",
+  "title": "ATA L2 Workload Scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "workload_class",
+    "duration",
+    "workload_units",
+    "calculations",
+    "cost_terms",
+    "cost_summary",
+    "sensitivity_ranges",
+    "assumptions",
+    "source_references",
+    "limitations"
+  ],
+  "properties": {
+    "scenario_id": {"type": "string", "minLength": 1},
+    "workload_class": {"type": "string", "minLength": 1},
+    "duration": {"type": ["object", "null"]},
+    "workload_units": {"type": ["object", "null"]},
+    "calculations": {"type": "array", "items": {"type": "object"}},
+    "cost_terms": {"type": "array", "items": {"type": "object"}},
+    "cost_summary": {"type": "object"},
+    "sensitivity_ranges": {"type": "array", "items": {"type": "object"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

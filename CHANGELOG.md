@@ -25,6 +25,8 @@ All notable changes to this project will be documented here.
 - Source inventory schema and source-only discovery documentation.
 - Deterministic read-only L1 code assessment helper with accepted-target gating, bounded eight-dimension classification, component inventory, traceable finding states, and revision-aware source references.
 - Code assessment schema, fixture-driven tests, and Phase 4 documentation.
+- Deterministic L2 resource model with explicit allocation, usage, and billing layers, compatible unit conversion, formulas, workload scenarios, sensitivity ranges, and supplied cost-term composition.
+- Resource model schema, fixture-driven tests, and Phase 5 documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

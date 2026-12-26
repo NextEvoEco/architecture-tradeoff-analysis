@@ -187,13 +187,13 @@
     "resource_profiles": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "resource-profile.schema.json"
       }
     },
     "workload_scenarios": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "workload-scenario.schema.json"
       }
     },
     "tradeoffs": {

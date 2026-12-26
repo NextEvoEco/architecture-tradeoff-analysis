@@ -1,0 +1,117 @@
+{
+  "model_id": "RESOURCE-FIXTURE-001",
+  "components": [
+    {
+      "component_id": "api",
+      "resource_observations": [
+        {
+          "observation_id": "OBS-CPU-ALLOC",
+          "resource": "cpu",
+          "layer": "allocation",
+          "value": 2,
+          "unit": "vCPU",
+          "evidence_class": "observed",
+          "source_references": ["fixture:api:cpu-allocation"]
+        },
+        {
+          "observation_id": "OBS-CPU-USAGE",
+          "resource": "cpu",
+          "layer": "usage",
+          "value": 0.5,
+          "unit": "vCPU",
+          "evidence_class": "measured",
+          "source_references": ["fixture:api:cpu-usage"]
+        },
+        {
+          "observation_id": "OBS-MEM-ALLOC",
+          "resource": "memory",
+          "layer": "allocation",
+          "value": 1024,
+          "unit": "MiB",
+          "evidence_class": "observed",
+          "source_references": ["fixture:api:memory-allocation"]
+        },
+        {
+          "observation_id": "OBS-NETWORK",
+          "resource": "network",
+          "layer": "usage",
+          "value": 1073741824,
+          "unit": "bytes",
+          "evidence_class": "measured",
+          "source_references": ["fixture:api:network-usage"]
+        },
+        {
+          "observation_id": "OBS-CPU-BILLING",
+          "resource": "cpu",
+          "layer": "billing",
+          "value": 2,
+          "unit": "CPU-hours",
+          "evidence_class": "observed",
+          "source_references": ["fixture:api:cpu-billing"]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "normal",
+      "workload_class": "normal",
+      "duration": {
+        "value": 3600,
+        "unit": "seconds",
+        "evidence_class": "assumed",
+        "source_references": ["fixture:scenario:duration"]
+      },
+      "workload_units": {
+        "value": 1000,
+        "unit": "executions",
+        "evidence_class": "assumed",
+        "source_references": ["fixture:scenario:workload"]
+      },
+      "resource_observation_ids": [
+        "OBS-CPU-ALLOC",
+        "OBS-CPU-USAGE",
+        "OBS-MEM-ALLOC",
+        "OBS-NETWORK",
+        "OBS-CPU-BILLING"
+      ],
+      "cost_terms": [
+        {
+          "term_id": "fixed-platform",
+          "category": "fixed",
+          "basis": "per_scenario",
+          "amount": 10,
+          "currency": "USD",
+          "source_references": ["fixture:cost:fixed"]
+        },
+        {
+          "term_id": "request-variable",
+          "category": "variable",
+          "basis": "per_workload_unit",
+          "amount": 0.001,
+          "currency": "USD",
+          "source_references": ["fixture:cost:variable"]
+        }
+      ],
+      "sensitivity_ranges": [
+        {
+          "parameter": "duration",
+          "minimum": 1800,
+          "maximum": 7200,
+          "unit": "seconds",
+          "source_references": ["fixture:sensitivity:duration"]
+        },
+        {
+          "parameter": "workload_units",
+          "minimum": 500,
+          "maximum": 2000,
+          "unit": "executions",
+          "source_references": ["fixture:sensitivity:workload"]
+        }
+      ],
+      "assumptions": [
+        "The supplied duration and workload count represent one comparable scenario."
+      ]
+    }
+  ]
+}

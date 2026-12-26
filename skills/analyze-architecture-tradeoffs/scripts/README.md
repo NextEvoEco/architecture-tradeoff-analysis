@@ -78,7 +78,7 @@ the supplied repository. Omit `--revision` when the revision is unavailable;
 the output then marks it as `unknown` rather than inventing one.
 
 Conversation capture, semantic answer interpretation, full JSON Schema instance
-validation, resource calculation, simulation,
+validation, simulation,
 benchmark execution, and runtime validation remain deferred.
 
 ## Assess code architecture against an accepted target
@@ -102,3 +102,20 @@ evidence references. The marker rules are intentionally bounded and do not
 claim complete semantic parsing, runtime behavior, measurements, capacity,
 cost, or benchmark results. A proposed, rejected, or deferred decision is
 blocked before the repository is read.
+
+## Build an L2 resource model
+
+Provide explicit resource observations and workload scenarios to the
+deterministic resource model:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/model_resource_efficiency.py `
+  --input tests/fixtures/resource-model/input.json `
+  --output resource-model.json
+```
+
+The helper converts only supported units, preserves `allocation`, `usage`,
+and `billing` layers, records formulas and input references, composes supplied
+cost terms, and normalizes sensitivity ranges. Missing duration, workload, or
+cost inputs remain explicit limitations. It does not invent prices, workload
+values, capacity, provider billing rules, or measured results.

@@ -89,16 +89,16 @@ Configuration, observation, calculation, simulation, measurement, and billing qu
 ## Current status
 
 This repository contains the Project Initialization and Specification Definition
-artifacts plus bounded Phase 1 through Phase 4 implementation helpers. It includes
+artifacts plus bounded Phase 1 through Phase 5 implementation helpers. It includes
 the initial scope, requirements, architecture classification, resource model,
 evidence model, input/output contract, acceptance criteria, roadmap, schemas,
 examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
 This revision includes a deterministic file-based questionnaire normalizer, a
 bounded requirements-driven architecture-option generator, a Human decision
-recorder, a read-only source inventory helper, and a bounded marker-based L1
-code assessment helper. The conversation adapter, semantic answer
-interpretation, deterministic calculator, simulation engine, benchmark runner,
+recorder, a read-only source inventory helper, a bounded marker-based L1 code
+assessment helper, and a deterministic L2 resource model. The conversation
+adapter, semantic answer interpretation, simulation engine, benchmark runner,
 provider adapters, and automated report generator are not implemented yet.
 
 Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.

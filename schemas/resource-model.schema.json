@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/resource-model.schema.json",
+  "title": "ATA L2 Resource Efficiency Model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "model_id", "maturity_level", "resource_profiles", "workload_scenarios", "calculations", "limitations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["generated", "partial"]},
+    "model_id": {"type": "string", "minLength": 1},
+    "maturity_level": {"type": "string", "const": "L2"},
+    "resource_profiles": {"type": "array", "items": {"$ref": "resource-profile.schema.json"}},
+    "workload_scenarios": {"type": "array", "items": {"$ref": "workload-scenario.schema.json"}},
+    "calculations": {"type": "array", "items": {"type": "object"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

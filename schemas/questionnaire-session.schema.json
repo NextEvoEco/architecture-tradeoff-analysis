@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/questionnaire-session.schema.json",
+  "title": "ATA Questionnaire Session",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_version",
+    "session_id",
+    "status",
+    "questionnaire_id",
+    "questionnaire_version",
+    "answer_source",
+    "started_at",
+    "completed_at",
+    "questionnaire_path",
+    "source_path",
+    "answers",
+    "unknowns",
+    "clarifications",
+    "normalized_drivers"
+  ],
+  "properties": {
+    "session_version": {"type": "string", "minLength": 1},
+    "session_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["complete", "incomplete"]},
+    "questionnaire_id": {"type": "string", "minLength": 1},
+    "questionnaire_version": {"type": "string", "minLength": 1},
+    "answer_source": {"type": "string", "enum": ["conversation", "file", "document", "inferred", "human_review"]},
+    "started_at": {"type": "string", "minLength": 1},
+    "completed_at": {"type": "string", "minLength": 1},
+    "questionnaire_path": {"type": "string", "minLength": 1},
+    "source_path": {"type": "string", "minLength": 1},
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "canonical_question",
+          "question_line",
+          "original_answer",
+          "normalized_value",
+          "status",
+          "answer_source",
+          "evidence_class",
+          "interpretation_method",
+          "ambiguities",
+          "clarification_history",
+          "source_references"
+        ],
+        "properties": {
+          "question_id": {"type": "string", "minLength": 1},
+          "canonical_question": {"type": "string", "minLength": 1},
+          "question_line": {"type": "integer", "minimum": 1},
+          "original_answer": {"type": "string"},
+          "normalized_value": {},
+          "status": {"type": "string", "enum": ["answered", "unknown", "needs_clarification", "proposed_extension"]},
+          "answer_source": {"type": "string", "enum": ["conversation", "file", "document", "inferred", "human_review"]},
+          "evidence_class": {"type": "string", "enum": ["observed", "inferred", "assumed", "calculated", "simulated", "measured", "unknown"]},
+          "interpretation_method": {"type": "string", "const": "controlled_choice_or_text"},
+          "ambiguities": {"type": "array", "items": {"type": "string"}},
+          "clarification_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["question", "answer", "status", "source_references"],
+              "properties": {
+                "question": {"type": "string", "minLength": 1},
+                "answer": {"type": "string", "minLength": 1},
+                "status": {"type": "string", "enum": ["answered", "unknown", "needs_clarification", "proposed_extension"]},
+                "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+              }
+            }
+          },
+          "clarification_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["clarification_id", "question_id", "status", "text"],
+        "properties": {
+          "clarification_id": {"type": "string", "minLength": 1},
+          "question_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["open", "resolved", "deferred"]},
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "normalized_drivers": {"$ref": "architecture-drivers.schema.json"}
+  }
+}

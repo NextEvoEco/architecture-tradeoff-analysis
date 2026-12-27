@@ -21,6 +21,29 @@ represented as `unknown`; answers marked `needs_clarification` produce stable
 clarification IDs. The script does not interpret prose semantically and does
 not invent workload, cost, capacity, or runtime values.
 
+## Capture a canonical questionnaire session
+
+Capture the same question bank as a traceable session. File input uses the
+existing normalizer for the nested `normalized_drivers` artifact; conversation
+input accepts a caller-provided answer map or the interactive CLI. Both modes
+preserve question IDs, canonical wording, original text, normalized values,
+source references, ambiguity, and clarification history:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/capture_questionnaire_session.py `
+  --questionnaire questionnaires/nfr-core-v1.md `
+  --answers examples/minimal-requirements-only/answers.md `
+  --session-id QSESSION-review-001 `
+  --output questionnaire-session.json
+```
+
+Use `--interactive` instead of `--answers` to ask the canonical questions on
+stdin. Choice questions accept only a leading `yes`, `no`, or `unknown` token;
+unrecognized choices become `needs_clarification`. Free text is whitespace
+normalized only. The session contract is
+`schemas/questionnaire-session.schema.json`. No question, semantic
+requirement, workload, price, or runtime fact is invented.
+
 ## Generate architecture options
 
 Use the normalized drivers as input to the Phase 2 deterministic option
@@ -95,8 +118,8 @@ third-party dependency and reports the instance path, schema path, and reason
 for every issue. It validates the contract vocabulary used in this repository;
 it is not a claim of full JSON Schema draft implementation.
 
-Conversation capture, semantic answer interpretation, benchmark execution, and
-measurement capture remain deferred.
+Provider/LLM semantic answer interpretation beyond the controlled boundary,
+benchmark execution, and measurement capture remain deferred.
 
 ## Assess code architecture against an accepted target
 

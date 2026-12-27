@@ -15,10 +15,11 @@ helper, a deterministic dimension-level trade-off comparer, a declared L3
 simulation helper, an L4 runtime-validation plan helper, and a deferred
 research-extension helper are available for Phases 1 through 9. The
 dependency-free JSON contract validator is also available for generated
-artifacts. Conversation capture, semantic answer interpretation, benchmark
-execution, provider adapters, measurement capture, and automated report
-generation are not implemented. Do not imply that these capabilities are
-available.
+artifacts. The canonical questionnaire session helper and controlled
+choice-or-text interpretation are also available. Provider/LLM semantic
+interpretation, benchmark execution, provider adapters, measurement capture,
+and automated report generation are not implemented. Do not imply that these
+capabilities are available.
 
 ## Use this Skill when
 
@@ -62,10 +63,10 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 2. Ask canonical questions by stable ID through conversation or accept an answer file.
 3. Use only predefined follow-ups unless an extension is explicitly marked as proposed.
 4. Preserve original answers, normalized values, units, ranges, priorities, source, ambiguity, clarification history, and questionnaire version.
-5. For file-based answers, run the deterministic normalizer described in
-   [`scripts/README.md`](scripts/README.md) and produce a normalized
-   architecture-driver JSON artifact. Preserve the Markdown source artifact
-   as the human-reviewable input.
+5. For file-based answers, run the deterministic questionnaire-session helper
+   and normalizer described in [`scripts/README.md`](scripts/README.md) and
+   produce a normalized architecture-driver JSON artifact. Preserve the
+   Markdown source artifact as the human-reviewable input.
 
 ### Stage 2 — Architecture recommendation
 
@@ -148,8 +149,8 @@ Human reviewers own business constraints, important assumptions, authorization, 
 
 The following are planned but unavailable in this revision:
 
-- conversation questionnaire capture and semantic answer interpretation;
-- interactive conversation capture and semantic answer interpretation;
+- provider/LLM semantic answer interpretation beyond the controlled
+  choice-or-text boundary;
 - full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
 - benchmark executor and measurement capture;

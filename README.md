@@ -95,14 +95,16 @@ evidence model, input/output contract, acceptance criteria, roadmap, schemas,
 examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
 This revision includes a deterministic file-based questionnaire normalizer, a
-bounded requirements-driven architecture-option generator, a Human decision
+canonical questionnaire-session capture helper with controlled choice-or-text
+interpretation, a dependency-free JSON contract validator, a bounded
+requirements-driven architecture-option generator, a Human decision
 recorder, a read-only source inventory helper, a bounded marker-based L1 code
 assessment helper, a deterministic L2 resource model, a dimension-level
 trade-off comparer, a declared deterministic L3 simulation helper, and a
-deterministic L4 runtime-validation plan helper. The conversation adapter,
-semantic answer interpretation, benchmark runner, measurement capture, provider
-adapters, automated report generator, and research execution are not implemented
-yet.
+deterministic L4 runtime-validation plan helper. Provider/LLM semantic
+interpretation beyond the controlled boundary, benchmark runner, measurement
+capture, provider adapters, automated report generator, and research execution
+are not implemented yet.
 
 Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.
 

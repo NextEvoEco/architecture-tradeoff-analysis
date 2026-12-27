@@ -67,6 +67,18 @@ conditionals, and alternatives, and can emit stable JSON diagnostics with
 `--json`. The validator is intentionally bounded; it does not claim full JSON
 Schema draft coverage.
 
+### Questionnaire session artifact
+
+The deterministic `capture_questionnaire_session.py` helper emits a
+`questionnaire-session.schema.json` artifact. It records the questionnaire and
+session versions, canonical question wording and line, original answer,
+controlled normalized value, answer source, evidence class, ambiguity,
+clarification history, and source references. Its nested `normalized_drivers`
+object uses the same `architecture-drivers.schema.json` contract as the file
+normalizer. A session is `incomplete` when an answer is unknown or requires
+clarification. The helper does not infer semantic requirements or invent
+follow-up questions.
+
 ### Phase 3 source inventory artifact
 
 The deterministic source discovery helper may emit a standalone

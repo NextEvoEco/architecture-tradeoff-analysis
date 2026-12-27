@@ -6,17 +6,21 @@ This roadmap is proposed, not an implementation commitment. Each phase requires 
 
 Finalize the requirements-driven purpose, versioned question-bank contract, input/output schemas, Human decision boundary, evidence rules, examples, and test plan. Resolve open questions about scope, sensitive evidence, first adapters, and output formats.
 
-## Phase 1 — Architecture-driver foundation (in progress)
+## Phase 1 — Architecture-driver foundation (completed)
 
 The versioned plain-text questionnaire, stable question IDs, predefined
 follow-up rules, and requirements-only fixture are available. A deterministic
 file-based normalizer now captures provenance, preserves canonical order, and
 represents missing or unclear answers as `unknown` or `needs_clarification`.
-The dependency-free contract validator now validates generated JSON artifacts,
-including local references, conditional branches, alternatives, required
-properties, and stable diagnostics. Conversation capture and semantic answer
-interpretation remain before this phase can be closed. The generated artifact
-must not claim implementation or runtime facts.
+The deterministic questionnaire-session helper now captures canonical
+questions from either a Markdown answer file or a controlled conversation
+input, preserving original text, normalized values, source references,
+ambiguity, and clarification history. The dependency-free contract validator
+validates generated JSON artifacts, including local references, conditional
+branches, alternatives, required properties, and stable diagnostics. This
+phase's interpretation boundary is intentionally structural; provider/LLM
+semantic interpretation remains outside the phase. Generated artifacts must
+not claim implementation or runtime facts.
 
 ## Phase 2 — Requirements-driven recommendation (in progress)
 

@@ -37,6 +37,9 @@ All notable changes to this project will be documented here.
 - Research-extension schema, fixture-driven tests, and Phase 9 documentation.
 - Dependency-free JSON contract validator with local-reference, conditional,
   alternative, and stable diagnostic support, plus contract validation tests.
+- Deterministic questionnaire-session capture for file and controlled
+  conversation inputs, with provenance, ambiguity, clarification history, and
+  parity with the normalized driver contract.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

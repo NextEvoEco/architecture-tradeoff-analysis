@@ -1,6 +1,7 @@
 # Skill Scripts
 
-The repository contains deterministic Phase 1 through Phase 8 helpers.
+The repository contains deterministic Phase 1 through Phase 9 helpers and a
+dependency-free JSON contract validator.
 They preserve source references and do not modify an analyzed repository or
 claim runtime measurements.
 
@@ -77,8 +78,25 @@ execute source code, infer a complete architecture classification, or modify
 the supplied repository. Omit `--revision` when the revision is unavailable;
 the output then marks it as `unknown` rather than inventing one.
 
-Conversation capture, semantic answer interpretation, full JSON Schema instance
-validation, benchmark execution, and measurement capture remain deferred.
+## Validate a generated contract instance
+
+Validate any JSON artifact against a repository schema, including local file
+references and the bounded conditional and alternative rules used by ATA
+schemas:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/validate_contract.py `
+  --schema schemas/architecture-recommendation.schema.json `
+  --instance examples/minimal-requirements-only/architecture-options.json
+```
+
+Use `--json` for stable machine-readable diagnostics. The validator has no
+third-party dependency and reports the instance path, schema path, and reason
+for every issue. It validates the contract vocabulary used in this repository;
+it is not a claim of full JSON Schema draft implementation.
+
+Conversation capture, semantic answer interpretation, benchmark execution, and
+measurement capture remain deferred.
 
 ## Assess code architecture against an accepted target
 

@@ -57,6 +57,16 @@ Every run returns an analysis envelope containing:
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
+### Contract validation
+
+Generated JSON artifacts should be validated before they are published or
+passed to a later stage. The repository provides the dependency-free
+`validate_contract.py` helper for the JSON Schema vocabulary used by ATA. It
+resolves local file references, evaluates required properties, enumerations,
+conditionals, and alternatives, and can emit stable JSON diagnostics with
+`--json`. The validator is intentionally bounded; it does not claim full JSON
+Schema draft coverage.
+
 ### Phase 3 source inventory artifact
 
 The deterministic source discovery helper may emit a standalone

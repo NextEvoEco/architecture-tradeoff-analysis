@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/validation-report.schema.json",
+  "title": "ATA Contract Validation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["valid", "schema", "instance", "issues"],
+  "properties": {
+    "valid": {"type": "boolean"},
+    "schema": {"type": "string", "minLength": 1},
+    "instance": {"type": "string", "minLength": 1},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["instance_path", "schema_path", "message"],
+        "properties": {
+          "instance_path": {"type": "string", "minLength": 1},
+          "schema_path": {"type": "string", "minLength": 1},
+          "message": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

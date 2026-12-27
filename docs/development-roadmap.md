@@ -12,9 +12,11 @@ The versioned plain-text questionnaire, stable question IDs, predefined
 follow-up rules, and requirements-only fixture are available. A deterministic
 file-based normalizer now captures provenance, preserves canonical order, and
 represents missing or unclear answers as `unknown` or `needs_clarification`.
-Conversation capture, semantic answer interpretation, and full schema-instance
-validation remain before this phase can be closed. The generated artifact must
-not claim implementation or runtime facts.
+The dependency-free contract validator now validates generated JSON artifacts,
+including local references, conditional branches, alternatives, required
+properties, and stable diagnostics. Conversation capture and semantic answer
+interpretation remain before this phase can be closed. The generated artifact
+must not claim implementation or runtime facts.
 
 ## Phase 2 — Requirements-driven recommendation (in progress)
 

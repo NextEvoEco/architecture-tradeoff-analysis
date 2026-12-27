@@ -14,9 +14,10 @@ a bounded L1 code-assessment helper and a deterministic L2 resource-modeling
 helper, a deterministic dimension-level trade-off comparer, a declared L3
 simulation helper, an L4 runtime-validation plan helper, and a deferred
 research-extension helper are available for Phases 1 through 9. The
-conversation adapter, semantic answer interpretation,
-benchmark runner, provider adapters, measurement capture, and automated report
-generator are not implemented. Do not imply that these capabilities are
+dependency-free JSON contract validator is also available for generated
+artifacts. Conversation capture, semantic answer interpretation, benchmark
+execution, provider adapters, measurement capture, and automated report
+generation are not implemented. Do not imply that these capabilities are
 available.
 
 ## Use this Skill when
@@ -148,7 +149,7 @@ Human reviewers own business constraints, important assumptions, authorization, 
 The following are planned but unavailable in this revision:
 
 - conversation questionnaire capture and semantic answer interpretation;
-- full JSON Schema instance validation and contract diagnostics;
+- interactive conversation capture and semantic answer interpretation;
 - full semantic recommendation engine and decision lifecycle integration;
 - repository/language adapters;
 - benchmark executor and measurement capture;

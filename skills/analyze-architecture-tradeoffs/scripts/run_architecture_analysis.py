@@ -21,6 +21,7 @@ from typing import Any
 
 from assess_code_architecture import assess
 from capture_questionnaire_session import capture_conversation_session, capture_file_session
+from classify_source_architecture import classify
 from compare_architecture_tradeoffs import compare
 from discover_source_inventory import discover
 from model_resource_efficiency import model
@@ -250,6 +251,7 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
     decision = _load_decision(manifest, manifest_path, recommendation, schema_dir)
 
     source_inventory: dict[str, Any] | None = None
+    architecture_classification: dict[str, Any] | None = None
     source_root: Path | None = None
     revision: str | None = None
     if isinstance(source_spec, dict):
@@ -263,6 +265,13 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
             output_path=output_dir / "source-inventory.json",
         )
         _validate_instance("source-inventory.schema.json", source_inventory, schema_dir, "source inventory")
+        architecture_classification = classify(
+            str(source_root),
+            revision=revision,
+            include_paths=scope.get("include_paths", []),
+            exclude_paths=scope.get("exclude_paths", []),
+        )
+        _validate_instance("architecture-classification.schema.json", architecture_classification, schema_dir, "architecture classification")
 
     code_assessment: dict[str, Any]
     if source_root is None:
@@ -345,6 +354,10 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
         source_path = output_dir / "source-inventory.json"
         _write_json(source_path, source_inventory)
         artifacts.append(_artifact("source-inventory", source_path, output_dir))
+    if architecture_classification:
+        classification_path = output_dir / "architecture-classification.json"
+        _write_json(classification_path, architecture_classification)
+        artifacts.append(_artifact("architecture-classification", classification_path, output_dir))
     if code_assessment.get("status") not in {"not_requested"}:
         code_path = output_dir / "code-assessment.json"
         _write_json(code_path, code_assessment)
@@ -428,6 +441,8 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
         output["simulation"] = simulation_output
     if research_output is not None:
         output["research_extension"] = research_output
+    if architecture_classification is not None:
+        output["architecture_classification"] = architecture_classification
     _validate_instance("analysis-output.schema.json", output, schema_dir, "analysis output")
     _write_json(output_file, output)
     return output

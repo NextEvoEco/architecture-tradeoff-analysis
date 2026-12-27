@@ -10,8 +10,9 @@ description: Optimize architecture choices from versioned architecture drivers, 
 This is a read-only Skill contract. Deterministic file-based questionnaire
 normalization, a bounded requirements-driven architecture-option generator, a
 deterministic Human decision recorder, a read-only source inventory helper, and
-a bounded L1 code-assessment helper and a deterministic L2 resource-modeling
-helper, a deterministic dimension-level trade-off comparer, a declared L3
+a bounded L1 code-assessment helper, a read-only static architecture
+classification hook, and a deterministic L2 resource-modeling helper, a
+deterministic dimension-level trade-off comparer, a declared L3
 simulation helper, an L4 runtime-validation plan helper, and a deferred
 research-extension helper are available for Phases 1 through 9. The
 dependency-free JSON contract validator is also available for generated
@@ -84,13 +85,16 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 1. Require a supplied source repository and read-only authorization.
 2. Run the deterministic source inventory helper described in
    [`scripts/README.md`](scripts/README.md).
-3. Preserve relative file paths, stable IDs, dependency manifests, declared
-   dependency names and versions when supported, configuration artifacts,
+3. Preserve relative file paths, stable IDs, dependency manifests across
+   supported ecosystems, declared dependency names and versions when
+   supported, configuration artifacts,
    excluded sensitive/generated paths, and source references.
 4. Treat an unknown repository revision, unreadable file, or unsupported
    manifest parser as explicit unknown/limitation output.
-5. Do not execute source code, infer a complete architecture classification, or
-   modify the supplied repository.
+5. Run `classify_source_architecture.py` when a source-only static architecture
+   view is useful. Treat its marker-derived dimensions as `inferred` or
+   `unknown`, not as a complete semantic or runtime classification.
+6. Do not execute source code or modify the supplied repository.
 
 ### Stage 4 — Code architecture assessment
 
@@ -154,7 +158,8 @@ The following are planned but unavailable in this revision:
 - provider/LLM semantic answer interpretation beyond the controlled
   choice-or-text boundary;
 - full semantic recommendation discovery and broader applicability rules;
-- repository/language adapters;
+- broader language/package/deployment adapters beyond the current inventory
+  matrix;
 - benchmark executor and measurement capture;
 - automated report generator;
 - provider pricing adapters.

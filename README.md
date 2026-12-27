@@ -99,7 +99,8 @@ canonical questionnaire-session capture helper with controlled choice-or-text
 interpretation, a dependency-free JSON contract validator, a bounded
 requirements-driven architecture-option generator, a Human decision
 recorder, a read-only source inventory helper, a bounded marker-based L1 code
-assessment helper, a deterministic L2 resource model, a dimension-level
+assessment helper, a read-only static architecture classification hook, a
+deterministic L2 resource model, a dimension-level
 trade-off comparer, a declared deterministic L3 simulation helper, and a
 deterministic L4 runtime-validation plan helper. Provider/LLM semantic
 interpretation beyond the controlled boundary, benchmark runner, measurement

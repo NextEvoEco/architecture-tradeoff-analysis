@@ -41,11 +41,13 @@ A deterministic read-only inventory helper now records repository files,
 stable IDs, content hashes, supported declared dependencies,
 configuration/deployment artifacts, source references, explicit exclusions, and
 limitations. It starts with fixture-driven behavior and no target-system
-mutation. Broader language/package adapters, semantic architecture
-classification, and code assessment remain for later phases. This phase is
-optional for requirements-only recommendation runs and required for
-source-based code assessment. Fixture-driven validation passed and the helper
-is available for the next phase.
+mutation. The inventory now recognizes a broader manifest/deployment/CI
+matrix, including Node, Python, Go, Rust, JVM, .NET, Ruby, Elixir, container,
+serverless, Terraform, Kubernetes, Helm, and common CI artifacts. A separate
+bounded L1 static classification hook reuses marker rules without requiring a
+Human target decision. This phase is optional for requirements-only
+recommendation runs and required for source-based assessment. Fixture-driven
+validation passed; unsupported patterns remain explicit limitations.
 
 ## Phase 4 — L1 classification and code assessment (completed)
 
@@ -54,8 +56,8 @@ Human target with marker-derived classifications for the eight independent
 architecture dimensions. It preserves source references, line ranges,
 repository revision, component/deployment groups, evidence classes,
 limitations, migration implications, and the five finding states. Broader
-language adapters, semantic parsing, full schema-instance validation, and
-runtime evidence remain future work.
+semantic parsing, provider-specific adapters, and runtime evidence remain
+future work.
 
 ## Phase 5 — L2 resource modeling (completed)
 

@@ -43,6 +43,9 @@ All notable changes to this project will be documented here.
 - Deterministic analysis orchestrator with manifest validation, stage
   composition, Human decision gating, partial-result envelopes, and
   fixture-backed requirements-only and combined pipeline tests.
+- Broader read-only source adapters for common package, deployment, and CI
+  manifests and a bounded static architecture-classification contract with
+  independent dimension outputs and source-reference provenance.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

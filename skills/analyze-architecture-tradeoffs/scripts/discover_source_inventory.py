@@ -41,6 +41,10 @@ IGNORED_DIRECTORIES = {
     "target",
     "bin",
     "obj",
+    ".gradle",
+    ".terraform",
+    ".serverless",
+    ".cache",
 }
 SENSITIVE_NAME = re.compile(
     r"(^|[._-])(env|secret|secrets|credential|credentials|token|password|passwd|private|id_rsa)([._-]|$)",
@@ -79,6 +83,20 @@ DEPENDENCY_MANIFEST_NAMES = {
     "pom.xml",
     "pyproject.toml",
     "requirements.txt",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "go.sum",
+    "gemfile.lock",
+    "mix.exs",
+    "mix.lock",
+    "build.gradle",
+    "build.gradle.kts",
+    "settings.gradle",
+    "settings.gradle.kts",
+    "directory.packages.props",
+    "terraform.lock.hcl",
+    "chart.yaml",
 }
 
 
@@ -98,13 +116,17 @@ def is_sensitive(path: Path) -> bool:
 def classify_file(rel_path: str) -> str:
     path = Path(rel_path)
     name = path.name.lower()
-    if name in DEPENDENCY_MANIFEST_NAMES or name.endswith(".csproj"):
+    if name in DEPENDENCY_MANIFEST_NAMES or name.endswith(".csproj") or name.startswith("requirements") and name.endswith(".txt"):
         return "dependency_manifest"
     if name.startswith("dockerfile") or name.startswith("docker-compose") or name.startswith("compose."):
         return "deployment_configuration"
-    if rel_path.startswith(".github/workflows/") or rel_path.startswith(".gitlab/"):
+    if rel_path.startswith(".github/workflows/") or rel_path.startswith(".gitlab/") or rel_path.startswith(".circleci/") or rel_path.startswith(".buildkite/"):
         return "ci_configuration"
-    if name in {"makefile", "procfile", "cloudbuild.yaml", "cloudbuild.yml"}:
+    if name in {
+        "makefile", "procfile", "cloudbuild.yaml", "cloudbuild.yml", "serverless.yml",
+        "serverless.yaml", "template.yaml", "template.yml", "azure-pipelines.yml",
+        ".dockerignore",
+    } or path.suffix.lower() in {".tf", ".tf.json"} or any(part.lower() in {"k8s", "kubernetes", "helm", "manifests"} for part in path.parts[:-1]):
         return "deployment_configuration"
     if path.suffix.lower() in SOURCE_EXTENSIONS:
         return "source"
@@ -151,7 +173,7 @@ def parse_dependencies(path: Path, rel_path: str, text: str) -> tuple[list[dict[
                 for dep_name in sorted(values):
                     declared = values[dep_name]
                     parsed.append((str(dep_name), str(declared) if declared is not None else None, ecosystem))
-    elif name == "requirements.txt":
+    elif name.startswith("requirements") and name.endswith(".txt"):
         for line in text.splitlines():
             item = parse_requirement_line(line)
             if item:
@@ -182,6 +204,22 @@ def parse_dependencies(path: Path, rel_path: str, text: str) -> tuple[list[dict[
                     value = dependencies[dep_name]
                     declared = value if isinstance(value, str) else value.get("version") if isinstance(value, dict) else None
                     parsed.append((str(dep_name), str(declared) if declared is not None else None, "rust"))
+    elif name == "package-lock.json":
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError as exc:
+            return [], [f"{rel_path}: unable to parse JSON dependency manifest: {exc.msg}"]
+        packages = document.get("packages", {})
+        if isinstance(packages, dict):
+            for package_path, package in packages.items():
+                if not isinstance(package_path, str) or not package_path.startswith("node_modules/") or not isinstance(package, dict):
+                    continue
+                parsed.append((package_path[len("node_modules/"):], str(package.get("version")) if package.get("version") is not None else None, "npm"))
+    elif name in {"pnpm-lock.yaml", "yarn.lock"}:
+        for line in text.splitlines():
+            match = re.match(r"^\s*['\"]?((?:@[^/]+/)?[^@:'\"\s]+)@([^:'\"\s]+)['\"]?:", line)
+            if match:
+                parsed.append((match.group(1), match.group(2), "npm"))
     elif name == "go.mod":
         in_require_block = False
         for line in text.splitlines():
@@ -199,6 +237,30 @@ def parse_dependencies(path: Path, rel_path: str, text: str) -> tuple[list[dict[
             match = re.match(r"([^\s]+)\s+([^\s]+)", stripped)
             if match:
                 parsed.append((match.group(1), match.group(2), "go"))
+    elif name == "go.sum":
+        for line in text.splitlines():
+            match = re.match(r"^\s*([^\s]+)\s+([^\s]+)", line)
+            if match:
+                parsed.append((match.group(1), match.group(2), "go"))
+    elif name in {"pom.xml"}:
+        for block in re.findall(r"<dependency>(.*?)</dependency>", text, flags=re.IGNORECASE | re.DOTALL):
+            group = re.search(r"<groupId>\s*([^<]+)\s*</groupId>", block, flags=re.IGNORECASE)
+            artifact = re.search(r"<artifactId>\s*([^<]+)\s*</artifactId>", block, flags=re.IGNORECASE)
+            version = re.search(r"<version>\s*([^<]+)\s*</version>", block, flags=re.IGNORECASE)
+            if group and artifact:
+                parsed.append((f"{group.group(1).strip()}:{artifact.group(1).strip()}", version.group(1).strip() if version else None, "maven"))
+    elif name.endswith(".csproj"):
+        for match in re.finditer(r"<PackageReference\s+Include=\"([^\"]+)\"(?:\s+Version=\"([^\"]+)\")?", text, flags=re.IGNORECASE):
+            parsed.append((match.group(1), match.group(2), "nuget"))
+    elif name in {"build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"}:
+        for match in re.finditer(r"(?:implementation|api|compile|runtimeOnly|testImplementation)\s*[('\"]([^:'\")]+):([^:'\")]+):([^)'\"]+)", text):
+            parsed.append((f"{match.group(1)}:{match.group(2)}", match.group(3), "gradle"))
+    elif name in {"gemfile", "gemfile.lock"}:
+        for match in re.finditer(r"^\s*gem\s+['\"]([^'\"]+)['\"](?:\s*,\s*['\"]([^'\"]+)['\"])?", text, flags=re.IGNORECASE | re.MULTILINE):
+            parsed.append((match.group(1), match.group(2), "ruby"))
+    elif name in {"mix.exs", "mix.lock"}:
+        for match in re.finditer(r"\{\s*:([A-Za-z0-9_-]+)\s*,\s*['\"]([^'\"]+)['\"]", text):
+            parsed.append((match.group(1), match.group(2), "elixir"))
 
     dependencies = [
         {

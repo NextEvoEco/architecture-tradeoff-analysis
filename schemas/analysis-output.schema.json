@@ -110,6 +110,9 @@
         }
       ]
     },
+    "architecture_classification": {
+      "$ref": "architecture-classification.schema.json"
+    },
     "baseline_configuration": {
       "type": "object"
     },

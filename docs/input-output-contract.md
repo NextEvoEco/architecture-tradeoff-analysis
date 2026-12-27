@@ -43,17 +43,18 @@ Every run returns an analysis envelope containing:
 1. `run_metadata`: run ID, timestamp, tool/contract version, analysis mode, repository reference, and highest completed maturity level.
 2. `architecture_drivers`: questionnaire metadata, normalized answers, unknowns, and clarification items.
 3. `architecture_inventory`: discovered boundaries, components, entry points, flows, dependencies, and deployment units when source evidence exists.
-4. `baseline_configuration`: current or supplied Architecture Configuration and source references when available.
-5. `alternative_configurations`: applicable alternatives, hypotheses, and exclusions.
-6. `architecture_decision`: proposed, accepted, modified, rejected, or deferred Human decision state.
-7. `code_assessment`: comparison of the accepted target with the current code, or an explicit unavailable/not-requested status.
-8. `resource_profiles`: component resources and layer classification when inputs support them.
-9. `workload_scenarios`: supported scenarios, parameters, and evidence.
-10. `tradeoffs`: dimension-level comparisons with costs, benefits, risks, and conditions.
-11. `runtime_validation`: validation plan or executed checks with authorization and measurement status.
-12. `findings`: stable, traceable material findings.
-13. `limitations`: missing evidence, unsupported claims, and maturity boundary.
-14. `artifacts`: paths and IDs for generated Markdown/JSON/CSV deliverables.
+4. `architecture_classification`: optional bounded L1 static dimensions and component boundaries derived from source markers.
+5. `baseline_configuration`: current or supplied Architecture Configuration and source references when available.
+6. `alternative_configurations`: applicable alternatives, hypotheses, and exclusions.
+7. `architecture_decision`: proposed, accepted, modified, rejected, or deferred Human decision state.
+8. `code_assessment`: comparison of the accepted target with the current code, or an explicit unavailable/not-requested status.
+9. `resource_profiles`: component resources and layer classification when inputs support them.
+10. `workload_scenarios`: supported scenarios, parameters, and evidence.
+11. `tradeoffs`: dimension-level comparisons with costs, benefits, risks, and conditions.
+12. `runtime_validation`: validation plan or executed checks with authorization and measurement status.
+13. `findings`: stable, traceable material findings.
+14. `limitations`: missing evidence, unsupported claims, and maturity boundary.
+15. `artifacts`: paths and IDs for generated Markdown/JSON/CSV deliverables.
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
@@ -101,6 +102,15 @@ source references, explicit exclusions, and limitations. It is read-only
 metadata discovery, not architecture classification or code conformity
 assessment. Sensitive filenames and common generated/VCS directories are
 excluded without reading their contents.
+
+### Static architecture classification artifact
+
+The read-only `classify_source_architecture.py` hook emits an
+`architecture-classification.schema.json` artifact at L1. It reuses bounded
+marker rules to classify application, interaction, execution, deployment,
+infrastructure, topology, state, and scaling dimensions. Each value is
+`inferred` only when a supported marker is present; otherwise it is `unknown`.
+The artifact is a static hypothesis and does not establish runtime behavior.
 
 ### Phase 2 recommendation artifact
 

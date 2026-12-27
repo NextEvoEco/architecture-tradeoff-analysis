@@ -123,6 +123,24 @@ execute source code, infer a complete architecture classification, or modify
 the supplied repository. Omit `--revision` when the revision is unavailable;
 the output then marks it as `unknown` rather than inventing one.
 
+## Classify static architecture signals
+
+Create a source-only L1 classification without requiring a Human target
+decision:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/classify_source_architecture.py `
+  --repository tests/fixtures/source-discovery `
+  --revision fixture-rev-001 `
+  --output architecture-classification.json
+```
+
+The hook reuses the bounded provider-neutral marker rules used by code
+assessment and emits `architecture-classification.schema.json`. It covers the
+eight independent dimensions and records line-level source references where
+available. A detected value is `inferred`; no supported marker is `unknown`.
+It never claims complete semantic parsing or runtime behavior.
+
 ## Validate a generated contract instance
 
 Validate any JSON artifact against a repository schema, including local file

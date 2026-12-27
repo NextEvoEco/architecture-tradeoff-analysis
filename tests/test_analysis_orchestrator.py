@@ -41,6 +41,7 @@ class AnalysisOrchestratorTests(unittest.TestCase):
             self.assertEqual(output["run_metadata"]["maturity_level"], "L3")
             self.assertEqual(output["architecture_decision"]["status"], "accepted")
             self.assertEqual(output["code_assessment"]["status"], "generated")
+            self.assertEqual(output["architecture_classification"]["maturity_level"], "L1")
             self.assertEqual(output["runtime_validation"]["status"], "planned")
             self.assertIn("simulation", output)
             self.assertIn("research_extension", output)

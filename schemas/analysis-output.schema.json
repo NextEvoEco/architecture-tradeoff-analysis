@@ -120,66 +120,28 @@
       }
     },
     "architecture_decision": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "status"
-      ],
-      "properties": {
-        "recommendation_id": {
-          "type": "string"
-        },
-        "decision_id": {
-          "type": "string"
-        },
-        "status": {
-          "type": "string",
-          "enum": [
-            "not_required",
-            "proposed",
-            "accepted",
-            "modified",
-            "rejected",
-            "deferred"
-          ]
-        },
-        "configuration_id": {
-          "type": "string"
-        },
-        "selected_configuration_id": {
-          "type": "string"
-        },
-        "target_configuration": {
-          "$ref": "architecture-configuration.schema.json"
-        },
-        "decision_source": {
-          "type": "string",
-          "enum": [
-            "human_review"
-          ]
-        },
-        "rationale": {
-          "type": "string"
-        },
-        "reviewer": {
-          "type": "string"
-        },
-        "decided_at": {
-          "type": "string"
-        },
-        "evidence_refs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "limitations": {
-          "type": "array",
-          "items": {
-            "type": "string"
+      "anyOf": [
+        {"$ref": "architecture-decision.schema.json"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "recommendation_id": {"type": "string"},
+            "decision_id": {"type": "string"},
+            "status": {"type": "string", "enum": ["not_required", "proposed", "accepted", "modified", "rejected", "deferred"]},
+            "configuration_id": {"type": "string"},
+            "selected_configuration_id": {"type": "string"},
+            "target_configuration": {"$ref": "architecture-configuration.schema.json"},
+            "decision_source": {"type": "string", "enum": ["human_review"]},
+            "rationale": {"type": "string"},
+            "reviewer": {"type": "string"},
+            "decided_at": {"type": "string"},
+            "evidence_refs": {"type": "array", "items": {"type": "string"}},
+            "limitations": {"type": "array", "items": {"type": "string"}}
           }
         }
-      }
+      ]
     },
     "code_assessment": {
       "$ref": "code-assessment.schema.json"

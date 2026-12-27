@@ -57,6 +57,18 @@ Every run returns an analysis envelope containing:
 
 The initial JSON shape is in `schemas/analysis-output.schema.json`.
 
+### Executable pipeline envelope
+
+The deterministic `run_architecture_analysis.py` orchestrator accepts an
+`analysis-input.schema.json` manifest and emits the output envelope after
+validating each generated stage artifact. It resolves manifest-relative paths,
+normalizes the canonical questionnaire, creates a recommendation, records an
+optional Human decision, and runs only the stages opened by that decision. A
+requirements-only run returns a valid partial envelope with a proposed
+decision and a blocked runtime-validation plan. Source assessment is read-only;
+runtime validation remains a plan until a separate authorized executor records
+measurements.
+
 ### Contract validation
 
 Generated JSON artifacts should be validated before they are published or

@@ -59,6 +59,10 @@
           "type": "string",
           "minLength": 1
         },
+        "questionnaire_path": {
+          "type": "string",
+          "minLength": 1
+        },
         "path": {
           "type": "string",
           "minLength": 1
@@ -170,12 +174,15 @@
     "accepted_architecture_decision": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "decision_id",
-        "status",
-        "configuration_id"
+      "anyOf": [
+        {"required": ["path"]},
+        {"required": ["decision_id", "status", "configuration_id"]}
       ],
       "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
         "recommendation_id": {
           "type": "string",
           "minLength": 1
@@ -282,6 +289,10 @@
     },
     "output_directory": {
       "type": "string"
+    },
+    "$schema": {
+      "type": "string",
+      "minLength": 1
     },
     "contract_version": {
       "type": "string"

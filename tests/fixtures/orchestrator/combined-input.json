@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../schemas/analysis-input.schema.json",
+  "contract_version": "0.3.0",
+  "analysis_mode": "combined",
+  "architecture_drivers": {
+    "questionnaire_id": "nfr-core",
+    "questionnaire_version": "1.0.0",
+    "questionnaire_path": "../../../questionnaires/nfr-core-v1.md",
+    "path": "../../../examples/minimal-requirements-only/answers.md"
+  },
+  "source_repository": {
+    "path": "../source-discovery",
+    "revision": "fixture-rev-001"
+  },
+  "analysis_scope": {
+    "question": "Run the deterministic combined ATA pipeline against the supplied fixtures.",
+    "requested_maturity": "L3",
+    "requested_alternatives": [
+      "modular_monolith",
+      "containerized_services",
+      "event_driven_serverless",
+      "hybrid"
+    ]
+  },
+  "accepted_architecture_decision": {
+    "path": "../../../examples/minimal-requirements-only/architecture-decision-input.json"
+  },
+  "optional_evidence": [
+    {"kind": "resource_model_input", "path": "../resource-model/input.json"},
+    {"kind": "simulation_input", "path": "../simulation/input.json"},
+    {"kind": "runtime_validation_input", "path": "../runtime-validation/input.json"},
+    {"kind": "research_extension_input", "path": "../research-extensions/input.json"}
+  ],
+  "authorization": {
+    "read_only": true,
+    "authorized_operations": []
+  }
+}

@@ -18,8 +18,10 @@ dependency-free JSON contract validator is also available for generated
 artifacts. The canonical questionnaire session helper and controlled
 choice-or-text interpretation are also available. Provider/LLM semantic
 interpretation, benchmark execution, provider adapters, measurement capture,
-and automated report generation are not implemented. Do not imply that these
-capabilities are available.
+and automated report generation are not implemented. The deterministic
+`run_architecture_analysis.py` pipeline composes the available stages and
+enforces the Human decision gate. Do not imply that deferred capabilities are
+available.
 
 ## Use this Skill when
 
@@ -151,7 +153,7 @@ The following are planned but unavailable in this revision:
 
 - provider/LLM semantic answer interpretation beyond the controlled
   choice-or-text boundary;
-- full semantic recommendation engine and decision lifecycle integration;
+- full semantic recommendation discovery and broader applicability rules;
 - repository/language adapters;
 - benchmark executor and measurement capture;
 - automated report generator;

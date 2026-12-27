@@ -40,6 +40,9 @@ All notable changes to this project will be documented here.
 - Deterministic questionnaire-session capture for file and controlled
   conversation inputs, with provenance, ambiguity, clarification history, and
   parity with the normalized driver contract.
+- Deterministic analysis orchestrator with manifest validation, stage
+  composition, Human decision gating, partial-result envelopes, and
+  fixture-backed requirements-only and combined pipeline tests.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

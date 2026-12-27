@@ -5,6 +5,28 @@ dependency-free JSON contract validator.
 They preserve source references and do not modify an analyzed repository or
 claim runtime measurements.
 
+## Run the deterministic analysis pipeline
+
+The orchestrator composes questionnaire normalization, recommendation,
+decision gating, source inventory, static assessment, optional resource
+modeling/simulation, runtime-plan generation, research-extension generation,
+contract validation, and JSON artifact output:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/run_architecture_analysis.py `
+  --input examples/minimal-requirements-only/input-manifest.json `
+  --output analysis-output.json
+```
+
+The manifest and every stage artifact are validated before the output envelope
+is written. A requirements-only run stops at the Human decision gate. To open
+later static stages, supply `accepted_architecture_decision.path` or an inline
+recorded decision. Optional evidence entries can use `resource_model_input`,
+`simulation_input`, `runtime_validation_input`, or
+`research_extension_input`; their paths are resolved relative to the manifest.
+The orchestrator writes only to the output location and never executes the
+analyzed repository.
+
 ## Normalize an answer file
 
 From the repository root:

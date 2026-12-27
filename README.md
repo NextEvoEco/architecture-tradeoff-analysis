@@ -106,7 +106,10 @@ interpretation beyond the controlled boundary, benchmark runner, measurement
 capture, provider adapters, automated report generator, and research execution
 are not implemented yet.
 
-Do not interpret the current repository as a working analyzer or as evidence that any architecture benchmark has passed.
+The deterministic `run_architecture_analysis.py` orchestrator is executable for
+requirements-only and fixture-backed combined analysis. It remains bounded:
+Human decisions are never created automatically, static evidence is not runtime
+evidence, and no architecture benchmark is claimed to have passed.
 
 ## Related products and projects
 
@@ -141,8 +144,10 @@ ATA should therefore differentiate through the complete evidence chain rather th
 
 ## Installation
 
-The current revision is a specification and Skill contract with bounded
-helpers; it is not a complete architecture analyzer.
+The current revision provides a bounded, executable provider-neutral analyzer
+for deterministic requirements, static source assessment, declared modeling,
+and validation planning. It is not a general semantic LLM analyzer or runtime
+benchmark service.
 
 ### Clone for review
 
@@ -161,11 +166,21 @@ For an agent host that supports repository-based Skills, register or copy the fo
 skills/analyze-architecture-tradeoffs/
 ```
 
-The current contract is read-only and will stop at specification-level planning when implementation or benchmark execution is not authorized. An installation does not provide the deferred analysis engine.
+The current contract is read-only by default. The executable pipeline writes
+only its declared output artifacts and stops at planning when a Human decision
+or explicit runtime authorization is absent.
 
 ## Usage
 
-The intended usage with the current helpers is:
+The recommended usage is the deterministic pipeline:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/run_architecture_analysis.py `
+  --input examples/minimal-requirements-only/input-manifest.json `
+  --output analysis-output.json
+```
+
+For lower-level review or custom stage composition, the intended helper flow is:
 
 1. Start with the versioned architecture-driver questionnaire or a compatible requirements file.
 2. Provide an answer file and run the deterministic normalizer:
@@ -260,9 +275,10 @@ The existing artifact names in [input/output contract](docs/input-output-contrac
 
 ## Review gate
 
-The current deliverable stops before the analysis engine, code assessment
-engine, and runtime execution. Reviewers should approve or correct the purpose,
-questionnaire contract, evidence model, Human decision boundary, risks, and
-roadmap before those broader capabilities are added or benchmarks are executed.
+The current deliverable stops before provider/LLM semantic interpretation,
+runtime benchmark execution, measurement capture, and provider pricing
+adapters. Reviewers should approve or correct the purpose, questionnaire
+contract, evidence model, Human decision boundary, risks, and roadmap before
+those broader capabilities or benchmarks are added.
 
 The pre-existing `LICENSE` file is preserved. This initialization does not select, change, or extend an OSS license.

@@ -29,10 +29,11 @@ Configuration dimensions, explicit exclusions, requirement claims, trade-off
 conditions, assumptions, validation gaps, and Human decision gate are available
 for the initial candidate catalog. A deterministic Human decision recorder now
 preserves accepted and modified targets while keeping proposed, rejected, and
-deferred decisions blocked. Semantic option discovery, broader applicability
-rules, and full decision lifecycle integration remain before this phase can be
-closed. The generator must not create an automatic final architecture decision
-or universal ranking.
+deferred decisions blocked. The deterministic analysis orchestrator now
+integrates recommendation, decision recording, contract validation, and the
+later-stage gate without accepting a target automatically. Semantic option
+discovery and broader applicability rules remain future work. The generator
+must not create an automatic final architecture decision or universal ranking.
 
 ## Phase 3 — Read-only source discovery (completed)
 

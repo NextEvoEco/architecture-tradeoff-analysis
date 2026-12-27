@@ -24,6 +24,7 @@ from capture_questionnaire_session import capture_conversation_session, capture_
 from classify_source_architecture import classify
 from compare_architecture_tradeoffs import compare
 from discover_source_inventory import discover
+from execute_runtime_validation import execute
 from model_resource_efficiency import model
 from normalize_architecture_drivers import ParseError
 from plan_runtime_validation import plan
@@ -316,6 +317,14 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
             }
         )
     _validate_instance("runtime-validation-plan.schema.json", runtime_output, schema_dir, "runtime validation plan")
+    runtime_report: dict[str, Any] | None = None
+    runtime_execution_entries = _optional_evidence(manifest, manifest_path, "runtime_execution_input")
+    if runtime_execution_entries:
+        execution_input = runtime_execution_entries[0][1]
+        authorized_operations = manifest.get("authorization", {}).get("authorized_operations", [])
+        explicit_execution = isinstance(authorized_operations, list) and "execute_runtime_validation" in authorized_operations
+        runtime_report = execute(runtime_output, execution_input, allow_execution=explicit_execution)
+        _validate_instance("runtime-validation-report.schema.json", runtime_report, schema_dir, "runtime validation report")
 
     research_output: dict[str, Any] | None = None
     research_inputs = _optional_evidence(manifest, manifest_path, "research_extension_input")
@@ -377,6 +386,10 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
     runtime_path = output_dir / "runtime-validation-plan.json"
     _write_json(runtime_path, runtime_output)
     artifacts.append(_artifact("runtime-validation-plan", runtime_path, output_dir))
+    if runtime_report:
+        runtime_report_path = output_dir / "runtime-validation-report.json"
+        _write_json(runtime_report_path, runtime_report)
+        artifacts.append(_artifact("runtime-validation-report", runtime_report_path, output_dir))
     if research_output:
         research_path = output_dir / "research-extension.json"
         _write_json(research_path, research_output)
@@ -443,6 +456,8 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
         output["research_extension"] = research_output
     if architecture_classification is not None:
         output["architecture_classification"] = architecture_classification
+    if runtime_report is not None:
+        output["runtime_validation_report"] = runtime_report
     _validate_instance("analysis-output.schema.json", output, schema_dir, "analysis output")
     _write_json(output_file, output)
     return output

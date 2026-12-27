@@ -91,9 +91,12 @@ modified Human target, an explicit environment/revision, comparable
 functionality/workload/service-quality controls, metrics, acceptance criteria,
 and reproducible instructions. It produces planned checks with unknown
 evidence status and preserves explicit authorization as `authorized_not_executed`;
-it does not execute a target or claim a benchmark passed. Phase 8 plan
-generation is complete; a separately authorized executor and measurement
-capture remain future work.
+it does not execute a target or claim a benchmark passed. The sandboxed
+executor now requires plan authorization, execution-input authorization, and
+an explicit caller flag; captures only actual command duration/process status
+and explicitly emitted measurements; and preserves billing quantities
+separately. It does not modify the analyzed repository or infer provider
+prices.
 
 ## Phase 9 — Research extensions
 

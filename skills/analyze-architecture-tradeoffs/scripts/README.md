@@ -158,8 +158,8 @@ third-party dependency and reports the instance path, schema path, and reason
 for every issue. It validates the contract vocabulary used in this repository;
 it is not a claim of full JSON Schema draft implementation.
 
-Provider/LLM semantic answer interpretation beyond the controlled boundary,
-benchmark execution, and measurement capture remain deferred.
+Provider/LLM semantic answer interpretation beyond the controlled boundary and
+provider pricing remain deferred.
 
 ## Assess code architecture against an accepted target
 
@@ -250,8 +250,33 @@ controls, explicit metrics, acceptance criteria, source references, and
 reproducible instructions. It emits planned checks with unknown evidence
 status. It does not start a target, collect measurements, modify an
 environment, or report a benchmark as passed. Explicit execution authorization
-is preserved as `authorized_not_executed` until a separate executor is
-implemented and approved.
+is preserved as `authorized_not_executed` until the execution contract and
+explicit caller permission are supplied.
+
+## Execute an authorized validation plan
+
+The executor runs only explicit argv commands in a declared sandbox. It
+requires the plan's execution authorization, an execution-input authorization,
+and the CLI `--execute` flag:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/execute_runtime_validation.py `
+  --plan runtime-validation-plan.json `
+  --input runtime-execution-input.json `
+  --execute `
+  --output runtime-validation-report.json
+```
+
+Commands must emit measurements explicitly using lines prefixed with
+`ATA_MEASUREMENT_JSON:` and a JSON object containing `metric_id`, `value`, and
+`unit`. The report labels those values `measured`, records wall-clock duration
+and process status, evaluates declared acceptance criteria, and keeps supplied
+billing quantities in a separate `quantity_class: billing` layer. It uses
+`shell=False`, captures bounded output, rejects working directories outside
+the sandbox, and never modifies the analyzed repository. Without `--execute`
+it returns `not_executed` without starting a command. The input and output
+contracts are `runtime-execution-input.schema.json` and
+`runtime-validation-report.schema.json`.
 
 ## Propose deferred research extensions
 

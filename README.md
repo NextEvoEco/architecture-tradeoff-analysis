@@ -96,16 +96,17 @@ examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
 
 This revision includes a deterministic file-based questionnaire normalizer, a
 canonical questionnaire-session capture helper with controlled choice-or-text
-interpretation, a dependency-free JSON contract validator, a bounded
+interpretation, a dependency-free JSON contract validator, an explicitly
+authorized sandbox runtime executor with measurement capture, a bounded
 requirements-driven architecture-option generator, a Human decision
 recorder, a read-only source inventory helper, a bounded marker-based L1 code
 assessment helper, a read-only static architecture classification hook, a
 deterministic L2 resource model, a dimension-level
 trade-off comparer, a declared deterministic L3 simulation helper, and a
 deterministic L4 runtime-validation plan helper. Provider/LLM semantic
-interpretation beyond the controlled boundary, benchmark runner, measurement
-capture, provider adapters, automated report generator, and research execution
-are not implemented yet.
+interpretation beyond the controlled boundary, provider adapters, automated
+report generator, provider pricing adapters, and research execution are not
+implemented yet.
 
 The deterministic `run_architecture_analysis.py` orchestrator is executable for
 requirements-only and fixture-backed combined analysis. It remains bounded:
@@ -276,10 +277,10 @@ The existing artifact names in [input/output contract](docs/input-output-contrac
 
 ## Review gate
 
-The current deliverable stops before provider/LLM semantic interpretation,
-runtime benchmark execution, measurement capture, and provider pricing
-adapters. Reviewers should approve or correct the purpose, questionnaire
-contract, evidence model, Human decision boundary, risks, and roadmap before
-those broader capabilities or benchmarks are added.
+The current deliverable stops before provider/LLM semantic interpretation and
+provider pricing adapters. Runtime execution remains a separate explicitly
+authorized operation; reviewers should approve or correct the purpose,
+questionnaire contract, evidence model, Human decision boundary, risks, and
+roadmap before broader capabilities or target benchmarks are added.
 
 The pre-existing `LICENSE` file is preserved. This initialization does not select, change, or extend an OSS license.

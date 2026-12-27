@@ -176,6 +176,9 @@
     "runtime_validation": {
       "$ref": "runtime-validation-plan.schema.json"
     },
+    "runtime_validation_report": {
+      "$ref": "runtime-validation-report.schema.json"
+    },
     "findings": {
       "type": "array",
       "items": {

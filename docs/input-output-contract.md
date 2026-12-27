@@ -183,6 +183,16 @@ reproducible instructions. Planned metrics and checks have evidence class
 The artifact cannot claim measured results or a passed benchmark. A future
 executor must preserve the plan and separately capture actual measurements.
 
+### Phase 8 runtime-validation report artifact
+
+The authorized `execute_runtime_validation.py` helper emits a
+`runtime-validation-report.schema.json` artifact only after its explicit
+authorization and sandbox checks pass. It records command runs, bounded output,
+wall-clock duration, explicitly emitted `measured` metrics, acceptance-criteria
+evaluation, failures, and separate supplied billing quantities. It uses argv
+execution with no shell and never modifies an analyzed repository. A report
+with `not_executed` or `blocked` status contains no measured command result.
+
 ### Phase 9 research-extension artifact
 
 The deterministic `propose_research_extensions.py` helper emits a

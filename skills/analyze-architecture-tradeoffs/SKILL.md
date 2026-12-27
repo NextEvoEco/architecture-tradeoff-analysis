@@ -16,10 +16,11 @@ deterministic dimension-level trade-off comparer, a declared L3
 simulation helper, an L4 runtime-validation plan helper, and a deferred
 research-extension helper are available for Phases 1 through 9. The
 dependency-free JSON contract validator is also available for generated
-artifacts. The canonical questionnaire session helper and controlled
-choice-or-text interpretation are also available. Provider/LLM semantic
-interpretation, benchmark execution, provider adapters, measurement capture,
-and automated report generation are not implemented. The deterministic
+artifacts. The canonical questionnaire session helper, controlled
+choice-or-text interpretation, and deterministic authorized runtime
+execution/measurement helper are also available. Provider/LLM semantic
+interpretation, provider adapters, and automated report generation are not
+implemented. The deterministic
 `run_architecture_analysis.py` pipeline composes the available stages and
 enforces the Human decision gate. Do not imply that deferred capabilities are
 available.
@@ -109,7 +110,10 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 1. Define validation or benchmark scenarios for claims that remain unproven.
 2. Run the deterministic `plan_runtime_validation.py` helper to require an accepted or modified Human target, a declared environment, comparable functionality/workload/service-quality controls, metrics, acceptance criteria, and reproducible instructions.
 3. Treat the generated checks as planned and keep their evidence class `unknown`; explicit execution authorization is preserved but does not execute a target.
-4. Execute only through a separately authorized executor and label actual outputs as measurements only when execution or supplied measurement evidence exists.
+4. Execute only through `execute_runtime_validation.py` with an explicit
+   execution input, plan authorization, sandbox boundary, and `--execute`
+   permission. Label emitted metric records as `measured` only after command
+   execution.
 5. Produce a runtime validation plan or report and preserve failures, limitations, and billing quantities.
 
 ### Stage 6 — Research extensions
@@ -160,7 +164,6 @@ The following are planned but unavailable in this revision:
 - full semantic recommendation discovery and broader applicability rules;
 - broader language/package/deployment adapters beyond the current inventory
   matrix;
-- benchmark executor and measurement capture;
 - automated report generator;
 - provider pricing adapters.
 

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/runtime-validation-report.schema.json",
+  "title": "ATA Authorized Runtime Validation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "report_id", "plan_id", "maturity_level", "authorization", "environment", "runs", "metric_results", "billing_quantities", "acceptance_summary", "source_references", "limitations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["not_executed", "blocked", "executed", "partial", "failed"]},
+    "report_id": {"type": "string", "minLength": 1},
+    "plan_id": {"type": "string", "minLength": 1},
+    "maturity_level": {"type": "string", "const": "L4"},
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_requested", "execution_authorized", "authorization_references", "modification_allowed", "evidence_class"],
+      "properties": {
+        "execution_requested": {"type": "boolean"},
+        "execution_authorized": {"type": "boolean"},
+        "authorization_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "modification_allowed": {"type": "boolean", "const": false},
+        "evidence_class": {"type": "string", "enum": ["observed", "unknown"]}
+      }
+    },
+    "environment": {
+      "anyOf": [
+        {"type": "object"},
+        {"type": "null"}
+      ]
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["run_id", "command_id", "scenario_id", "status", "started_at", "completed_at", "exit_code", "duration_ms", "stdout", "stderr", "measured_metrics", "source_references", "limitations"],
+        "properties": {
+          "run_id": {"type": "string", "minLength": 1},
+          "command_id": {"type": "string", "minLength": 1},
+          "scenario_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["executed", "failed", "timed_out"]},
+          "started_at": {"type": "string", "minLength": 1},
+          "completed_at": {"type": "string", "minLength": 1},
+          "exit_code": {"type": ["integer", "null"]},
+          "duration_ms": {"type": "number", "minimum": 0},
+          "stdout": {"type": "string"},
+          "stderr": {"type": "string"},
+          "measured_metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric_id", "value", "unit", "evidence_class", "source_references"],
+              "properties": {
+                "metric_id": {"type": "string", "minLength": 1},
+                "value": {"type": ["number", "string"]},
+                "unit": {"type": "string", "minLength": 1},
+                "evidence_class": {"type": "string", "const": "measured"},
+                "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+              }
+            }
+          },
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "metric_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["criterion_id", "metric_id", "operator", "threshold", "measured_value", "measured_unit", "status", "evidence_class", "source_references", "limitations"],
+        "properties": {
+          "criterion_id": {"type": "string", "minLength": 1},
+          "metric_id": {"type": "string", "minLength": 1},
+          "operator": {"type": "string", "enum": ["<", "<=", "=", ">=", ">"]},
+          "threshold": {"type": "object"},
+          "measured_value": {"type": ["number", "string", "null"]},
+          "measured_unit": {"type": ["string", "null"]},
+          "status": {"type": "string", "enum": ["passed", "failed", "unknown"]},
+          "evidence_class": {"type": "string", "enum": ["measured", "unknown"]},
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "billing_quantities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["quantity_id", "name", "value", "unit", "quantity_class", "evidence_class", "source_references"],
+        "properties": {
+          "quantity_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "value": {"type": ["number", "string"]},
+          "unit": {"type": "string", "minLength": 1},
+          "quantity_class": {"type": "string", "const": "billing"},
+          "evidence_class": {"type": "string", "enum": ["observed", "inferred", "assumed", "calculated", "simulated", "measured", "unknown"]},
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "acceptance_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "passed_count", "failed_count", "unknown_count"],
+      "properties": {
+        "status": {"type": "string", "enum": ["passed", "failed", "unknown"]},
+        "passed_count": {"type": "integer", "minimum": 0},
+        "failed_count": {"type": "integer", "minimum": 0},
+        "unknown_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

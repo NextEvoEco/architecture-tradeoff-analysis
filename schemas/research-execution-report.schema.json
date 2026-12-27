@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/research-execution-report.schema.json",
+  "title": "ATA Authorized Research Replication Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "report_id", "research_id", "extension_id", "proposal_id", "maturity_level", "authorization", "replication_plan", "decision_boundary", "replications", "observations", "source_references", "limitations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["not_executed", "blocked", "executed", "partial", "failed"]},
+    "report_id": {"type": "string", "minLength": 1},
+    "research_id": {"type": "string", "minLength": 1},
+    "extension_id": {"type": "string", "minLength": 1},
+    "proposal_id": {"type": "string", "minLength": 1},
+    "maturity_level": {"type": "string", "const": "research"},
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_requested", "execution_authorized", "authorization_references", "modification_allowed", "evidence_class"],
+      "properties": {
+        "execution_requested": {"type": "boolean"},
+        "execution_authorized": {"type": "boolean"},
+        "authorization_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "modification_allowed": {"type": "boolean", "const": false},
+        "evidence_class": {"type": "string", "enum": ["observed", "unknown"]}
+      }
+    },
+    "replication_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_count", "completed_count", "failed_count", "controls"],
+      "properties": {
+        "requested_count": {"type": "integer", "minimum": 1},
+        "completed_count": {"type": "integer", "minimum": 0},
+        "failed_count": {"type": "integer", "minimum": 0},
+        "controls": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "decision_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["autonomous_architecture_decision_allowed", "architecture_acceptance_allowed", "root_cause_status", "generalization_status"],
+      "properties": {
+        "autonomous_architecture_decision_allowed": {"type": "boolean", "const": false},
+        "architecture_acceptance_allowed": {"type": "boolean", "const": false},
+        "root_cause_status": {"type": "string", "const": "not_established"},
+        "generalization_status": {"type": "string", "const": "not_attempted"}
+      }
+    },
+    "replications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["replication_id", "replication_index", "status", "started_at", "completed_at", "exit_code", "duration_ms", "stdout", "stderr", "measured_metrics", "source_references", "limitations"],
+        "properties": {
+          "replication_id": {"type": "string", "minLength": 1},
+          "replication_index": {"type": "integer", "minimum": 1},
+          "status": {"type": "string", "enum": ["executed", "failed", "timed_out"]},
+          "started_at": {"type": "string", "minLength": 1},
+          "completed_at": {"type": "string", "minLength": 1},
+          "exit_code": {"type": ["integer", "null"]},
+          "duration_ms": {"type": "number", "minimum": 0},
+          "stdout": {"type": "string"},
+          "stderr": {"type": "string"},
+          "measured_metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric_id", "value", "unit", "evidence_class", "source_references"],
+              "properties": {
+                "metric_id": {"type": "string", "minLength": 1},
+                "value": {"type": ["number", "string"]},
+                "unit": {"type": "string", "minLength": 1},
+                "evidence_class": {"type": "string", "const": "measured"},
+                "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+              }
+            }
+          },
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric_id", "value", "unit", "replication_ids", "evidence_class", "source_references"],
+        "properties": {
+          "metric_id": {"type": "string", "minLength": 1},
+          "value": {"type": ["number", "string"]},
+          "unit": {"type": "string", "minLength": 1},
+          "replication_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "evidence_class": {"type": "string", "const": "measured"},
+          "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "source_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

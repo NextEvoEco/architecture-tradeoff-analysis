@@ -52,6 +52,9 @@ All notable changes to this project will be documented here.
 - Provider-neutral deterministic Markdown, CSV, and report-manifest generator
   that preserves evidence classes, Human decisions, runtime status, and
   limitations without ranking or semantic reinterpretation.
+- Authorized sandboxed research replication executor with measured observation
+  capture, fixed non-generalization boundaries, and a product audit for local
+  scripts, schemas, references, syntax, and documentation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

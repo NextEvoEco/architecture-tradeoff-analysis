@@ -25,6 +25,7 @@ from classify_source_architecture import classify
 from compare_architecture_tradeoffs import compare
 from discover_source_inventory import discover
 from execute_runtime_validation import execute
+from execute_research_protocol import execute as execute_research
 from model_resource_efficiency import model
 from normalize_architecture_drivers import ParseError
 from plan_runtime_validation import plan
@@ -331,6 +332,14 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
     if research_inputs:
         research_output = propose(research_inputs[0][1])
         _validate_instance("research-extension.schema.json", research_output, schema_dir, "research extension")
+    research_execution_report: dict[str, Any] | None = None
+    research_execution_entries = _optional_evidence(manifest, manifest_path, "research_execution_input")
+    if research_execution_entries:
+        execution_input = research_execution_entries[0][1]
+        authorized_operations = manifest.get("authorization", {}).get("authorized_operations", [])
+        explicit_execution = isinstance(authorized_operations, list) and "execute_research_protocol" in authorized_operations
+        research_execution_report = execute_research(execution_input, allow_execution=explicit_execution)
+        _validate_instance("research-execution-report.schema.json", research_execution_report, schema_dir, "research execution report")
 
     tradeoff_output: dict[str, Any] | None = None
     tradeoffs: list[dict[str, Any]] = []
@@ -394,6 +403,10 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
         research_path = output_dir / "research-extension.json"
         _write_json(research_path, research_output)
         artifacts.append(_artifact("research-extension", research_path, output_dir))
+    if research_execution_report:
+        research_execution_path = output_dir / "research-execution-report.json"
+        _write_json(research_execution_path, research_execution_report)
+        artifacts.append(_artifact("research-execution-report", research_execution_path, output_dir))
 
     baseline = code_assessment.get("current_configuration") if code_assessment.get("status") in {"generated", "validated"} else {
         "status": "not_available",
@@ -458,6 +471,8 @@ def run_analysis(input_path: str | Path, output_path: str | Path, run_id: str | 
         output["architecture_classification"] = architecture_classification
     if runtime_report is not None:
         output["runtime_validation_report"] = runtime_report
+    if research_execution_report is not None:
+        output["research_execution_report"] = research_execution_report
     _validate_instance("analysis-output.schema.json", output, schema_dir, "analysis output")
     _write_json(output_file, output)
     return output

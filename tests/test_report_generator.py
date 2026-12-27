@@ -73,14 +73,27 @@ class ReportGeneratorTests(unittest.TestCase):
                 "source_references": ["fixture:runtime"],
                 "limitations": [],
             }
+            analysis["research_execution_report"] = {
+                "status": "executed",
+                "observations": [{
+                    "metric_id": "replicated-value",
+                    "value": 3,
+                    "unit": "units",
+                    "replication_ids": ["ATA-REPL-1"],
+                    "evidence_class": "measured",
+                    "source_references": ["fixture:research"],
+                }],
+            }
             report_dir = Path(directory) / "report"
             manifest = generate(analysis, report_dir)
             self.assertIn("runtime-metrics", {item["artifact_id"] for item in manifest["files"]})
+            self.assertIn("research-observations", {item["artifact_id"] for item in manifest["files"]})
             findings_csv = (report_dir / "findings.csv").read_text(encoding="utf-8")
             self.assertIn("finding_id", findings_csv.splitlines()[0])
             evidence = (report_dir / "evidence-register.md").read_text(encoding="utf-8")
             self.assertIn("measured", evidence)
             self.assertIn("finding:", evidence)
+            self.assertIn("research:replicated-value", evidence)
             self.assertNotIn("rank 1", evidence.lower())
 
 

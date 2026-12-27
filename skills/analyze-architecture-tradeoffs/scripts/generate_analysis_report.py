@@ -101,6 +101,7 @@ def _summary_markdown(analysis: dict[str, Any]) -> str:
     decision = analysis.get("architecture_decision", {})
     runtime = analysis.get("runtime_validation", {})
     runtime_report = analysis.get("runtime_validation_report", {})
+    research_report = analysis.get("research_execution_report", {})
     lines = [
         "# ATA Analysis Summary",
         "",
@@ -124,6 +125,7 @@ def _summary_markdown(analysis: dict[str, Any]) -> str:
         f"- Code assessment: `{_text(analysis.get('code_assessment', {}).get('status'))}`",
         f"- Runtime plan: `{_text(runtime.get('status'))}`",
         f"- Runtime report: `{_text(runtime_report.get('status'))}`",
+        f"- Research replication report: `{_text(research_report.get('status'))}`",
         "",
         "## Interpretation boundary",
         "",
@@ -157,6 +159,9 @@ def _evidence_markdown(analysis: dict[str, Any]) -> str:
     runtime_report = analysis.get("runtime_validation_report", {})
     for metric in runtime_report.get("metric_results", []) if isinstance(runtime_report, dict) else []:
         entries.append((_text(metric.get("evidence_class")), f"criterion:{_text(metric.get('criterion_id'))}", f"{_text(metric.get('status'))}: {_text(metric.get('measured_value'))} {_text(metric.get('measured_unit'))}", _refs(metric.get("source_references"))))
+    research_report = analysis.get("research_execution_report", {})
+    for observation in research_report.get("observations", []) if isinstance(research_report, dict) else []:
+        entries.append((_text(observation.get("evidence_class")), f"research:{_text(observation.get('metric_id'))}", f"{_text(observation.get('value'))} {_text(observation.get('unit'))}", _refs(observation.get("source_references"))))
     lines = [
         "# Evidence Register",
         "",
@@ -198,6 +203,20 @@ def _runtime_rows(analysis: dict[str, Any]) -> list[list[Any]]:
     return rows
 
 
+def _research_rows(analysis: dict[str, Any]) -> list[list[Any]]:
+    report = analysis.get("research_execution_report", {})
+    rows = []
+    if not isinstance(report, dict):
+        return rows
+    for observation in report.get("observations", []):
+        rows.append([
+            observation.get("metric_id"), observation.get("value"), observation.get("unit"),
+            observation.get("evidence_class"), _text(observation.get("replication_ids")),
+            _refs(observation.get("source_references")),
+        ])
+    return rows
+
+
 def generate(analysis: dict[str, Any], output_dir: str | Path) -> dict[str, Any]:
     output_root = Path(output_dir).expanduser().resolve()
     output_root.mkdir(parents=True, exist_ok=True)
@@ -227,6 +246,12 @@ def generate(analysis: dict[str, Any], output_dir: str | Path) -> dict[str, Any]
             register("runtime-metrics", "runtime-metrics.csv", "csv"),
             ["criterion_id", "metric_id", "status", "evidence_class", "measured_value", "measured_unit", "operator", "threshold", "source_references"],
             _runtime_rows(analysis),
+        )
+    if "research_execution_report" in analysis:
+        _write_csv(
+            register("research-observations", "research-observations.csv", "csv"),
+            ["metric_id", "value", "unit", "evidence_class", "replication_ids", "source_references"],
+            _research_rows(analysis),
         )
     manifest = {
         "status": "generated",

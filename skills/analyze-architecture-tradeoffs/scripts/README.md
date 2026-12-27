@@ -1,6 +1,6 @@
 # Skill Scripts
 
-The repository contains deterministic Phase 1 through Phase 9 helpers and a
+The repository contains deterministic Phase 1 through Phase 11 helpers and a
 dependency-free JSON contract validator.
 They preserve source references and do not modify an analyzed repository or
 claim runtime measurements.
@@ -313,3 +313,36 @@ Every proposal is `deferred` with `unknown` evidence, requires separate
 authorization for any experiment, and explicitly disallows prototype
 execution, autonomous architecture decisions, empirical claims, and
 generalization. It does not infer a root cause or select an architecture.
+
+## Execute an authorized research replication
+
+Run one declared argv protocol repeatedly in a sandbox only when the research
+execution input carries explicit authorization and the caller supplies
+`--execute`:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/execute_research_protocol.py `
+  --input research-execution-input.json `
+  --execute `
+  --output research-execution-report.json
+```
+
+The executor captures only process status, wall-clock duration, and explicit
+`ATA_MEASUREMENT_JSON:` observations. It preserves replication controls and
+measured evidence but hard-codes the boundary that root cause is not
+established, architecture acceptance is not allowed, and generalization is not
+attempted. It never modifies the analyzed repository.
+
+## Audit the local product contracts
+
+Run the final local audit for required scripts, Python syntax, JSON schemas,
+local schema references, and required documentation:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/audit_ata_product.py `
+  --repository . `
+  --output product-audit-report.json
+```
+
+The audit is a packaging and contract check; it does not replace the full test
+suite or validate an external provider or target environment.

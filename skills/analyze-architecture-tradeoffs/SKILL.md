@@ -14,7 +14,8 @@ a bounded L1 code-assessment helper, a read-only static architecture
 classification hook, and a deterministic L2 resource-modeling helper, a
 deterministic dimension-level trade-off comparer, a declared L3
 simulation helper, an L4 runtime-validation plan helper, and a deferred
-research-extension helper are available for Phases 1 through 9. The
+research-extension helper and an authorized research replication helper are
+available for Phases 1 through 11. The
 dependency-free JSON contract validator is also available for generated
 artifacts. The canonical questionnaire session helper, controlled
 choice-or-text interpretation, and deterministic authorized runtime
@@ -119,7 +120,9 @@ Capture `analysis_mode`, `analysis_scope`, `requested_maturity` (`L1` to `L4`), 
 
 1. Transform only explicitly supplied `unknown` or `conflicting` findings into deferred research proposals with stable source references.
 2. Preserve the supplied research question, hypothesis, candidate explanations, variables, controls, and metrics without presenting a root cause as established.
-3. Keep prototype execution, empirical validation, autonomous architecture decisions, and generalization outside this helper; each requires separate Human scope, authorization, and evidence.
+3. Use `execute_research_protocol.py` only for a separately authorized,
+   sandboxed, reproducible protocol. Keep root-cause claims, autonomous
+   architecture decisions, and generalization outside the executor.
 
 The detailed method is in [analysis-methodology.md](../../docs/analysis-methodology.md). Resource formulas are in [resource-efficiency-model.md](../../docs/resource-efficiency-model.md). Classification rules are in [architecture-classification.md](../../docs/architecture-classification.md).
 

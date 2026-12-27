@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/research-execution-input.schema.json",
+  "title": "ATA Authorized Research Replication Input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["research_id", "extension_id", "proposal_id", "sandbox_root", "replication_count", "command", "authorization"],
+  "properties": {
+    "research_id": {"type": "string", "minLength": 1},
+    "extension_id": {"type": "string", "minLength": 1},
+    "proposal_id": {"type": "string", "minLength": 1},
+    "sandbox_root": {"type": "string", "minLength": 1},
+    "replication_count": {"type": "integer", "minimum": 1},
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv"],
+      "properties": {
+        "argv": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "working_directory": {"type": "string", "minLength": 1},
+        "timeout_seconds": {"type": "number", "minimum": 0.1},
+        "expected_exit_code": {"type": "integer"},
+        "environment": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "controls": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_authorized", "authorization_references", "modification_allowed"],
+      "properties": {
+        "execution_authorized": {"type": "boolean"},
+        "authorization_references": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "modification_allowed": {"type": "boolean", "const": false}
+      }
+    }
+  }
+}

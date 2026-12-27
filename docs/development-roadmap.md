@@ -105,8 +105,10 @@ unknown or conflicting findings into deferred proposals containing a research
 question, hypothesis, candidate explanations, experiment variables, controls,
 metrics, and source references. It does not infer root causes, execute
 prototypes, collect empirical evidence, make autonomous architecture
-decisions, or generalize results. Phase 9 contract generation is complete;
-those remain separately scoped research capabilities.
+decisions, or generalize results. Phase 9 contract generation is complete. A
+separate authorized replication executor now captures measured observations
+without changing the proposal or crossing the root-cause, architecture
+acceptance, or generalization boundary.
 
 ## Phase 10 — Provider-neutral report projection (completed)
 
@@ -116,6 +118,14 @@ and runtime criteria, and a validated report manifest. It preserves evidence
 classes, Human decision state, limitations, and execution status without
 introducing ranking, semantic interpretation, or provider pricing.
 
+## Phase 11 — Research replication and product audit (completed)
+
+The research protocol executor now repeats only an explicitly authorized argv
+protocol inside a declared sandbox and records measured observations with a
+fixed non-generalization boundary. The product audit checks required scripts,
+Python syntax, JSON schemas, local `$ref` targets, and required documentation.
+The audit does not replace the test suite or validate external providers.
+
 ## Exit conditions for the first implementation release
 
 - P0 requirements and AC-01 through AC-16 pass.
@@ -123,6 +133,6 @@ introducing ranking, semantic interpretation, or provider pricing.
 - L1 output is traceable and reproducible.
 - L2 calculations are deterministic and unit-tested if included.
 - Read-only, Human decision, and authorization boundaries are enforced.
-- Bounded L3 simulation and L4 validation-plan capabilities are clearly
-  marked as simulated/planned; runtime execution and measured L4 results
-  remain unavailable.
+- Bounded L3 simulation, L4 planning, authorized execution, and research
+  replication preserve their distinct evidence classes and authorization
+  boundaries.

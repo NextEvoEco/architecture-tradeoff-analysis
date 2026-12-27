@@ -173,6 +173,9 @@
     "research_extension": {
       "$ref": "research-extension.schema.json"
     },
+    "research_execution_report": {
+      "$ref": "research-execution-report.schema.json"
+    },
     "runtime_validation": {
       "$ref": "runtime-validation-plan.schema.json"
     },

@@ -89,7 +89,7 @@ Configuration, observation, calculation, simulation, measurement, and billing qu
 ## Current status
 
 This repository contains the Project Initialization and Specification Definition
-artifacts plus bounded Phase 1 through Phase 9 implementation helpers. It includes
+artifacts plus bounded Phase 1 through Phase 11 implementation helpers. It includes
 the initial scope, requirements, architecture classification, resource model,
 evidence model, input/output contract, acceptance criteria, roadmap, schemas,
 examples, and the read-only `analyze-architecture-tradeoffs` Skill contract.
@@ -105,8 +105,9 @@ deterministic L2 resource model, a dimension-level
 trade-off comparer, a declared deterministic L3 simulation helper, and a
 deterministic L4 runtime-validation plan helper. Provider/LLM semantic
 interpretation beyond the controlled boundary, provider adapters, provider
-pricing adapters, and research execution are not implemented yet. A
-provider-neutral deterministic report generator is available.
+pricing adapters, and provider/LLM semantic interpretation are not implemented
+yet. Provider-neutral reporting, authorized runtime execution, and authorized
+research replication are available.
 
 The deterministic `run_architecture_analysis.py` orchestrator is executable for
 requirements-only and fixture-backed combined analysis. It remains bounded:

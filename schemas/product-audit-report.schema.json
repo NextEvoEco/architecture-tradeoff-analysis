@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ata/schemas/product-audit-report.schema.json",
+  "title": "ATA Product Audit Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "audit_id", "repository", "checks", "errors", "limitations"],
+  "properties": {
+    "status": {"type": "string", "enum": ["passed", "failed"]},
+    "audit_id": {"type": "string", "minLength": 1},
+    "repository": {"type": "string", "minLength": 1},
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "status", "details"],
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["passed", "failed"]},
+          "details": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

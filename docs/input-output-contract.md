@@ -213,6 +213,14 @@ with evidence class `unknown`; prototype execution, empirical results,
 autonomous architecture decisions, and generalization are explicitly
 disallowed. The helper does not infer a root cause or select an architecture.
 
+### Research replication report artifact
+
+The separately authorized `execute_research_protocol.py` helper emits a
+`research-execution-report.schema.json` artifact for repeated sandboxed
+protocol runs. It preserves replication count, controls, measured observations,
+and failures while explicitly setting root-cause status to `not_established`,
+architecture acceptance to false, and generalization to `not_attempted`.
+
 ## Artifact names
 
 When applicable, use these stable names:

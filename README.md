@@ -104,9 +104,9 @@ assessment helper, a read-only static architecture classification hook, a
 deterministic L2 resource model, a dimension-level
 trade-off comparer, a declared deterministic L3 simulation helper, and a
 deterministic L4 runtime-validation plan helper. Provider/LLM semantic
-interpretation beyond the controlled boundary, provider adapters, automated
-report generator, provider pricing adapters, and research execution are not
-implemented yet.
+interpretation beyond the controlled boundary, provider adapters, provider
+pricing adapters, and research execution are not implemented yet. A
+provider-neutral deterministic report generator is available.
 
 The deterministic `run_architecture_analysis.py` orchestrator is executable for
 requirements-only and fixture-backed combined analysis. It remains bounded:

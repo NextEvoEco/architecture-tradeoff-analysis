@@ -70,6 +70,15 @@ decision and a blocked runtime-validation plan. Source assessment is read-only;
 runtime validation remains a plan until a separate authorized executor records
 measurements.
 
+### Provider-neutral report projection
+
+The deterministic `generate_analysis_report.py` helper consumes a validated
+analysis envelope and emits Markdown summaries, a traceable evidence register,
+CSV projections for options, findings, and runtime criteria, and a
+`report-manifest.schema.json` manifest. The source analysis JSON remains
+canonical. Report generation does not rank options, change evidence classes,
+interpret free text, or add provider pricing claims.
+
 ### Contract validation
 
 Generated JSON artifacts should be validated before they are published or

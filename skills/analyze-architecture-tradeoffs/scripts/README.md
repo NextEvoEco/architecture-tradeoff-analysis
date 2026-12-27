@@ -27,6 +27,24 @@ recorded decision. Optional evidence entries can use `resource_model_input`,
 The orchestrator writes only to the output location and never executes the
 analyzed repository.
 
+## Generate provider-neutral reports
+
+Project an analysis envelope into Markdown, CSV, and a validated report
+manifest:
+
+```powershell
+python skills/analyze-architecture-tradeoffs/scripts/generate_analysis_report.py `
+  --input analysis-output.json `
+  --output-dir analysis-report
+```
+
+The generator produces `analysis-summary.md`, `architecture-options.md`,
+`evidence-register.md`, `findings.csv`, `architecture-options.csv`, and
+`report-manifest.json`. When a runtime report exists it also produces
+`runtime-metrics.csv`. These are deterministic projections of the source JSON;
+they preserve evidence classes and limitations and do not add scores, ranks,
+semantic interpretations, or provider claims.
+
 ## Normalize an answer file
 
 From the repository root:

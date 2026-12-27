@@ -49,6 +49,9 @@ All notable changes to this project will be documented here.
 - Explicitly authorized sandbox runtime executor with argv-only execution,
   measured metric capture, acceptance evaluation, bounded output, and separate
   billing-quantity reporting.
+- Provider-neutral deterministic Markdown, CSV, and report-manifest generator
+  that preserves evidence classes, Human decisions, runtime status, and
+  limitations without ranking or semantic reinterpretation.
 - JSON schemas, source-only example manifest, and test strategy.
 
 ### Not implemented

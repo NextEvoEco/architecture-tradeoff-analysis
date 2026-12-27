@@ -108,6 +108,14 @@ prototypes, collect empirical evidence, make autonomous architecture
 decisions, or generalize results. Phase 9 contract generation is complete;
 those remain separately scoped research capabilities.
 
+## Phase 10 — Provider-neutral report projection (completed)
+
+The deterministic report generator now projects a validated analysis envelope
+into Markdown summaries, architecture-option and evidence views, CSV findings
+and runtime criteria, and a validated report manifest. It preserves evidence
+classes, Human decision state, limitations, and execution status without
+introducing ranking, semantic interpretation, or provider pricing.
+
 ## Exit conditions for the first implementation release
 
 - P0 requirements and AC-01 through AC-16 pass.
